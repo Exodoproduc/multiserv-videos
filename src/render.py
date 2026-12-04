@@ -1,0 +1,160 @@
+"""Arma el video vertical 1080x1920 con Pillow + ffmpeg (sin marca de agua, gratis)."""
+import os
+import subprocess
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from medios import FFMPEG
+
+W, H = 1080, 1920
+FPS = 30
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FUENTE_BOLD = os.path.join(RAIZ, "assets/fonts/Outfit-Bold.ttf")
+FUENTE_REG = os.path.join(RAIZ, "assets/fonts/Outfit-Regular.ttf")
+LOGO = os.path.join(RAIZ, "assets/logo-multiserv.png")
+
+
+def _hex(c, a=255):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+def fondo(foto, colores, indice, ruta):
+    """Fondo de 2x tamaño (para el zoom suave). Foto recortada o degradado de marca."""
+    bw, bh = W * 2, H * 2
+    if foto:
+        img = Image.open(foto).convert("RGB")
+        escala = max(bw / img.width, bh / img.height)
+        img = img.resize((int(img.width * escala) + 1, int(img.height * escala) + 1), Image.LANCZOS)
+        x, y = (img.width - bw) // 2, (img.height - bh) // 2
+        img = img.crop((x, y, x + bw, y + bh))
+        # oscurecer para que el texto se lea
+        capa = Image.new("RGB", (bw, bh), _hex(colores["azul_oscuro"])[:3])
+        img = Image.blend(img, capa, 0.35)
+    else:
+        a, b = _hex(colores["azul_oscuro"]), _hex(colores["azul_medio"] if indice % 2 else colores["azul_claro"])
+        img = Image.new("RGB", (bw, bh))
+        d = ImageDraw.Draw(img)
+        for yy in range(bh):
+            t = yy / bh
+            d.line([(0, yy), (bw, yy)], fill=tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3)))
+        d = ImageDraw.Draw(img, "RGBA")
+        for k in range(6):  # círculos decorativos
+            r = 300 + k * 160
+            cx, cy = (bw * (0.15 + 0.7 * ((k + indice) % 3) / 2), bh * (0.2 + 0.12 * k))
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255, 18), width=10)
+    img.save(ruta, quality=92)
+    return ruta
+
+
+def _ajustar(texto, fuente_ruta, ancho_max, tam_max, tam_min=60, lineas_max=4):
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    for tam in range(tam_max, tam_min - 1, -4):
+        f = ImageFont.truetype(fuente_ruta, tam)
+        palabras, lineas, actual = texto.split(), [], ""
+        for p in palabras:
+            prueba = (actual + " " + p).strip()
+            if d.textlength(prueba, font=f) <= ancho_max:
+                actual = prueba
+            else:
+                if actual:
+                    lineas.append(actual)
+                actual = p
+        lineas.append(actual)
+        if len(lineas) <= lineas_max and all(d.textlength(l, font=f) <= ancho_max for l in lineas):
+            return f, lineas
+    return f, lineas
+
+
+def capa_texto(texto, negocio, indice, total, ruta):
+    """PNG transparente con logo, texto principal y franja de WhatsApp."""
+    c = negocio["colores"]
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    # Encabezado: tarjeta blanca con logo + marca
+    d.rounded_rectangle([40, 70, 640, 230], radius=36, fill=(255, 255, 255, 240))
+    logo = Image.open(LOGO).convert("RGBA")
+    logo.thumbnail((150, 120))
+    img.alpha_composite(logo, (65, 150 - logo.height // 2))
+    fb = ImageFont.truetype(FUENTE_BOLD, 68)
+    x = 65 + logo.width + 20
+    d.text((x, 100), "Multi", font=fb, fill=_hex(c["azul_oscuro"]))
+    d.text((x + d.textlength("Multi", font=fb), 100), "Serv", font=fb, fill=_hex(c["verde"]))
+    d.text((x + 2, 178), "SOLUCIONES GENERALES", font=ImageFont.truetype(FUENTE_REG, 26), fill=_hex(c["azul_medio"]))
+
+    # Texto principal centrado, sobre bloque semitransparente
+    f, lineas = _ajustar(texto.upper(), FUENTE_BOLD, W - 200, 120)
+    alto_linea = int(f.size * 1.12)
+    alto = alto_linea * len(lineas)
+    y0 = int(H * 0.46) - alto // 2
+    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle([60, y0 - 60, W - 60, y0 + alto + 50], radius=40, fill=_hex(c["azul_oscuro"], 200))
+    img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(2)))
+    d.rectangle([60, y0 - 60, 76, y0 + alto + 50], fill=_hex(c["naranja"]))
+    for i, linea in enumerate(lineas):
+        ancho = d.textlength(linea, font=f)
+        color = _hex(c["dorado"]) if (indice == 0 and i == 0) else (255, 255, 255, 255)
+        d.text(((W - ancho) / 2 + 8, y0 + i * alto_linea), linea, font=f, fill=color)
+
+    # Pie: franja de WhatsApp
+    fw = ImageFont.truetype(FUENTE_BOLD, 58)
+    etiqueta = f"WhatsApp {negocio['whatsapp']}"
+    ancho = d.textlength(etiqueta, font=fw)
+    px = (W - ancho - 110) / 2
+    d.rounded_rectangle([px, 1610, px + ancho + 110, 1730], radius=60, fill=_hex(c["verde"]))
+    d.ellipse([px + 25, 1640, px + 85, 1700], outline=(255, 255, 255, 255), width=7)
+    d.text((px + 95, 1632), etiqueta, font=fw, fill=(255, 255, 255, 255))
+
+    # Barra de progreso de escenas
+    seg = (W - 160) / total
+    for k in range(total):
+        col = _hex(c["naranja"]) if k <= indice else (255, 255, 255, 90)
+        d.rounded_rectangle([80 + k * seg + 6, 1800, 80 + (k + 1) * seg - 6, 1812], radius=6, fill=col)
+    img.save(ruta)
+    return ruta
+
+
+def clip_escena(fondo_ruta, capa_ruta, audio_ruta, seg, indice, ruta):
+    frames = int(seg * FPS) + 1
+    if indice % 2 == 0:
+        z = f"1+0.10*on/{frames}"  # acercar
+    else:
+        z = f"1.10-0.10*on/{frames}"  # alejar
+    filtro = (
+        f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}[bg];"
+        f"[bg][1:v]overlay=0:0,format=yuv420p[v];"
+        f"[2:a]apad=whole_dur={seg:.3f}[a]"
+    )
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error",
+         "-loop", "1", "-framerate", str(FPS), "-t", f"{seg:.3f}", "-i", fondo_ruta,
+         "-loop", "1", "-framerate", str(FPS), "-t", f"{seg:.3f}", "-i", capa_ruta,
+         "-i", audio_ruta,
+         "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
+         "-t", f"{seg:.3f}", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", ruta],
+        check=True,
+    )
+    return ruta
+
+
+def unir(clips, musica, salida, carpeta):
+    lista = os.path.join(carpeta, "lista.txt")
+    with open(lista, "w") as f:
+        for c in clips:
+            f.write(f"file '{os.path.abspath(c)}'\n")
+    sin_musica = os.path.join(carpeta, "unido.mp4")
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
+                    "-c", "copy", sin_musica], check=True)
+    if musica and os.path.exists(musica):
+        subprocess.run(
+            [FFMPEG, "-y", "-loglevel", "error", "-i", sin_musica, "-stream_loop", "-1", "-i", musica,
+             "-filter_complex", "[1:a]volume=0.12[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+             "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+             "-movflags", "+faststart", salida], check=True)
+    else:
+        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", sin_musica, "-c", "copy",
+                        "-movflags", "+faststart", salida], check=True)
+    return salida

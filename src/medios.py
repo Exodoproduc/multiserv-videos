@@ -1,0 +1,58 @@
+"""Voz (edge-tts, gratis) y fotos de fondo (Pexels, opcional)."""
+import asyncio
+import os
+import random
+import subprocess
+
+import edge_tts
+import imageio_ffmpeg
+import requests
+
+FFMPEG = os.environ.get("FFMPEG") or imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def duracion(ruta):
+    """Duración en segundos de un archivo de audio/video, usando ffmpeg."""
+    salida = subprocess.run([FFMPEG, "-i", ruta], capture_output=True, text=True).stderr
+    for linea in salida.splitlines():
+        if "Duration:" in linea:
+            h, m, s = linea.split("Duration:")[1].split(",")[0].strip().split(":")
+            return int(h) * 3600 + int(m) * 60 + float(s)
+    raise RuntimeError(f"No pude leer la duración de {ruta}")
+
+
+async def _tts(texto, voz, velocidad, ruta):
+    await edge_tts.Communicate(texto, voz, rate=velocidad).save(ruta)
+
+
+def generar_voz(texto, voz, velocidad, ruta):
+    asyncio.run(_tts(texto, voz, velocidad, ruta))
+    return duracion(ruta)
+
+
+def buscar_foto(busqueda, ruta, usadas):
+    """Descarga una foto vertical de Pexels. Devuelve la ruta o None si no hay clave/resultado."""
+    clave = os.environ.get("PEXELS_API_KEY")
+    if not clave:
+        return None
+    try:
+        r = requests.get(
+            "https://api.pexels.com/v1/search",
+            headers={"Authorization": clave},
+            params={"query": busqueda, "orientation": "portrait", "per_page": 15},
+            timeout=30,
+        )
+        r.raise_for_status()
+        fotos = [f for f in r.json().get("photos", []) if f["id"] not in usadas]
+        if not fotos:
+            return None
+        foto = random.choice(fotos[:8])
+        usadas.add(foto["id"])
+        img = requests.get(foto["src"]["large2x"], timeout=60)
+        img.raise_for_status()
+        with open(ruta, "wb") as f:
+            f.write(img.content)
+        return ruta
+    except requests.RequestException as e:
+        print(f"Pexels falló para '{busqueda}': {e}")
+        return None

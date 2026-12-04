@@ -1,0 +1,79 @@
+name: Video diario MultiServ
+
+on:
+  schedule:
+    - cron: "0 17 * * *"   # 12:00 del mediodía hora de Perú (UTC-5)
+  workflow_dispatch:
+    inputs:
+      subir:
+        description: "¿Publicar en redes? (no = solo crear el video)"
+        type: choice
+        options: ["si", "no"]
+        default: "si"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-diario
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg y dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Crear y publicar video
+        env:
+          FFMPEG: ffmpeg
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          REDES: ${{ vars.REDES || 'youtube,tiktok,facebook,instagram' }}
+        run: |
+          if [ "${{ github.event.inputs.subir }}" = "no" ]; then
+            python src/main.py --no-subir
+          else
+            python src/main.py
+          fi
+
+      - name: Guardar el video para descargarlo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            salida/*/video.mp4
+            salida/*/guion.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Guardar historial (para no repetir servicios)
+        if: always()
+        run: |
+          git config user.name "multiserv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/historial.json || true
+          git diff --cached --quiet || (git commit -m "Historial: video del $(date +%F)" && git push)

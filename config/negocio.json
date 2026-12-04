@@ -1,0 +1,36 @@
+{
+  "nombre": "MultiServ – Soluciones Generales",
+  "ciudad": "Huánuco, Perú",
+  "whatsapp": "945 780 475",
+  "facebook": "https://www.facebook.com/profile.php?id=61587653201471",
+  "web": "multiserv-sitio-sigma.vercel.app",
+  "voz": "es-PE-AlexNeural",
+  "velocidad_voz": "+8%",
+  "colores": {
+    "azul_oscuro": "#1B3A5C",
+    "azul_medio": "#2E6EA6",
+    "azul_claro": "#4A9BD9",
+    "verde": "#4CAF50",
+    "naranja": "#E8871E",
+    "dorado": "#D4A837"
+  },
+  "hashtags_base": ["#MultiServ", "#Huanuco", "#Peru"],
+  "servicios": [
+    {"division": "Mantenimiento e infraestructura", "servicio": "Mantenimiento y reparación mecánica y eléctrica de vehículos, motos, camionetas y maquinaria pesada, más venta de repuestos", "busqueda_imagen": "car mechanic workshop"},
+    {"division": "Mantenimiento e infraestructura", "servicio": "Bacheo, reparación de vías, señalización vial y pintado de pistas", "busqueda_imagen": "road repair asphalt"},
+    {"division": "Mantenimiento e infraestructura", "servicio": "Mantenimiento integral de edificios: gasfitería, electricidad, pintura, albañilería y acabados", "busqueda_imagen": "building maintenance worker"},
+    {"division": "Mantenimiento e infraestructura", "servicio": "Diseño paisajístico, poda, forestación y mantenimiento de áreas verdes y parques", "busqueda_imagen": "park gardening"},
+    {"division": "Logística y transporte", "servicio": "Alquiler de camionetas, vehículos de carga y maquinaria pesada, con o sin operario", "busqueda_imagen": "heavy machinery excavator"},
+    {"division": "Logística y transporte", "servicio": "Mensajería, notificación de documentos legales, trámites y courier local y nacional", "busqueda_imagen": "courier delivery documents"},
+    {"division": "Logística y transporte", "servicio": "Transporte de carga por carretera a nivel local, regional y nacional", "busqueda_imagen": "cargo truck highway"},
+    {"division": "Consultoría e ingeniería", "servicio": "Elaboración y supervisión de expedientes técnicos y proyectos de inversión pública y privada", "busqueda_imagen": "engineer blueprints"},
+    {"division": "Consultoría e ingeniería", "servicio": "Gestión de Riesgos de Desastres, planes de contingencia y evaluaciones de riesgo (EVAR)", "busqueda_imagen": "safety inspection engineer"},
+    {"division": "Consultoría e ingeniería", "servicio": "Digitación, digitalización, escaneo y gestión documental", "busqueda_imagen": "office documents scanning"},
+    {"division": "Consultoría e ingeniería", "servicio": "Asesoría legal, contable y administrativa para empresas y entidades públicas", "busqueda_imagen": "business consulting meeting"},
+    {"division": "Servicios auxiliares y eventos", "servicio": "Limpieza, desinfección, fumigación y desratización de oficinas e instalaciones", "busqueda_imagen": "professional cleaning disinfection"},
+    {"division": "Servicios auxiliares y eventos", "servicio": "Seguridad privada, vigilancia y control de accesos", "busqueda_imagen": "security guard"},
+    {"division": "Servicios auxiliares y eventos", "servicio": "Organización de eventos, seminarios, talleres y capacitaciones", "busqueda_imagen": "conference seminar"},
+    {"division": "Servicios auxiliares y eventos", "servicio": "Marketing, publicidad, manejo de redes sociales y diseño gráfico", "busqueda_imagen": "marketing team social media"},
+    {"division": "Servicios auxiliares y eventos", "servicio": "Catering, refrigerios y buffet para eventos y jornadas laborales", "busqueda_imagen": "catering buffet"}
+  ]
+}
