@@ -9,7 +9,7 @@ import traceback
 
 import requests
 
-GRAPH = os.environ.get("META_GRAPH_VERSION", "v21.0")
+GRAPH = os.environ.get("META_GRAPH_VERSION", "v24.0")
 
 
 def _env(*nombres):

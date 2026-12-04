@@ -54,7 +54,7 @@ Requisitos: tener la **página de Facebook de MultiServ** y una cuenta de **Inst
 
 1. En https://developers.facebook.com crea una app de tipo *Empresa*.
 2. En *Graph API Explorer*, elige tu app y genera un token de usuario con estos permisos: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish` y `business_management`.
-3. Corre `python scripts/obtener_tokens.py meta` y guarda `FB_PAGE_ID`, `FB_PAGE_TOKEN` e `IG_USER_ID`. El token de página no caduca.
+3. Corre `.venv/bin/python scripts/obtener_tokens.py meta`: guarda solo `FB_PAGE_ID`, `FB_PAGE_TOKEN` e `IG_USER_ID` en GitHub (si tienes `gh`). El token de página no caduca.
 
 > Si lo usas solo con tu propia página y tú eres administrador de la app, Meta no exige revisión de la app.
 

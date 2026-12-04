@@ -4,15 +4,35 @@
   python scripts/obtener_tokens.py tiktok
   python scripts/obtener_tokens.py meta
 
-Lo que imprime al final se pega en GitHub > Settings > Secrets and variables > Actions.
+Si tienes `gh` con sesión iniciada, guarda las claves directo como Secrets del repo.
+Si no, las imprime para que las pegues en GitHub > Settings > Secrets and variables > Actions.
 """
+import getpass
 import http.server
+import os
 import secrets
+import shutil
+import subprocess
 import sys
 import urllib.parse
 import webbrowser
 
 import requests
+
+GH = shutil.which("gh") or os.path.expanduser("~/.local/bin/gh")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def guardar(nombre, valor):
+    """Guarda el valor como GitHub Secret sin mostrarlo en pantalla."""
+    if os.path.exists(GH):
+        r = subprocess.run([GH, "secret", "set", nombre], input=valor, text=True,
+                           cwd=RAIZ, capture_output=True)
+        if r.returncode == 0:
+            print(f"  ✓ {nombre} guardado en GitHub Secrets")
+            return
+        print(f"  (no pude guardarlo con gh: {r.stderr.strip()})")
+    print(f"  {nombre} = {valor}")
 
 
 def youtube():
@@ -48,10 +68,10 @@ def youtube():
         "code": codigo["c"], "client_id": cid, "client_secret": cs,
         "redirect_uri": redirect, "grant_type": "authorization_code"}, timeout=30)
     r.raise_for_status()
-    print("\nGuarda estos 3 secretos en GitHub:")
-    print(f"  YT_CLIENT_ID      = {cid}")
-    print(f"  YT_CLIENT_SECRET  = {cs}")
-    print(f"  YT_REFRESH_TOKEN  = {r.json()['refresh_token']}")
+    print("\nSecretos de YouTube:")
+    guardar("YT_CLIENT_ID", cid)
+    guardar("YT_CLIENT_SECRET", cs)
+    guardar("YT_REFRESH_TOKEN", r.json()["refresh_token"])
 
 
 def tiktok():
@@ -72,17 +92,17 @@ def tiktok():
     datos = r.json()
     if "refresh_token" not in datos:
         sys.exit(f"TikTok respondió: {datos}")
-    print("\nGuarda estos 3 secretos en GitHub (el refresh token dura 1 año):")
-    print(f"  TIKTOK_CLIENT_KEY     = {ck}")
-    print(f"  TIKTOK_CLIENT_SECRET  = {cs}")
-    print(f"  TIKTOK_REFRESH_TOKEN  = {datos['refresh_token']}")
+    print("\nSecretos de TikTok (el refresh token dura 1 año):")
+    guardar("TIKTOK_CLIENT_KEY", ck)
+    guardar("TIKTOK_CLIENT_SECRET", cs)
+    guardar("TIKTOK_REFRESH_TOKEN", datos["refresh_token"])
 
 
 def meta():
-    v = "v21.0"
-    app_id = input("ID de tu app de Meta: ").strip()
-    app_secret = input("Clave secreta de la app: ").strip()
-    corto = input("Token de usuario del Graph API Explorer: ").strip()
+    v = os.environ.get("META_GRAPH_VERSION", "v24.0")
+    app_id = input("ID de tu app de Meta (Identificador de la app): ").strip()
+    app_secret = getpass.getpass("Clave secreta de la app (no se verá al pegar): ").strip()
+    corto = getpass.getpass("Token de usuario del Graph API Explorer (no se verá al pegar): ").strip()
     largo = requests.get(f"https://graph.facebook.com/{v}/oauth/access_token", params={
         "grant_type": "fb_exchange_token", "client_id": app_id, "client_secret": app_secret,
         "fb_exchange_token": corto}, timeout=30).json()
@@ -96,11 +116,21 @@ def meta():
     for i, p in enumerate(paginas):
         print(f"  [{i}] {p['name']}")
     p = paginas[int(input("Número de la página de MultiServ: ") or 0)]
-    print("\nGuarda estos secretos en GitHub (el token de página no caduca):")
-    print(f"  FB_PAGE_ID     = {p['id']}")
-    print(f"  FB_PAGE_TOKEN  = {p['access_token']}")
+    print(f"\nSecretos de Facebook/Instagram para «{p['name']}» (el token de página no caduca):")
+    guardar("FB_PAGE_ID", p["id"])
+    guardar("FB_PAGE_TOKEN", p["access_token"])
     ig = p.get("instagram_business_account", {}).get("id")
-    print(f"  IG_USER_ID     = {ig}" if ig else "  (Esta página no tiene Instagram profesional vinculado: IG se omitirá)")
+    if ig:
+        guardar("IG_USER_ID", ig)
+    else:
+        print("  ! Esta página no tiene una cuenta de Instagram profesional vinculada: Instagram se omitirá.")
+    perm = requests.get(f"https://graph.facebook.com/{v}/me/permissions",
+                        params={"access_token": largo["access_token"]}, timeout=30).json().get("data", [])
+    faltan = {"pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"} - {
+        x["permission"] for x in perm if x.get("status") == "granted"}
+    if faltan:
+        print(f"  ! Al token le faltan permisos: {', '.join(sorted(faltan))}")
+    print("\nListo. Ya puedes cerrar esta pestaña.")
 
 
 if __name__ == "__main__":
