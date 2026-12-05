@@ -80,8 +80,13 @@ def main():
     carpeta = os.path.join(RAIZ, "salida", sello)
     os.makedirs(carpeta, exist_ok=True)
 
-    print("1) Guion y clips…")
     plan = cargar_json(PLAN, None)
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not args.no_subir
+            and plan and plan.get("fecha") == hoy() and plan.get("usado")):
+        print("Hoy ya se publicó el video del día (a mano). No publico otro.")
+        return
+
+    print("1) Guion y clips…")
     clips, ultimo_update = [], None
     if plan and plan.get("fecha") == hoy() and not plan.get("usado"):
         g = plan["guion"]
