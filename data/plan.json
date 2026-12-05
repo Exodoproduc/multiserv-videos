@@ -1,0 +1,44 @@
+{
+  "fecha": "2026-12-05",
+  "enviado_en": 1796473125,
+  "usado": false,
+  "guion": {
+    "titulo": "Asesoría legal y contable para empresas en Huánuco",
+    "descripcion": "¿Problemas legales o contables en tu empresa o municipalidad? En MultiServ te ayudamos a resolverlos con total seguridad y experiencia.",
+    "hashtags": [
+      "#MultiServHuanuco",
+      "#AsesoriaLegal",
+      "#ContabilidadEmpresarial",
+      "#HuanucoPeru",
+      "#GestionPublica",
+      "#MultiServ",
+      "#Huanuco",
+      "#Peru"
+    ],
+    "escenas": [
+      {
+        "narracion": "¿Te preocupa una auditoría o tienes retrasos en tus trámites administrativos y legales en la municipalidad?",
+        "texto": "¿Problemas legales o contables en tu entidad?",
+        "prompt_video": "Cinematic vertical 9:16 shot of a stressed Peruvian male accountant looking at documents in a modern office in Huánuco, soft morning light coming through the window, green mountains visible outside, slow camera push-in, photorealistic, no text.",
+        "idea": "Empresario preocupado revisando papeles en su oficina en Huánuco.",
+        "busqueda_imagen": "business consulting meeting"
+      },
+      {
+        "narracion": "En MultiServ resolvemos tus contingencias con asesoría experta, legal, contable y administrativa para empresas y entidades públicas.",
+        "texto": "Soluciones integrales para tu empresa",
+        "prompt_video": "Cinematic vertical 9:16 shot of a professional Peruvian woman and man reviewing blueprints and legal folders together in a bright office in the Andes, smiling and shaking hands, natural window lighting, steady medium shot, photorealistic, no text.",
+        "idea": "Equipo de profesionales trabajando en soluciones para empresas.",
+        "busqueda_imagen": "business consulting meeting"
+      },
+      {
+        "narracion": "Evita multas y optimiza tu gestión. Escríbenos ahora mismo al WhatsApp 945 780 475 y agenda tu asesoría.",
+        "texto": "Escríbenos al WhatsApp 945 780 475",
+        "prompt_video": "Cinematic vertical 9:16 shot of a modern smartphone resting on a wooden desk with financial charts blurred in the background, a finger tapping the screen to open a chat, warm indoor lighting, top-down angle, photorealistic, no text.",
+        "idea": "Primer plano de un celular listo para enviar un mensaje.",
+        "busqueda_imagen": "business consulting meeting"
+      }
+    ],
+    "servicio": "Asesoría legal, contable y administrativa para empresas y entidades públicas",
+    "modo": "clips"
+  }
+}
