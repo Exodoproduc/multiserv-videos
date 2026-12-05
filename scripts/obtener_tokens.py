@@ -193,5 +193,41 @@ def meta():
            + ("" if ig else "\nInstagram no está vinculado a esta página, así que se omitirá."))
 
 
+def telegram():
+    import time
+    token = pedir("Pega el TOKEN del bot que te dio @BotFather\n(se ve como 1234567890:ABCdef...):", oculto=True)
+    api = f"https://api.telegram.org/bot{token}"
+    yo = requests.get(f"{api}/getMe", timeout=30).json()
+    if not yo.get("ok"):
+        avisar("Ese token no funciona. Cópialo de nuevo desde @BotFather (mensaje «Use this token…»).")
+        sys.exit(1)
+    usuario = yo["result"]["username"]
+    inicio = int(time.time())
+    webbrowser.open(f"https://t.me/{usuario}")
+    avisar(f"Bot @{usuario} verificado.\n\nAhora abre ese bot en Telegram (se abrió el enlace) y pulsa INICIAR "
+           f"o escríbele «hola». Luego pulsa OK aquí.")
+    chat = None
+    for _ in range(36):  # hasta 3 minutos
+        for u in requests.get(f"{api}/getUpdates", params={"timeout": 5}, timeout=30).json().get("result", []):
+            m = u.get("message") or {}
+            if m.get("chat", {}).get("type") == "private" and m.get("date", 0) >= inicio - 600:
+                chat = m["chat"]["id"]
+        if chat:
+            break
+        time.sleep(5)
+    if not chat:
+        avisar("No recibí tu mensaje. Escríbele «hola» al bot y vuelve a correr este paso.")
+        sys.exit(1)
+    print("\nSecretos de Telegram:")
+    guardar("TELEGRAM_BOT_TOKEN", token)
+    guardar("TELEGRAM_CHAT_ID", str(chat))
+    requests.post(f"{api}/sendMessage", json={"chat_id": chat, "text": (
+        "👋 ¡Hola! Soy el asistente de videos de MultiServ.\n\n"
+        "Cada día a las 7:00 a.m. te mando 3 prompts. Genera los clips en Gemini o Flow y mándamelos aquí "
+        "en orden antes de las 12:00. A mediodía armo el video y lo publico en Facebook e Instagram.")}, timeout=30)
+    avisar(f"Listo: @{usuario} conectado. Te mandó un saludo en Telegram.")
+
+
 if __name__ == "__main__":
-    {"youtube": youtube, "tiktok": tiktok, "meta": meta}[sys.argv[1] if len(sys.argv) > 1 else "youtube"]()
+    {"youtube": youtube, "tiktok": tiktok, "meta": meta, "telegram": telegram}[
+        sys.argv[1] if len(sys.argv) > 1 else "youtube"]()

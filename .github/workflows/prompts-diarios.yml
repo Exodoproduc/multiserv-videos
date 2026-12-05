@@ -1,0 +1,42 @@
+name: Prompts del día (Telegram)
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 7:00 a.m. hora de Perú (UTC-5)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-diario
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Escribir guion y mandar los 3 prompts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/main.py plan
+
+      - name: Guardar el plan del día
+        run: |
+          git config user.name "multiserv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/plan.json
+          git diff --cached --quiet || (git commit -m "Plan del día $(TZ=America/Lima date +%F)" && git pull --rebase && git push)

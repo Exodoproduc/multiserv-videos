@@ -66,8 +66,11 @@ def _ajustar(texto, fuente_ruta, ancho_max, tam_max, tam_min=60, lineas_max=4):
     return f, lineas
 
 
-def capa_texto(texto, negocio, indice, total, ruta):
-    """PNG transparente con logo, texto principal y franja de WhatsApp."""
+def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46):
+    """PNG transparente con logo, texto principal y franja de WhatsApp.
+
+    alto_texto: posición vertical del bloque de texto (0.46 = centro; más abajo deja ver el clip de fondo).
+    """
     c = negocio["colores"]
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -84,10 +87,10 @@ def capa_texto(texto, negocio, indice, total, ruta):
     d.text((x + 2, 178), "SOLUCIONES GENERALES", font=ImageFont.truetype(FUENTE_REG, 26), fill=_hex(c["azul_medio"]))
 
     # Texto principal centrado, sobre bloque semitransparente
-    f, lineas = _ajustar(texto.upper(), FUENTE_BOLD, W - 200, 120)
+    f, lineas = _ajustar(texto.upper(), FUENTE_BOLD, W - 200, 120 if alto_texto < 0.6 else 96, lineas_max=3)
     alto_linea = int(f.size * 1.12)
     alto = alto_linea * len(lineas)
-    y0 = int(H * 0.46) - alto // 2
+    y0 = int(H * alto_texto) - alto // 2
     sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(sombra).rounded_rectangle([60, y0 - 60, W - 60, y0 + alto + 50], radius=40, fill=_hex(c["azul_oscuro"], 200))
     img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(2)))
@@ -112,6 +115,33 @@ def capa_texto(texto, negocio, indice, total, ruta):
         col = _hex(c["naranja"]) if k <= indice else (255, 255, 255, 90)
         d.rounded_rectangle([80 + k * seg + 6, 1800, 80 + (k + 1) * seg - 6, 1812], radius=6, fill=col)
     img.save(ruta)
+    return ruta
+
+
+def clip_escena_video(video_ruta, capa_ruta, audio_ruta, seg, colores, ruta):
+    """Escena con un clip (Veo/Gemini) de fondo: recorta a 9:16, quita su audio, oscurece un poco y pone la capa."""
+    from medios import duracion
+    dur = max(duracion(video_ruta), 0.5)
+    # Si la voz dura más que el clip, primero lo ralentizo un poco (hasta 1.3x) y luego repito.
+    lento = min(max(seg / dur, 1.0), 1.3)
+    azul = colores["azul_oscuro"].lstrip("#")
+    filtro = (
+        f"[0:v]setpts={lento:.3f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        f"fps={FPS},drawbox=x=0:y=0:w=iw:h=ih:color=0x{azul}@0.30:t=fill[bg];"
+        f"[bg][1:v]overlay=0:0,format=yuv420p[v];"
+        f"[2:a]apad=whole_dur={seg:.3f}[a]"
+    )
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error",
+         "-stream_loop", "-1", "-i", video_ruta,
+         "-loop", "1", "-framerate", str(FPS), "-t", f"{seg:.3f}", "-i", capa_ruta,
+         "-i", audio_ruta,
+         "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
+         "-t", f"{seg:.3f}", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", ruta],
+        check=True,
+    )
     return ruta
 
 

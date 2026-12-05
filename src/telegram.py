@@ -1,0 +1,96 @@
+"""Bot de Telegram: manda los prompts del día y recibe los clips que generas en Gemini/Flow.
+
+Secretos: TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID (solo se aceptan clips de ese chat).
+"""
+import html
+import os
+
+import requests
+
+
+def _cred():
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    return (token, chat) if token and chat else (None, None)
+
+
+def activo():
+    return _cred()[0] is not None
+
+
+def _api(metodo, **kw):
+    token, _ = _cred()
+    r = requests.post(f"https://api.telegram.org/bot{token}/{metodo}", timeout=60, **kw)
+    datos = r.json()
+    if not datos.get("ok"):
+        raise RuntimeError(f"Telegram {metodo}: {datos.get('description')}")
+    return datos["result"]
+
+
+def enviar(texto):
+    """Manda un mensaje (HTML) a tu chat. No rompe nada si falla."""
+    if not activo():
+        return None
+    try:
+        return _api("sendMessage", json={"chat_id": _cred()[1], "text": texto[:4000], "parse_mode": "HTML",
+                                         "disable_web_page_preview": True})
+    except Exception as e:  # noqa: BLE001
+        print(f"Aviso: no pude enviar a Telegram: {e}")
+        return None
+
+
+def esc(t):
+    return html.escape(str(t))
+
+
+def mensaje_prompts(plan):
+    g = plan["guion"]
+    partes = [f"🎬 <b>Clips de hoy – {esc(plan['fecha'])}</b>",
+              f"Servicio: <b>{esc(g['servicio'])}</b>", "",
+              "1. Copia cada prompt (tócalo para copiar).",
+              "2. Genera el video en Gemini o Flow, en <b>vertical 9:16</b> si te deja elegir.",
+              "3. Mándame aquí los 3 videos <b>en orden</b> (1, 2, 3) antes de las 12:00.", ""]
+    for i, e in enumerate(g["escenas"], 1):
+        partes += [f"<b>Clip {i}</b> – {esc(e.get('idea', ''))}", f"<code>{esc(e['prompt_video'])}</code>", ""]
+    partes.append("Si hoy no mandas clips, a las 12:00 sale el video simple con fondo de marca.")
+    return "\n".join(partes)
+
+
+def descargar_clips(desde_ts, carpeta, maximo=3):
+    """Descarga los videos que mandaste al bot después de `desde_ts` (epoch). Devuelve (rutas, ultimo_update_id)."""
+    if not activo():
+        return [], None
+    _, chat = _cred()
+    updates = _api("getUpdates", json={"timeout": 0, "allowed_updates": ["message"]})
+    videos, ultimo = [], None
+    for u in updates:
+        ultimo = u["update_id"]
+        m = u.get("message") or {}
+        if str(m.get("chat", {}).get("id")) != str(chat) or m.get("date", 0) < desde_ts:
+            continue
+        archivo = m.get("video") or m.get("animation")
+        doc = m.get("document")
+        if not archivo and doc and str(doc.get("mime_type", "")).startswith("video/"):
+            archivo = doc
+        if archivo:
+            videos.append((m["date"], m["message_id"], archivo))
+    videos.sort(key=lambda v: (v[0], v[1]))
+    rutas = []
+    for i, (_, _, a) in enumerate(videos[:maximo]):
+        if a.get("file_size", 0) > 20 * 1024 * 1024:
+            enviar(f"⚠️ El clip {i + 1} pesa más de 20 MB y Telegram no me deja bajarlo. Mándalo como video (no como archivo).")
+            continue
+        info = _api("getFile", json={"file_id": a["file_id"]})
+        token, _ = _cred()
+        r = requests.get(f"https://api.telegram.org/file/bot{token}/{info['file_path']}", timeout=120)
+        r.raise_for_status()
+        ruta = os.path.join(carpeta, f"clip_{i}.mp4")
+        with open(ruta, "wb") as f:
+            f.write(r.content)
+        rutas.append(ruta)
+    return rutas, ultimo
+
+
+def confirmar(ultimo_update_id):
+    """Marca los mensajes como leídos para no volver a procesarlos."""
+    if activo() and ultimo_update_id is not None:
+        _api("getUpdates", json={"offset": ultimo_update_id + 1, "timeout": 0})
