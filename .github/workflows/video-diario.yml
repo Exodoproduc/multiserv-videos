@@ -69,6 +69,7 @@ jobs:
           path: |
             salida/*/video.mp4
             salida/*/guion.json
+            salida/*/clip_*.mp4
           retention-days: 14
           if-no-files-found: ignore
 

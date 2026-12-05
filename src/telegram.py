@@ -48,7 +48,8 @@ def mensaje_prompts(plan):
               f"Servicio: <b>{esc(g['servicio'])}</b>", "",
               "1. Copia cada prompt (tócalo para copiar).",
               "2. Genera el video en Gemini o Flow, en <b>vertical 9:16</b> si te deja elegir.",
-              "3. Mándame aquí los 3 videos <b>en orden</b> (1, 2, 3) antes de las 12:00.", ""]
+              "3. Mándame aquí los 3 videos <b>en orden</b> (1, 2, 3) antes de las 12:00.",
+              "Uso los <b>últimos 3</b> que mandes. Si te equivocas, escribe /borrar y vuelve a mandarlos.", ""]
     for i, e in enumerate(g["escenas"], 1):
         partes += [f"<b>Clip {i}</b> – {esc(e.get('idea', ''))}", f"<code>{esc(e['prompt_video'])}</code>", ""]
     partes.append("Si hoy no mandas clips, a las 12:00 sale el video simple con fondo de marca.")
@@ -62,10 +63,13 @@ def descargar_clips(desde_ts, carpeta, maximo=3):
     _, chat = _cred()
     updates = _api("getUpdates", json={"timeout": 0, "allowed_updates": ["message"]})
     videos, ultimo = [], None
-    for u in updates:
+    for u in sorted(updates, key=lambda x: x["update_id"]):
         ultimo = u["update_id"]
         m = u.get("message") or {}
         if str(m.get("chat", {}).get("id")) != str(chat) or m.get("date", 0) < desde_ts:
+            continue
+        if (m.get("text") or "").strip().lower().lstrip("/") in ("borrar", "reiniciar", "reset"):
+            videos = []  # olvida los clips mandados antes de /borrar
             continue
         archivo = m.get("video") or m.get("animation")
         doc = m.get("document")
@@ -74,8 +78,9 @@ def descargar_clips(desde_ts, carpeta, maximo=3):
         if archivo:
             videos.append((m["date"], m["message_id"], archivo))
     videos.sort(key=lambda v: (v[0], v[1]))
+    print(f"   Telegram: {len(videos)} video(s) desde los prompts; uso los últimos {min(len(videos), maximo)}.")
     rutas = []
-    for i, (_, _, a) in enumerate(videos[:maximo]):
+    for i, (_, _, a) in enumerate(videos[-maximo:]):
         if a.get("file_size", 0) > 20 * 1024 * 1024:
             enviar(f"⚠️ El clip {i + 1} pesa más de 20 MB y Telegram no me deja bajarlo. Mándalo como video (no como archivo).")
             continue
