@@ -19,23 +19,29 @@
       {
         "narracion": "¿Te preocupa una auditoría o tienes retrasos en tus trámites administrativos y legales en la municipalidad?",
         "texto": "¿Problemas legales o contables en tu entidad?",
-        "prompt_video": "Cinematic vertical 9:16 shot of a stressed Peruvian male accountant looking at documents in a modern office in Huánuco, soft morning light coming through the window, green mountains visible outside, slow camera push-in, photorealistic, no text.",
+        "prompt_video": "Cinematic. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¿Te preocupa una auditoría o tienes retrasos en tus trámites administrativos y legales en la municipalidad?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
         "idea": "Empresario preocupado revisando papeles en su oficina en Huánuco.",
-        "busqueda_imagen": "business consulting meeting"
+        "busqueda_imagen": "business consulting meeting",
+        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
+        "voz_en_clip": true
       },
       {
         "narracion": "En MultiServ resolvemos tus contingencias con asesoría experta, legal, contable y administrativa para empresas y entidades públicas.",
         "texto": "Soluciones integrales para tu empresa",
-        "prompt_video": "Cinematic vertical 9:16 shot of a professional Peruvian woman and man reviewing blueprints and legal folders together in a bright office in the Andes, smiling and shaking hands, natural window lighting, steady medium shot, photorealistic, no text.",
+        "prompt_video": "Cinematic medium shot in a bright office in Huánuco, Peru, green Andean hills through the window. The man sits with a female colleague at a desk with legal folders, then turns to the camera with a calm, confident smile and speaks. Natural window light, slow push-in. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"En MultiServ resolvemos tus contingencias con asesoría experta, legal, contable y administrativa para empresas y entidades públicas.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
         "idea": "Equipo de profesionales trabajando en soluciones para empresas.",
-        "busqueda_imagen": "business consulting meeting"
+        "busqueda_imagen": "business consulting meeting",
+        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
+        "voz_en_clip": true
       },
       {
         "narracion": "Evita multas y optimiza tu gestión. Escríbenos ahora mismo al WhatsApp 945 780 475 y agenda tu asesoría.",
         "texto": "Escríbenos al WhatsApp 945 780 475",
-        "prompt_video": "Cinematic vertical 9:16 shot of a modern smartphone resting on a wooden desk with financial charts blurred in the background, a finger tapping the screen to open a chat, warm indoor lighting, top-down angle, photorealistic, no text.",
+        "prompt_video": "Cinematic close-up in a warm office in Huánuco, Peru. The man holds his smartphone up toward the camera, smiling and inviting the viewer, then points at the phone screen while he speaks. Warm indoor light, gentle handheld movement. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"Evita multas y optimiza tu gestión. Escríbenos ahora mismo al WhatsApp 945 780 475 y agenda tu asesoría.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
         "idea": "Primer plano de un celular listo para enviar un mensaje.",
-        "busqueda_imagen": "business consulting meeting"
+        "busqueda_imagen": "business consulting meeting",
+        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
+        "voz_en_clip": true
       }
     ],
     "servicio": "Asesoría legal, contable y administrativa para empresas y entidades públicas",

@@ -21,6 +21,18 @@ def duracion(ruta):
     raise RuntimeError(f"No pude leer la duración de {ruta}")
 
 
+def tiene_audio(ruta, umbral_db=-45.0):
+    """True si el clip trae audio con sonido real (no silencio)."""
+    salida = subprocess.run([FFMPEG, "-i", ruta, "-map", "0:a:0?", "-af", "volumedetect", "-f", "null", "-"],
+                            capture_output=True, text=True).stderr
+    if "Audio:" not in salida:
+        return False
+    for linea in salida.splitlines():
+        if "mean_volume:" in linea:
+            return float(linea.split("mean_volume:")[1].split("dB")[0]) > umbral_db
+    return False
+
+
 async def _tts(texto, voz, velocidad, ruta):
     await edge_tts.Communicate(texto, voz, rate=velocidad).save(ruta)
 

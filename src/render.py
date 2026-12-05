@@ -119,12 +119,34 @@ def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46):
 
 
 def clip_escena_video(video_ruta, capa_ruta, audio_ruta, seg, colores, ruta):
-    """Escena con un clip (Veo/Gemini) de fondo: recorta a 9:16, quita su audio, oscurece un poco y pone la capa."""
+    """Escena con un clip (Veo/Gemini) de fondo: recorta a 9:16, oscurece un poco y pone la capa.
+
+    audio_ruta=None -> usa la voz del propio clip (el personaje habla) y la escena dura lo que dura el clip.
+    Con audio_ruta -> quita el audio del clip y usa la narración automática.
+    """
     from medios import duracion
     dur = max(duracion(video_ruta), 0.5)
+    azul = colores["azul_oscuro"].lstrip("#")
+    if audio_ruta is None:
+        seg = dur
+        filtro = (
+            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+            f"fps={FPS},drawbox=x=0:y=0:w=iw:h=ih:color=0x{azul}@0.20:t=fill[bg];"
+            f"[bg][1:v]overlay=0:0,format=yuv420p[v];"
+            f"[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad=whole_dur={seg:.3f}[a]"
+        )
+        subprocess.run(
+            [FFMPEG, "-y", "-loglevel", "error", "-i", video_ruta,
+             "-loop", "1", "-framerate", str(FPS), "-t", f"{seg:.3f}", "-i", capa_ruta,
+             "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
+             "-t", f"{seg:.3f}", "-r", str(FPS),
+             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", ruta],
+            check=True,
+        )
+        return ruta
     # Si la voz dura más que el clip, primero lo ralentizo un poco (hasta 1.3x) y luego repito.
     lento = min(max(seg / dur, 1.0), 1.3)
-    azul = colores["azul_oscuro"].lstrip("#")
     filtro = (
         f"[0:v]setpts={lento:.3f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
         f"fps={FPS},drawbox=x=0:y=0:w=iw:h=ih:color=0x{azul}@0.30:t=fill[bg];"

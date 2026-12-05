@@ -103,18 +103,25 @@ def main():
     escenas, fotos_usadas = [], set()
     total = len(g["escenas"])
     for i, e in enumerate(g["escenas"]):
-        audio = os.path.join(carpeta, f"voz_{i}.mp3")
-        seg = medios.generar_voz(e["narracion"], negocio["voz"], negocio["velocidad_voz"], audio) + 0.35
         salida = os.path.join(carpeta, f"escena_{i}.mp4")
+        # Si el clip de esta escena trae voz propia (el personaje habla), uso ese audio y no la voz automática.
+        voz_del_clip = bool(clips) and i < len(clips) and medios.tiene_audio(clips[i])
+        audio, seg = None, 0.0
+        if not voz_del_clip:
+            audio = os.path.join(carpeta, f"voz_{i}.mp3")
+            seg = medios.generar_voz(e["narracion"], negocio["voz"], negocio["velocidad_voz"], audio) + 0.35
         if clips:
             capa = render.capa_texto(e["texto"], negocio, i, total, os.path.join(carpeta, f"capa_{i}.png"), alto_texto=0.70)
             escenas.append(render.clip_escena_video(clips[i % len(clips)], capa, audio, seg, negocio["colores"], salida))
+            if voz_del_clip:
+                seg = medios.duracion(salida)
         else:
             foto = medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)
             bg = render.fondo(foto, negocio["colores"], i, os.path.join(carpeta, f"fondo_{i}.jpg"))
             capa = render.capa_texto(e["texto"], negocio, i, total, os.path.join(carpeta, f"capa_{i}.png"))
             escenas.append(render.clip_escena(bg, capa, audio, seg, i, salida))
-        print(f"   escena {i + 1}/{total} ({seg:.1f}s){' con clip' if clips else ''}")
+        origen = " · clip con su voz" if voz_del_clip else (" · clip + voz automática" if clips else "")
+        print(f"   escena {i + 1}/{total} ({seg:.1f}s){origen}")
 
     print("3) Uniendo video…")
     musica = os.path.join(RAIZ, "assets/musica.mp3")

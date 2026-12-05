@@ -36,13 +36,30 @@ Responde SOLO con JSON válido con esta forma:
 EXTRA_NORMAL = ('- "busqueda_imagen": 2 o 3 palabras EN INGLÉS para buscar una foto de stock que acompañe la escena.\n')
 CAMPOS_NORMAL = '"narracion": "...", "texto": "...", "busqueda_imagen": "..."'
 
-EXTRA_CLIPS = """- "prompt_video": prompt EN INGLÉS para generar un clip de 8 segundos con Veo que sirva de fondo a la escena.
-  Debe describir UNA toma cinematográfica realista en formato vertical 9:16: sujeto, acción, lugar, luz y movimiento de cámara.
-  Ambientado en Huánuco, Perú (ciudad andina, gente peruana, cerros verdes). Sin texto, sin letreros, sin logos,
-  sin subtítulos y sin personas hablando a cámara. Termina el prompt con: "Vertical 9:16, photorealistic, no text."
+EXTRA_CLIPS = """- IMPORTANTE: la "narracion" la dirá EN VOZ ALTA una persona dentro del clip de 8 segundos, así que debe ser
+  natural para decirla en 6 o 7 segundos (máximo 16 palabras). En la escena final, la persona dice el WhatsApp {whatsapp}.
+- "hablante": EN INGLÉS, quién dice la frase (ej. "a Peruvian man in his 40s wearing a blue shirt").
+- "prompt_video": EN INGLÉS, la toma de 8 segundos para Veo: UNA escena cinematográfica realista en formato vertical 9:16
+  donde el hablante aparece en cuadro y habla (a cámara o a otra persona). Describe lugar, acción, luz y movimiento de cámara.
+  Ambientado en Huánuco, Perú (ciudad andina, gente peruana, cerros verdes). Sin texto, letreros ni logos.
+  NO escribas el diálogo aquí: lo agrego yo.
 - "idea": en español, una frase corta que explique qué se verá en el clip.
 """
-CAMPOS_CLIPS = '"narracion": "...", "texto": "...", "prompt_video": "...", "idea": "..."'
+CAMPOS_CLIPS = '"narracion": "...", "texto": "...", "hablante": "...", "prompt_video": "...", "idea": "..."'
+
+DIALOGO = (' {hablante_cap} says in Spanish with a Peruvian accent, clearly and naturally: "{narracion}" '
+           "Audio: only this voice and soft ambient sound, no music. "
+           "Vertical 9:16, photorealistic, no text, no subtitles.")
+
+
+def _con_dialogo(e):
+    """Agrega al prompt de Veo la frase exacta que debe decir la persona."""
+    base = e["prompt_video"].strip().rstrip(".")
+    base = re.sub(r"\s*Vertical 9:16[^.]*\.?$", "", base, flags=re.I).rstrip(".")
+    hablante = (e.get("hablante") or "the person").strip().rstrip(".")
+    e["prompt_video"] = base + "." + DIALOGO.format(hablante_cap=hablante[:1].upper() + hablante[1:],
+                                                     narracion=e["narracion"].strip())
+    e["voz_en_clip"] = True
 
 ANGULOS = [
     "un problema común que tienen las empresas o municipalidades y cómo lo resolvemos",
@@ -71,12 +88,16 @@ def _plantilla(negocio, serv, modo):
         {"narracion": f"Escríbenos hoy al WhatsApp {w} y pide tu cotización sin compromiso.", "texto": f"WhatsApp {w}"},
     ]
     if modo == "clips":
-        escenas = [escenas[0], escenas[2], escenas[4]]
+        escenas = [
+            {"narracion": f"¿Necesitas {corto.lower()} en Huánuco? Te tenemos una solución.", "texto": "¿Buscas una empresa seria?"},
+            {"narracion": "En MultiServ lo hacemos rápido, seguro y con garantía.", "texto": corto[:40]},
+            {"narracion": f"Escríbenos al WhatsApp {w} y pide tu cotización.", "texto": f"WhatsApp {w}"},
+        ]
         for e in escenas:
-            e["prompt_video"] = (f"Cinematic shot of a professional team in Huánuco, Peru, working on: {serv['busqueda_imagen']}. "
-                                 "Slow dolly-in, natural daylight, Andean green hills in the background. "
-                                 "Vertical 9:16, photorealistic, no text.")
-            e["idea"] = f"Equipo trabajando en {corto.lower()}"
+            e["hablante"] = "a friendly Peruvian professional in his 30s"
+            e["prompt_video"] = (f"Cinematic medium shot in Huánuco, Peru: the professional talks to the camera at a workplace "
+                                 f"related to {serv['busqueda_imagen']}. Slow dolly-in, natural daylight, Andean green hills behind.")
+            e["idea"] = f"Profesional hablando a cámara sobre {corto.lower()}"
     return {
         "titulo": f"{corto} en Huánuco | MultiServ"[:70],
         "descripcion": f"En MultiServ te ayudamos con {serv['servicio'].lower()}. Escríbenos al WhatsApp {w}.",
@@ -104,8 +125,8 @@ def escribir_guion(negocio, historial, modo="normal"):
             angulo=random.choice(ANGULOS),
             duracion="25 a 30" if clips else "30 a 45",
             n=3 if clips else 5,
-            palabras=22 if clips else 28,
-            extra=EXTRA_CLIPS if clips else EXTRA_NORMAL,
+            palabras=16 if clips else 28,
+            extra=EXTRA_CLIPS.replace("{whatsapp}", negocio["whatsapp"]) if clips else EXTRA_NORMAL,
             campos=CAMPOS_CLIPS if clips else CAMPOS_NORMAL,
             **negocio, **serv,
         )
@@ -125,6 +146,8 @@ def escribir_guion(negocio, historial, modo="normal"):
     guion["modo"] = modo
     for e in guion["escenas"]:
         e.setdefault("busqueda_imagen", serv["busqueda_imagen"])
+        if modo == "clips":
+            _con_dialogo(e)
     tags = guion.get("hashtags", []) + negocio["hashtags_base"]
     guion["hashtags"] = list(dict.fromkeys(t if t.startswith("#") else "#" + t for t in tags))[:10]
     return guion
