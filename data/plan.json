@@ -46,5 +46,15 @@
     ],
     "servicio": "Asesoría legal, contable y administrativa para empresas y entidades públicas",
     "modo": "clips"
-  }
+  },
+  "seleccion": [
+    1,
+    4,
+    3
+  ],
+  "voz_clip": [
+    "no",
+    "si",
+    "no"
+  ]
 }

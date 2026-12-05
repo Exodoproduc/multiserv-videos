@@ -56,8 +56,12 @@ def mensaje_prompts(plan):
     return "\n".join(partes)
 
 
-def descargar_clips(desde_ts, carpeta, maximo=3):
-    """Descarga los videos que mandaste al bot después de `desde_ts` (epoch). Devuelve (rutas, ultimo_update_id)."""
+def descargar_clips(desde_ts, carpeta, maximo=3, seleccion=None):
+    """Descarga los videos que mandaste al bot después de `desde_ts` (epoch). Devuelve (rutas, ultimo_update_id).
+
+    seleccion: lista de números (1 = primer video recibido) para elegir clips y su orden a mano, ej. [1, 4, 3].
+    Sin selección se usan los últimos `maximo`.
+    """
     if not activo():
         return [], None
     _, chat = _cred()
@@ -78,9 +82,14 @@ def descargar_clips(desde_ts, carpeta, maximo=3):
         if archivo:
             videos.append((m["date"], m["message_id"], archivo))
     videos.sort(key=lambda v: (v[0], v[1]))
-    print(f"   Telegram: {len(videos)} video(s) desde los prompts; uso los últimos {min(len(videos), maximo)}.")
+    if seleccion:
+        elegidos = [videos[k - 1] for k in seleccion if 1 <= k <= len(videos)]
+        print(f"   Telegram: {len(videos)} video(s) desde los prompts; uso los elegidos {seleccion}.")
+    else:
+        elegidos = videos[-maximo:]
+        print(f"   Telegram: {len(videos)} video(s) desde los prompts; uso los últimos {len(elegidos)}.")
     rutas = []
-    for i, (_, _, a) in enumerate(videos[-maximo:]):
+    for i, (_, _, a) in enumerate(elegidos):
         if a.get("file_size", 0) > 20 * 1024 * 1024:
             enviar(f"⚠️ El clip {i + 1} pesa más de 20 MB y Telegram no me deja bajarlo. Mándalo como video (no como archivo).")
             continue

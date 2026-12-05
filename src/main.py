@@ -90,7 +90,8 @@ def main():
             clips = args.clips
         else:
             try:
-                clips, ultimo_update = telegram.descargar_clips(plan["enviado_en"], carpeta)
+                clips, ultimo_update = telegram.descargar_clips(plan["enviado_en"], carpeta,
+                                                                seleccion=plan.get("seleccion"))
             except Exception as e:  # noqa: BLE001
                 print(f"   No pude leer Telegram: {e}")
     else:
@@ -105,7 +106,10 @@ def main():
     for i, e in enumerate(g["escenas"]):
         salida = os.path.join(carpeta, f"escena_{i}.mp4")
         # Si el clip de esta escena trae voz propia (el personaje habla), uso ese audio y no la voz automática.
-        voz_del_clip = bool(clips) and i < len(clips) and medios.tiene_audio(clips[i])
+        # plan["voz_clip"] permite forzarlo por escena: "si" (voz del clip), "no" (voz automática) o "auto".
+        forzar = ((plan or {}).get("voz_clip") or [])
+        modo_voz = forzar[i] if i < len(forzar) and g is (plan or {}).get("guion") else "auto"
+        voz_del_clip = bool(clips) and i < len(clips) and modo_voz != "no" and medios.tiene_audio(clips[i])
         audio, seg = None, 0.0
         if not voz_del_clip:
             audio = os.path.join(carpeta, f"voz_{i}.mp3")
