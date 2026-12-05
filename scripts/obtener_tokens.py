@@ -98,24 +98,83 @@ def tiktok():
     guardar("TIKTOK_REFRESH_TOKEN", datos["refresh_token"])
 
 
+VENTANAS = "--ventanas" in sys.argv and sys.platform == "darwin"
+
+
+def _osa(script):
+    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("Cancelado.")
+    return r.stdout.strip()
+
+
+def _q(texto):
+    return '"' + texto.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def pedir(mensaje, oculto=False):
+    """Pide un dato. Con --ventanas usa una ventana de macOS en vez de la terminal."""
+    if VENTANAS:
+        extra = " with hidden answer" if oculto else ""
+        return "".join(_osa(
+            f"with timeout of 1800 seconds\n"
+            f"text returned of (display dialog {_q(mensaje)} default answer \"\"{extra} "
+            f"with title \"MultiServ Videos\" buttons {{\"Cancelar\", \"Siguiente\"}} default button \"Siguiente\")\n"
+            f"end timeout").split())
+    return "".join((getpass.getpass if oculto else input)(mensaje + " ").split())
+
+
+def avisar(mensaje):
+    print(mensaje)
+    if VENTANAS:
+        subprocess.run(["osascript", "-e", f"display dialog {_q(mensaje)} with title \"MultiServ Videos\" "
+                        "buttons {\"OK\"} default button \"OK\""], capture_output=True)
+
+
+def elegir(opciones, mensaje):
+    if VENTANAS:
+        lista = "{" + ", ".join(_q(o) for o in opciones) + "}"
+        r = _osa(f"with timeout of 1800 seconds\nchoose from list {lista} with prompt {_q(mensaje)} "
+                 f"with title \"MultiServ Videos\" default items {{{_q(opciones[0])}}}\nend timeout")
+        if r == "false":
+            sys.exit("Cancelado.")
+        return opciones.index(r)
+    for i, o in enumerate(opciones):
+        print(f"  [{i}] {o}")
+    return int(input(mensaje + " ") or 0)
+
+
 def meta():
     v = os.environ.get("META_GRAPH_VERSION", "v24.0")
-    app_id = input("ID de tu app de Meta (Identificador de la app): ").strip()
-    app_secret = getpass.getpass("Clave secreta de la app (no se verá al pegar): ").strip()
-    corto = getpass.getpass("Token de usuario del Graph API Explorer (no se verá al pegar): ").strip()
+    for intento in range(3):
+        app_id = pedir("Paso 1 de 3 – Pega el IDENTIFICADOR DE LA APP\n(un número de ~15 dígitos, en "
+                       "developers.facebook.com → tu app → Configuración de la app → Básica):")
+        if app_id.isdigit():
+            break
+        print(f"  intento {intento + 1}: valor no numérico de {len(app_id)} caracteres")
+        avisar("El cuadro quedó vacío o no es un número." if not app_id else
+               f"Eso no es el identificador de la app (empieza con «{app_id[:3]}…»).\n"
+               "El identificador es SOLO NÚMEROS. Cópialo con el botón de copiar que está al lado.")
+    else:
+        sys.exit(1)
+    app_secret = pedir("Paso 2 de 3 – Pega la CLAVE SECRETA DE LA APP\n(misma página, botón «Mostrar»; "
+                       "son 32 letras y números):", oculto=True)
+    corto = pedir("Paso 3 de 3 – Pega el TOKEN DE USUARIO\n(el texto largo que empieza con EAA, "
+                  "del Graph API Explorer):", oculto=True)
     largo = requests.get(f"https://graph.facebook.com/{v}/oauth/access_token", params={
         "grant_type": "fb_exchange_token", "client_id": app_id, "client_secret": app_secret,
         "fb_exchange_token": corto}, timeout=30).json()
     if "access_token" not in largo:
-        sys.exit(f"Meta respondió: {largo}")
+        avisar(f"Meta rechazó los datos: {largo.get('error', {}).get('message', largo)}")
+        sys.exit(1)
     paginas = requests.get(f"https://graph.facebook.com/{v}/me/accounts", params={
         "access_token": largo["access_token"], "fields": "id,name,access_token,instagram_business_account"},
         timeout=30).json().get("data", [])
     if not paginas:
-        sys.exit("No encontré páginas. Revisa que el token tenga pages_show_list y pages_manage_posts.")
-    for i, p in enumerate(paginas):
-        print(f"  [{i}] {p['name']}")
-    p = paginas[int(input("Número de la página de MultiServ: ") or 0)]
+        avisar("No encontré páginas. Al generar el token, marca la página de MultiServ y agrega "
+               "el permiso pages_show_list.")
+        sys.exit(1)
+    p = paginas[elegir([x["name"] for x in paginas], "¿Cuál es la página de MultiServ?")]
     print(f"\nSecretos de Facebook/Instagram para «{p['name']}» (el token de página no caduca):")
     guardar("FB_PAGE_ID", p["id"])
     guardar("FB_PAGE_TOKEN", p["access_token"])
@@ -130,7 +189,8 @@ def meta():
         x["permission"] for x in perm if x.get("status") == "granted"}
     if faltan:
         print(f"  ! Al token le faltan permisos: {', '.join(sorted(faltan))}")
-    print("\nListo. Ya puedes cerrar esta pestaña.")
+    avisar(f"Listo: Facebook{' e Instagram' if ig else ''} conectado para «{p['name']}»."
+           + ("" if ig else "\nInstagram no está vinculado a esta página, así que se omitirá."))
 
 
 if __name__ == "__main__":
