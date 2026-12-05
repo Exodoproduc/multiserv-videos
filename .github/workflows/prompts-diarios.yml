@@ -2,7 +2,7 @@ name: Prompts del día (Telegram)
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # 7:00 a.m. hora de Perú (UTC-5)
+    - cron: "7 12 * * *"   # 7:07 a.m. hora de Perú (UTC-5)
   workflow_dispatch:
 
 permissions:

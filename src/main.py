@@ -46,6 +46,10 @@ def hoy():
 
 def hacer_plan(negocio, historial):
     """Mañana: guion de 3 escenas + prompts para Veo, enviados por Telegram."""
+    previo = cargar_json(PLAN, None)
+    if previo and previo.get("fecha") == hoy():
+        print(f"Ya hay plan para hoy ({previo['guion']['servicio']}); no lo reemplazo.")
+        return
     g = mod_guion.escribir_guion(negocio, historial, modo="clips")
     plan = {"fecha": hoy(), "enviado_en": int(time.time()), "usado": False, "guion": g}
     guardar_json(PLAN, plan)

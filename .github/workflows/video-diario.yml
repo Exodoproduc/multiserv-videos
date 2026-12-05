@@ -2,7 +2,7 @@ name: Video diario MultiServ
 
 on:
   schedule:
-    - cron: "0 17 * * *"   # 12:00 del mediodía hora de Perú (UTC-5)
+    - cron: "3 17 * * *"   # 12:03 del mediodía hora de Perú (UTC-5)
   workflow_dispatch:
     inputs:
       subir:
