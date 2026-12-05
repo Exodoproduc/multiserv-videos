@@ -55,7 +55,8 @@ DIALOGO = (' {hablante_cap} says in Spanish with a Peruvian accent, clearly and 
 def _con_dialogo(e):
     """Agrega al prompt de Veo la frase exacta que debe decir la persona."""
     base = e["prompt_video"].strip().rstrip(".")
-    base = re.sub(r"\s*Vertical 9:16[^.]*\.?$", "", base, flags=re.I).rstrip(".")
+    # quita solo el cierre "Vertical 9:16, photorealistic, no text" si Gemini lo puso al final
+    base = re.sub(r"[\s,.]*Vertical 9:16,\s*photorealistic,\s*no text\s*$", "", base, flags=re.I).rstrip(" .")
     hablante = (e.get("hablante") or "the person").strip().rstrip(".")
     e["prompt_video"] = base + "." + DIALOGO.format(hablante_cap=hablante[:1].upper() + hablante[1:],
                                                      narracion=e["narracion"].strip())
