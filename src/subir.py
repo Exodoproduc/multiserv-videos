@@ -138,7 +138,7 @@ def tiktok(video, g):
         if estado in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
             break
     if estado == "SEND_TO_USER_INBOX":
-        return "en tu bandeja de TikTok: abre la notificación y toca Publicar"
+        return f"en tu bandeja de TikTok (Bandeja de entrada → notificaciones del sistema), publish_id={pid}"
     if estado == "PUBLISH_COMPLETE":
         return "publicado"
     return f"subido, TikTok aún lo procesa ({estado}), publish_id={pid}"
