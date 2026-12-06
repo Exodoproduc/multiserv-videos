@@ -1,60 +1,52 @@
 {
-  "fecha": "2026-12-05",
-  "enviado_en": 1796473125,
-  "usado": true,
+  "fecha": "2026-12-06",
+  "enviado_en": 1796572442,
+  "usado": false,
   "guion": {
-    "titulo": "Asesoría legal y contable para empresas en Huánuco",
-    "descripcion": "¿Problemas legales o contables en tu empresa o municipalidad? En MultiServ te ayudamos a resolverlos con total seguridad y experiencia.",
+    "titulo": "Lotes en Colpa Alta desde S/ 55,656",
+    "descripcion": "¿Buscas terreno en Huánuco? Tenemos lotes desde S/ 55,656 en Colpa Alta, Amarilis. Inscritos en SUNARP y con posesión inmediata. Escríbenos al 945 780 475.",
     "hashtags": [
-      "#MultiServHuanuco",
-      "#AsesoriaLegal",
-      "#ContabilidadEmpresarial",
-      "#HuanucoPeru",
-      "#GestionPublica",
-      "#MultiServ",
+      "#LotesLaJoya",
+      "#ColpaAlta",
+      "#Amarilis",
       "#Huanuco",
-      "#Peru"
+      "#MultiServ",
+      "#TerrenosPeru",
+      "#LaJoyaColpa",
+      "#LotesEnHuanuco",
+      "#Terrenos",
+      "#UrbaCenter"
     ],
     "escenas": [
       {
-        "narracion": "¿Te preocupa una auditoría o tienes retrasos en tus trámites administrativos y legales en la municipalidad?",
-        "texto": "¿Problemas legales o contables en tu entidad?",
-        "prompt_video": "Cinematic vertical 9:16 shot of a stressed Peruvian male accountant looking at documents in a modern office in Huánuco, soft morning light coming through the window, green mountains visible outside, slow camera push-in, photorealistic, no text. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¿Te preocupa una auditoría o tienes retrasos en tus trámites administrativos y legales en la municipalidad?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Empresario preocupado revisando papeles en su oficina en Huánuco.",
-        "busqueda_imagen": "business consulting meeting",
-        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
+        "narracion": "¿Buscas comprar un terreno seguro en Huánuco a un precio accesible?",
+        "texto": "Terrenos seguros desde S/ 55,656",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, talking directly to the camera with a natural and welcoming expression. Background shows a modern rented office in Huanuco with warm lighting and blurred indoor plants. Realistic, high quality, no text, no logos. A friendly Peruvian real estate advisor in his 30s, white shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¿Buscas comprar un terreno seguro en Huánuco a un precio accesible?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesor hablando a la cámara en una oficina en Huánuco.",
+        "busqueda_imagen": "",
+        "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "En MultiServ resolvemos tus contingencias con asesoría experta, legal, contable y administrativa para empresas y entidades públicas.",
-        "texto": "Soluciones integrales para tu empresa",
-        "prompt_video": "Cinematic medium shot in a bright office in Huánuco, Peru, green Andean hills through the window. The man sits with a female colleague at a desk with legal folders, then turns to the camera with a calm, confident smile and speaks. Natural window light, slow push-in. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"En MultiServ resolvemos tus contingencias con asesoría experta, legal, contable y administrativa para empresas y entidades públicas.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Equipo de profesionales trabajando en soluciones para empresas.",
-        "busqueda_imagen": "business consulting meeting",
-        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
-        "voz_en_clip": true
+        "narracion": "Conoce La Joya en Colpa Alta, Amarilis. Lotes desde 90 metros cuadrados con precios desde 55,656 soles. Terrenos inscritos en SUNARP y con posesión inmediata.",
+        "texto": "Desde S/ 55,656 en Colpa Alta",
+        "busqueda_imagen": "",
+        "fondo": "real"
       },
       {
-        "narracion": "Evita multas y optimiza tu gestión. Escríbenos ahora mismo al WhatsApp 945 780 475 y agenda tu asesoría.",
-        "texto": "Escríbenos al WhatsApp 945 780 475",
-        "prompt_video": "Cinematic close-up in a warm office in Huánuco, Peru. The man holds his smartphone up toward the camera, smiling and inviting the viewer, then points at the phone screen while he speaks. Warm indoor light, gentle handheld movement. A Peruvian man in his 40s with glasses, a short beard and a dark shirt says in Spanish with a Peruvian accent, clearly and naturally: \"Evita multas y optimiza tu gestión. Escríbenos ahora mismo al WhatsApp 945 780 475 y agenda tu asesoría.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Primer plano de un celular listo para enviar un mensaje.",
-        "busqueda_imagen": "business consulting meeting",
-        "hablante": "a Peruvian man in his 40s with glasses, a short beard and a dark shirt",
+        "narracion": "¡Escríbenos ahora al 945 780 475 y agenda tu visita hoy mismo!",
+        "texto": "Escribe al 945 780 475",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, smiling and pointing slightly forward as if inviting the viewer. Background shows a scenic viewpoint in Huanuco with green Andean hills under daylight. Realistic, high quality, no text, no logos. A friendly Peruvian real estate advisor in his 30s, white shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¡Escríbenos ahora al 945 780 475 y agenda tu visita hoy mismo!\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesor invitando a escribir al WhatsApp desde un mirador.",
+        "busqueda_imagen": "",
+        "fondo": "clip",
         "voz_en_clip": true
       }
     ],
-    "servicio": "Asesoría legal, contable y administrativa para empresas y entidades públicas",
-    "modo": "clips"
-  },
-  "seleccion": [
-    1,
-    4,
-    3
-  ],
-  "voz_clip": [
-    "no",
-    "si",
-    "no"
-  ]
+    "servicio": "Lotes La Joya – Colpa Alta",
+    "modo": "clips",
+    "campana": true
+  }
 }
