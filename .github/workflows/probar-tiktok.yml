@@ -2,6 +2,12 @@ name: Probar TikTok (solo borrador)
 
 on:
   workflow_dispatch:
+    inputs:
+      solo_token:
+        description: "si = solo renovar el token y ver la cuenta (no sube video)"
+        type: choice
+        options: ["no", "si"]
+        default: "no"
 
 permissions:
   contents: write
@@ -28,6 +34,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Crear video de prueba (sin publicar)
+        if: github.event.inputs.solo_token != 'si'
         env:
           FFMPEG: ffmpeg
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -39,6 +46,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_CLAVE: ${{ secrets.TIKTOK_CLAVE }}
           TIKTOK_MODE: inbox
+          SOLO_TOKEN: ${{ github.event.inputs.solo_token }}
         run: python scripts/probar_tiktok.py
 
       - name: Guardar el token nuevo de TikTok

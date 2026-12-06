@@ -9,6 +9,16 @@ sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 import subir  # noqa: E402
 
+if os.environ.get("SOLO_TOKEN") == "si":
+    import requests
+    acceso = subir._tiktok_acceso()
+    if not acceso:
+        sys.exit("Faltan las claves de TikTok.")
+    yo = requests.get(f"{subir.TIKTOK_API}/user/info/", params={"fields": "display_name"},
+                      headers={"Authorization": f"Bearer {acceso}"}, timeout=30).json()
+    print("TikTok OK, cuenta:", yo.get("data", {}).get("user", {}).get("display_name"))
+    sys.exit(0)
+
 videos = sorted(glob.glob(os.path.join(RAIZ, "salida", "*", "video.mp4")))
 if not videos:
     sys.exit("No hay ningún video en salida/")
