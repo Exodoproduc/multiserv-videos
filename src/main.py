@@ -128,7 +128,11 @@ def main():
         salida = os.path.join(carpeta, f"escena_{i}.mp4")
         clip, clip_propio = None, False
         if clips and e.get("fondo") != "real":
-            clip, clip_propio = clips[k_clip % len(clips)], k_clip < len(clips)
+            if k_clip < len(clips):
+                clip, clip_propio = clips[k_clip], True
+            elif not any(medios.tiene_audio(c) for c in clips):
+                clip = clips[k_clip % len(clips)]  # tomas de apoyo sin voz: se pueden repetir
+            # si faltan clips con persona hablando, no repito (se verían los labios desfasados): va imagen
             k_clip += 1
         # Si el clip de esta escena trae voz propia (el personaje habla), uso ese audio y no la voz automática.
         # plan["voz_clip"] permite forzarlo por escena: "si" (voz del clip), "no" (voz automática) o "auto".
