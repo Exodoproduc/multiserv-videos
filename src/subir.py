@@ -9,6 +9,8 @@ import traceback
 
 import requests
 
+import secreto
+
 GRAPH = os.environ.get("META_GRAPH_VERSION", "v24.0")
 
 
@@ -61,44 +63,85 @@ def youtube(video, g):
 
 
 # ---------------- TikTok ----------------
-def tiktok(video, g):
-    cred = _env("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
+TIKTOK_API = "https://open.tiktokapis.com/v2"
+MB = 1024 * 1024
+
+
+def _tiktok_acceso():
+    """Renueva el acceso. TikTok cambia el refresh token en cada uso: guardo el nuevo cifrado al instante."""
+    cred = _env("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_CLAVE")
     if not cred:
-        return "omitido (faltan claves)"
-    ck, cs, refresh = cred
-    tok = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
+        return None
+    ck, cs, clave = cred
+    refresh = secreto.leer("tiktok_token", clave)
+    if not refresh:
+        return None
+    d = requests.post(f"{TIKTOK_API}/oauth/token/", data={
         "client_key": ck, "client_secret": cs, "grant_type": "refresh_token", "refresh_token": refresh,
-    }, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30)
-    tok.raise_for_status()
-    datos_tok = tok.json()
-    if "access_token" not in datos_tok:
-        raise RuntimeError(f"TikTok no devolvió token: {datos_tok}")
-    acceso = datos_tok["access_token"]
-    if datos_tok.get("refresh_token") and datos_tok["refresh_token"] != refresh:
-        print("AVISO: TikTok entregó un refresh token nuevo. Actualiza el secreto TIKTOK_REFRESH_TOKEN.")
+    }, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30).json()
+    if "access_token" not in d:
+        raise RuntimeError(f"TikTok no renovó el acceso ({d.get('error')}: {d.get('error_description')}). "
+                           "Vuelve a conectarlo con: python scripts/obtener_tokens.py tiktok --ventanas")
+    if d.get("refresh_token"):
+        secreto.guardar("tiktok_token", d["refresh_token"], clave)
+    return d["access_token"]
+
+
+def _trozos(tam):
+    """TikTok pide trozos de 5 a 64 MB; un archivo de hasta 64 MB va en un solo trozo."""
+    if tam <= 64 * MB:
+        return tam, 1
+    return 10 * MB, tam // (10 * MB)
+
+
+def tiktok(video, g):
+    acceso = _tiktok_acceso()
+    if not acceso:
+        return "omitido (faltan claves)"
     tam = os.path.getsize(video)
+    trozo, n = _trozos(tam)
     cab = {"Authorization": f"Bearer {acceso}", "Content-Type": "application/json; charset=UTF-8"}
-    modo = os.environ.get("TIKTOK_MODE", "inbox")  # inbox = borrador en la app; direct = publicar (app auditada)
-    fuente = {"source": "FILE_UPLOAD", "video_size": tam, "chunk_size": tam, "total_chunk_count": 1}
+    modo = os.environ.get("TIKTOK_MODE", "inbox")  # inbox = borrador en tu bandeja; direct = publicar (app auditada)
+    fuente = {"source": "FILE_UPLOAD", "video_size": tam, "chunk_size": trozo, "total_chunk_count": n}
     if modo == "direct":
-        url = "https://open.tiktokapis.com/v2/post/publish/video/init/"
+        url = f"{TIKTOK_API}/post/publish/video/init/"
         cuerpo = {"post_info": {"title": _texto_post(g, 2200),
                                 "privacy_level": os.environ.get("TIKTOK_PRIVACY", "PUBLIC_TO_EVERYONE")},
                   "source_info": fuente}
     else:
-        url = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
+        url = f"{TIKTOK_API}/post/publish/inbox/video/init/"
         cuerpo = {"source_info": fuente}
     ini = requests.post(url, headers=cab, json=cuerpo, timeout=60)
     datos = ini.json()
     if ini.status_code != 200 or datos.get("error", {}).get("code") not in (None, "ok"):
-        raise RuntimeError(f"TikTok init: {datos}")
+        raise RuntimeError(f"TikTok init: {datos.get('error', datos)}")
+    pid, subida = datos["data"]["publish_id"], datos["data"]["upload_url"]
     with open(video, "rb") as f:
-        r = requests.put(datos["data"]["upload_url"], data=f, headers={
-            "Content-Type": "video/mp4", "Content-Length": str(tam),
-            "Content-Range": f"bytes 0-{tam - 1}/{tam}"}, timeout=600)
-    r.raise_for_status()
-    destino = "publicado" if modo == "direct" else "enviado a tu bandeja de TikTok (borrador)"
-    return f"{destino}, publish_id={datos['data']['publish_id']}"
+        for i in range(n):
+            desde = i * trozo
+            hasta = tam - 1 if i == n - 1 else desde + trozo - 1
+            f.seek(desde)
+            parte = f.read(hasta - desde + 1)
+            r = requests.put(subida, data=parte, headers={
+                "Content-Type": "video/mp4", "Content-Length": str(len(parte)),
+                "Content-Range": f"bytes {desde}-{hasta}/{tam}"}, timeout=600)
+            if r.status_code not in (200, 201, 206):
+                raise RuntimeError(f"TikTok subida trozo {i + 1}/{n}: HTTP {r.status_code} {r.text[:200]}")
+    estado = "PROCESANDO"
+    for _ in range(24):  # hasta ~4 min
+        time.sleep(10)
+        st = requests.post(f"{TIKTOK_API}/post/publish/status/fetch/", headers=cab,
+                           json={"publish_id": pid}, timeout=30).json().get("data", {})
+        estado = st.get("status", estado)
+        if estado == "FAILED":
+            raise RuntimeError(f"TikTok rechazó el video: {st.get('fail_reason')}")
+        if estado in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            break
+    if estado == "SEND_TO_USER_INBOX":
+        return "en tu bandeja de TikTok: abre la notificación y toca Publicar"
+    if estado == "PUBLISH_COMPLETE":
+        return "publicado"
+    return f"subido, TikTok aún lo procesa ({estado}), publish_id={pid}"
 
 
 # ---------------- Facebook (Reels de página) ----------------

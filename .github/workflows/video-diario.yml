@@ -46,7 +46,7 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_CLAVE: ${{ secrets.TIKTOK_CLAVE }}
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

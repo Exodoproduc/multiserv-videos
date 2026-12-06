@@ -1,7 +1,7 @@
 """Ayudante para conseguir los tokens de cada red (se corre UNA vez, en tu computadora).
 
   python scripts/obtener_tokens.py youtube
-  python scripts/obtener_tokens.py tiktok
+  python scripts/obtener_tokens.py tiktok --ventanas
   python scripts/obtener_tokens.py meta
 
 Si tienes `gh` con sesión iniciada, guarda las claves directo como Secrets del repo.
@@ -74,28 +74,79 @@ def youtube():
     guardar("YT_REFRESH_TOKEN", r.json()["refresh_token"])
 
 
+TIKTOK_PUERTO = 8766
+TIKTOK_REDIRECT = f"http://127.0.0.1:{TIKTOK_PUERTO}/callback/"
+
+
 def tiktok():
-    ck = input("TIKTOK_CLIENT_KEY: ").strip()
-    cs = input("TIKTOK_CLIENT_SECRET: ").strip()
-    redirect = input("Redirect URI que registraste en la app de TikTok (ej. https://multiserv-sitio-sigma.vercel.app/): ").strip()
-    estado = secrets.token_urlsafe(12)
+    """Login de escritorio (PKCE) con redirect a tu propia compu; el token queda cifrado en data/."""
+    import hashlib
+    import string
+    import time
+    sys.path.insert(0, os.path.join(RAIZ, "src"))
+    import secreto
+
+    ck = pedir("Paso 1 de 2 – Pega el CLIENT KEY de tu app de TikTok\n"
+               "(developers.tiktok.com → tu app → Sandbox → Credentials):")
+    cs = pedir("Paso 2 de 2 – Pega el CLIENT SECRET (misma página, botón del ojo o copiar):", oculto=True)
+    verificador = "".join(secrets.choice(string.ascii_letters + string.digits + "-._~") for _ in range(64))
+    estado = secrets.token_urlsafe(16)
     url = "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
-        "client_key": ck, "response_type": "code", "scope": "user.info.basic,video.upload,video.publish",
-        "redirect_uri": redirect, "state": estado})
-    print("Se abrirá TikTok. Acepta y luego copia la URL COMPLETA a la que te manda (aunque la página diga error).")
+        "client_key": ck, "response_type": "code", "scope": "user.info.basic,video.upload",
+        "redirect_uri": TIKTOK_REDIRECT, "state": estado,
+        "code_challenge": hashlib.sha256(verificador.encode()).hexdigest(),  # TikTok pide SHA256 en hex
+        "code_challenge_method": "S256"})
+    respuesta = {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            u = urllib.parse.urlparse(self.path)
+            q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+            if u.path.startswith("/callback") and q.get("state") == estado:
+                respuesta.update(q)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("<h2>Listo, ya puedes cerrar esta pestaña y volver.</h2>".encode())
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", TIKTOK_PUERTO), H)
+    srv.timeout = 1
+    avisar("Al pulsar OK se abrirá TikTok en el navegador.\n\n"
+           "Inicia sesión con la cuenta de TikTok de MultiServ (la que agregaste como usuario de prueba) "
+           "y pulsa «Continuar» / «Autorizar».")
     webbrowser.open(url)
-    vuelta = input("Pega aquí esa URL: ").strip()
-    code = urllib.parse.parse_qs(urllib.parse.urlparse(vuelta).query)["code"][0]
-    r = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
-        "client_key": ck, "client_secret": cs, "code": code, "grant_type": "authorization_code",
-        "redirect_uri": redirect}, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30)
-    datos = r.json()
+    limite = time.time() + 600
+    while not respuesta and time.time() < limite:
+        srv.handle_request()
+    srv.server_close()
+    if not respuesta:
+        avisar("No llegó la respuesta de TikTok en 10 minutos. Vuelve a intentarlo.")
+        sys.exit(1)
+    if "code" not in respuesta:
+        avisar(f"TikTok devolvió un error: {respuesta.get('error')} – {respuesta.get('error_description', '')}")
+        sys.exit(1)
+    datos = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
+        "client_key": ck, "client_secret": cs, "code": respuesta["code"], "grant_type": "authorization_code",
+        "redirect_uri": TIKTOK_REDIRECT, "code_verifier": verificador},
+        headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30).json()
     if "refresh_token" not in datos:
-        sys.exit(f"TikTok respondió: {datos}")
-    print("\nSecretos de TikTok (el refresh token dura 1 año):")
+        avisar(f"TikTok rechazó el código: {datos.get('error_description') or datos}")
+        sys.exit(1)
+    if "video.upload" not in datos.get("scope", ""):
+        print(f"  ! TikTok no dio el permiso video.upload (dio: {datos.get('scope')})")
+    perfil = requests.get("https://open.tiktokapis.com/v2/user/info/", params={"fields": "open_id,display_name"},
+                          headers={"Authorization": f"Bearer {datos['access_token']}"}, timeout=30).json()
+    nombre = perfil.get("data", {}).get("user", {}).get("display_name", "tu cuenta")
+    clave = secreto.nueva_clave()
+    secreto.guardar("tiktok_token", datos["refresh_token"], clave)
+    print("\nSecretos de TikTok (el token cifrado quedó en data/tiktok_token.enc):")
     guardar("TIKTOK_CLIENT_KEY", ck)
     guardar("TIKTOK_CLIENT_SECRET", cs)
-    guardar("TIKTOK_REFRESH_TOKEN", datos["refresh_token"])
+    guardar("TIKTOK_CLAVE", clave)
+    avisar(f"Listo: TikTok conectado a «{nombre}».")
 
 
 VENTANAS = "--ventanas" in sys.argv and sys.platform == "darwin"
