@@ -1,0 +1,33 @@
+name: Borrar publicación (Facebook / Instagram)
+
+on:
+  workflow_dispatch:
+    inputs:
+      facebook_id:
+        description: "video_id de Facebook a borrar (vacío = no tocar Facebook)"
+        required: false
+        default: ""
+      instagram_id:
+        description: "media_id de Instagram a borrar (vacío = no tocar Instagram)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Borrar
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_ID: ${{ github.event.inputs.facebook_id }}
+          IG_ID: ${{ github.event.inputs.instagram_id }}
+        run: python scripts/borrar_publicacion.py
