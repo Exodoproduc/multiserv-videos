@@ -176,6 +176,10 @@ def main():
                   f"<i>{telegram.esc(g['titulo'])}</i>", ""]
         lineas += [f"• {red}: {telegram.esc(r)}" for red, r in resultados.items() if not str(r).startswith("omitido")]
         telegram.enviar("\n".join(lineas))
+        # El video final, listo para subirlo a mano a TikTok (o WhatsApp) con el texto para copiar
+        texto_post = subir._texto_post(g, 800)
+        telegram.enviar_video(video, "📲 <b>Para TikTok / WhatsApp</b>: guarda este video y súbelo desde la app.\n"
+                                     f"Texto para copiar:\n<code>{telegram.esc(texto_post)}</code>")
 
     historial.append({"fecha": sello, "servicio": g["servicio"], "titulo": g["titulo"],
                       "clips": len(clips), "publicado": resultados})

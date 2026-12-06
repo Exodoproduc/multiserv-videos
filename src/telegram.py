@@ -17,9 +17,9 @@ def activo():
     return _cred()[0] is not None
 
 
-def _api(metodo, **kw):
+def _api(metodo, timeout=60, **kw):
     token, _ = _cred()
-    r = requests.post(f"https://api.telegram.org/bot{token}/{metodo}", timeout=60, **kw)
+    r = requests.post(f"https://api.telegram.org/bot{token}/{metodo}", timeout=timeout, **kw)
     datos = r.json()
     if not datos.get("ok"):
         raise RuntimeError(f"Telegram {metodo}: {datos.get('description')}")
@@ -35,6 +35,23 @@ def enviar(texto):
                                          "disable_web_page_preview": True})
     except Exception as e:  # noqa: BLE001
         print(f"Aviso: no pude enviar a Telegram: {e}")
+        return None
+
+
+def enviar_video(ruta, texto):
+    """Manda el video final a tu chat (para subirlo a mano a TikTok, WhatsApp, etc.). No rompe nada si falla."""
+    if not activo():
+        return None
+    if os.path.getsize(ruta) > 49 * 1024 * 1024:
+        return enviar("⚠️ El video pesa más de 50 MB y Telegram no me deja mandarlo. Descárgalo de GitHub Actions.")
+    try:
+        with open(ruta, "rb") as f:
+            return _api("sendVideo", timeout=300,
+                        data={"chat_id": _cred()[1], "caption": texto[:1024], "parse_mode": "HTML",
+                              "supports_streaming": "true", "width": "1080", "height": "1920"},
+                        files={"video": ("multiserv.mp4", f, "video/mp4")})
+    except Exception as e:  # noqa: BLE001
+        print(f"Aviso: no pude enviar el video a Telegram: {e}")
         return None
 
 
