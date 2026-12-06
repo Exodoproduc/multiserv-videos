@@ -11,13 +11,21 @@
     "assets/campana/la-joya/tarjeta.jpg"
   ],
   "escena_plano": "Voz en off mientras se ve el plano real de los 12 lotes.",
-  "hashtags": ["#LaJoyaColpa", "#LotesEnHuanuco", "#Terrenos", "#Amarilis", "#Huanuco", "#UrbaCenter", "#MultiServ"],
+  "hashtags": [
+    "#LaJoyaColpa",
+    "#LotesEnHuanuco",
+    "#Terrenos",
+    "#Amarilis",
+    "#Huanuco",
+    "#UrbaCenter",
+    "#MultiServ"
+  ],
   "datos": [
     "Proyecto de lotes «La Joya», en Colpa Alta, distrito de Amarilis, Huánuco (carretera Amarilis – Colpa Alta).",
     "Solo 12 lotes, de 90 a 144 m².",
     "Precios desde S/ 55,656 (lote de 92.76 m²). El metro cuadrado desde S/ 600.",
     "Lotes grandes de 144 m² desde S/ 92,435.",
-    "El terreno está inscrito en SUNARP (Registros Públicos) a nombre de la empresa y está libre de cargas y gravámenes.",
+    "El terreno del proyecto (terreno matriz) está inscrito en SUNARP (Registros Públicos) a nombre de la empresa y está libre de cargas y gravámenes.",
     "Posesión inmediata: el lote se entrega apenas el equipo de arquitectos coloca los hitos (replanteo).",
     "Entrega del título en 6 a 8 meses.",
     "La zona ya cuenta con agua, desagüe y luz. Cada lote se entrega con su caja de agua y su caja de desagüe.",
@@ -26,6 +34,7 @@
   ],
   "prohibido": [
     "No digas que los lotes ya están independizados ni que tienen habilitación urbana.",
+    "No digas que los lotes o cada lote están inscritos en SUNARP ni que tienen partida propia: lo inscrito es el terreno del proyecto.",
     "No digas que la conexión de agua, desagüe o luz está incluida, instalada o es gratis.",
     "No menciones montos de separación, cuota inicial, cuotas mensuales, crédito ni financiamiento.",
     "No inventes precios, áreas, descuentos, plazos, distancias ni beneficios que no estén en los datos.",

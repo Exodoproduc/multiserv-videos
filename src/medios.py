@@ -2,6 +2,7 @@
 import asyncio
 import os
 import random
+import re
 import subprocess
 
 import edge_tts
@@ -37,8 +38,16 @@ async def _tts(texto, voz, velocidad, ruta):
     await edge_tts.Communicate(texto, voz, rate=velocidad).save(ruta)
 
 
+def para_voz(texto):
+    """Ajusta el texto para que la voz lo lea bien: «S/ 55,656» -> «55656 soles», «m²» -> «metros cuadrados»."""
+    texto = re.sub(r"S/\.?\s*(\d[\d,]*(?:\.\d+)?)", r"\1 soles", texto)
+    texto = re.sub(r"(?<=\d),(?=\d{3}\b)", "", texto)  # separador de miles
+    texto = re.sub(r"\s*m²|\s*m2\b", " metros cuadrados", texto)
+    return re.sub(r"soles\s+soles", "soles", texto)
+
+
 def generar_voz(texto, voz, velocidad, ruta):
-    asyncio.run(_tts(texto, voz, velocidad, ruta))
+    asyncio.run(_tts(para_voz(texto), voz, velocidad, ruta))
     return duracion(ruta)
 
 
