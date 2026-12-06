@@ -62,6 +62,122 @@ def _con_dialogo(e):
                                                      narracion=e["narracion"].strip())
     e["voz_en_clip"] = True
 
+PROMPT_CAMPANA = """Eres el community manager de {negocio} (Huánuco, Perú). Este mes promocionamos un proyecto inmobiliario:
+{proyecto}.
+
+Escribe el guion de un video corto vertical (Reels / TikTok / Shorts) de {duracion} segundos.
+
+DATOS VERDADEROS DEL PROYECTO (usa SOLO estos; no inventes nada más):
+{datos}
+
+PROHIBIDO:
+{prohibido}
+
+Ángulo de hoy: {angulo}
+
+Reglas:
+- Ortografía perfecta: todas las tildes y signos ¿¡ en "narracion" y en "texto".
+- Español peruano, cercano y confiable. Los precios, tal cual aparecen en los datos.
+- {n} escenas. La primera es un gancho que detiene el scroll (una pregunta o un problema real).
+- La última invita a escribir al WhatsApp {whatsapp} para separar tu lote o agendar una visita.
+- "narracion": lo que se dice en esa escena (máximo {palabras} palabras).
+- "texto": lo que aparece en pantalla (máximo 7 palabras, impactante, sin emojis).
+{extra}
+Responde SOLO con JSON válido con esta forma:
+{{
+  "titulo": "título para YouTube, máximo 70 caracteres",
+  "descripcion": "2 o 3 frases para la descripción del post, con los datos clave y el WhatsApp",
+  "hashtags": ["#ejemplo", "..."],
+  "escenas": [{{{campos}}}]
+}}"""
+
+EXTRA_CAMPANA_CLIPS = """- Escenas 1 y 3: la "narracion" la dice EN VOZ ALTA una persona dentro de un clip de 8 segundos (máximo 16
+  palabras, natural para decirla en 6 o 7 segundos). En la escena 3 la persona dice el WhatsApp {whatsapp}.
+  · "hablante": EN INGLÉS, quién habla (ej. "a friendly Peruvian real estate advisor in his 30s, white shirt").
+  · "prompt_video": EN INGLÉS, la toma de 8 segundos para Veo, vertical 9:16, realista, con el hablante en cuadro
+    hablando. Lugar: la ciudad de Huánuco, una casa alquilada, una oficina o un mirador con cerros verdes andinos.
+    NO muestres casas nuevas, edificios, maquetas ni un terreno concreto como si fuera el proyecto. Sin texto ni logos.
+    NO escribas el diálogo aquí: lo agrego yo.
+  · "idea": en español, una frase corta de lo que se verá.
+- Escena 2: voz en off mientras se ve el PLANO REAL de los 12 lotes (máximo 24 palabras).
+  Para la escena 2 deja "hablante", "prompt_video" e "idea" como "".
+"""
+CAMPOS_CAMPANA_CLIPS = '"narracion": "...", "texto": "...", "hablante": "...", "prompt_video": "...", "idea": "..."'
+CAMPOS_CAMPANA = '"narracion": "...", "texto": "..."'
+
+
+def _plantilla_campana(c):
+    w = c["whatsapp"]
+    return {
+        "titulo": f"{c['nombre']} | Lotes desde S/ 55,656"[:70],
+        "descripcion": f"{c['nombre']}: solo 12 lotes de 90 a 144 m². Terreno inscrito en SUNARP. "
+                       f"Escríbenos al WhatsApp {w}.",
+        "hashtags": [],
+        "escenas": [
+            {"narracion": "¿Sigues pagando alquiler? Es momento de tener tu propio terreno en Huánuco.",
+             "texto": "¿Sigues pagando alquiler?"},
+            {"narracion": "En La Joya, en Colpa Alta, son solo 12 lotes de 90 a 144 metros cuadrados, desde 55 mil 656 soles.",
+             "texto": "Solo 12 lotes desde S/ 55,656"},
+            {"narracion": f"Terreno inscrito en Registros Públicos. Escríbenos al WhatsApp {w} y separa tu lote.",
+             "texto": f"WhatsApp {w}"},
+        ],
+    }
+
+
+def escribir_guion_campana(negocio, c, historial, modo="normal"):
+    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre el plano real."""
+    clave = os.environ.get("GEMINI_API_KEY")
+    clips = modo == "clips"
+    if not clave:
+        print("Sin GEMINI_API_KEY: uso el guion de plantilla de la campaña.")
+        guion = _plantilla_campana(c)
+    else:
+        prompt = PROMPT_CAMPANA.format(
+            negocio=negocio["nombre"], proyecto=c["nombre"], angulo=angulo_campana(c, historial),
+            datos="\n".join(f"- {d}" for d in c["datos"]),
+            prohibido="\n".join(f"- {p}" for p in c["prohibido"]),
+            duracion="25 a 30", n=3, palabras=24 if not clips else 16, whatsapp=c["whatsapp"],
+            extra=EXTRA_CAMPANA_CLIPS.replace("{whatsapp}", c["whatsapp"]) if clips else "",
+            campos=CAMPOS_CAMPANA_CLIPS if clips else CAMPOS_CAMPANA,
+        )
+        guion = _gemini(clave, prompt)
+    guion["servicio"] = c["nombre"]
+    guion["modo"] = modo
+    guion["campana"] = True
+    for i, e in enumerate(guion["escenas"]):
+        e.setdefault("busqueda_imagen", "")
+        if clips and i != 1 and e.get("prompt_video"):
+            e["fondo"] = "clip"
+            _con_dialogo(e)
+        else:
+            e["fondo"] = "real"
+            for k in ("hablante", "prompt_video", "idea"):
+                e.pop(k, None)
+    tags = guion.get("hashtags", []) + c.get("hashtags", []) + negocio["hashtags_base"]
+    guion["hashtags"] = list(dict.fromkeys(t if t.startswith("#") else "#" + t for t in tags))[:10]
+    return guion
+
+
+def angulo_campana(c, historial):
+    hechos = sum(1 for h in historial if h.get("servicio") == c["nombre"])
+    return c["angulos"][hechos % len(c["angulos"])]
+
+
+def _gemini(clave, prompt):
+    modelo = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    r = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+        headers={"x-goog-api-key": clave},
+        json={
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"},
+        },
+        timeout=120,
+    )
+    r.raise_for_status()
+    return _json_de_texto(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+
+
 ANGULOS = [
     "un problema común que tienen las empresas o municipalidades y cómo lo resolvemos",
     "3 señales de que necesitas este servicio",
@@ -120,7 +236,6 @@ def escribir_guion(negocio, historial, modo="normal"):
         print("Sin GEMINI_API_KEY: uso el guion de plantilla.")
         guion = _plantilla(negocio, serv, modo)
     else:
-        modelo = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
         clips = modo == "clips"
         prompt = PROMPT.format(
             angulo=random.choice(ANGULOS),
@@ -131,18 +246,7 @@ def escribir_guion(negocio, historial, modo="normal"):
             campos=CAMPOS_CLIPS if clips else CAMPOS_NORMAL,
             **negocio, **serv,
         )
-        r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-            headers={"x-goog-api-key": clave},
-            json={
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"},
-            },
-            timeout=120,
-        )
-        r.raise_for_status()
-        texto = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        guion = _json_de_texto(texto)
+        guion = _gemini(clave, prompt)
     guion["servicio"] = serv["servicio"]
     guion["modo"] = modo
     for e in guion["escenas"]:

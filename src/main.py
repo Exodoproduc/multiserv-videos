@@ -15,6 +15,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import campana  # noqa: E402
 import guion as mod_guion  # noqa: E402
 import medios  # noqa: E402
 import render  # noqa: E402
@@ -44,17 +45,23 @@ def hoy():
     return dt.datetime.now(PERU).strftime("%Y-%m-%d")
 
 
-def hacer_plan(negocio, historial):
+def nuevo_guion(negocio, historial, camp, modo):
+    if camp:
+        return mod_guion.escribir_guion_campana(negocio, camp, historial, modo=modo)
+    return mod_guion.escribir_guion(negocio, historial, modo=modo)
+
+
+def hacer_plan(negocio, historial, camp):
     """Mañana: guion de 3 escenas + prompts para Veo, enviados por Telegram."""
     previo = cargar_json(PLAN, None)
     if previo and previo.get("fecha") == hoy():
         print(f"Ya hay plan para hoy ({previo['guion']['servicio']}); no lo reemplazo.")
         return
-    g = mod_guion.escribir_guion(negocio, historial, modo="clips")
+    g = nuevo_guion(negocio, historial, camp, "clips")
     plan = {"fecha": hoy(), "enviado_en": int(time.time()), "usado": False, "guion": g}
     guardar_json(PLAN, plan)
     print(f"Plan del {plan['fecha']}: {g['servicio']}")
-    for i, e in enumerate(g["escenas"], 1):
+    for i, e in enumerate([e for e in g["escenas"] if e.get("prompt_video")], 1):
         print(f"  Clip {i}: {e['prompt_video']}")
     if telegram.enviar(telegram.mensaje_prompts(plan)):
         print("Prompts enviados por Telegram.")
@@ -71,9 +78,13 @@ def main():
 
     negocio = cargar_json(os.path.join(RAIZ, "config/negocio.json"), None)
     historial = cargar_json(HISTORIAL, [])
+    camp = campana.activa(hoy())
+    if camp:
+        print(f"Campaña activa: {camp['nombre']} (hasta {camp['hasta']})")
+        negocio = {**negocio, "whatsapp": camp.get("whatsapp", negocio["whatsapp"])}
 
     if args.accion == "plan":
-        hacer_plan(negocio, historial)
+        hacer_plan(negocio, historial, camp)
         return
 
     sello = dt.datetime.now(PERU).strftime("%Y-%m-%d_%H%M")
@@ -95,12 +106,13 @@ def main():
             clips = args.clips
         else:
             try:
-                clips, ultimo_update = telegram.descargar_clips(plan["enviado_en"], carpeta,
+                n_clips = sum(1 for e in g["escenas"] if e.get("prompt_video"))
+                clips, ultimo_update = telegram.descargar_clips(plan["enviado_en"], carpeta, maximo=n_clips,
                                                                 seleccion=plan.get("seleccion"))
             except Exception as e:  # noqa: BLE001
                 print(f"   No pude leer Telegram: {e}")
     else:
-        g = mod_guion.escribir_guion(negocio, historial, modo="clips" if args.clips else "normal")
+        g = nuevo_guion(negocio, historial, camp, "clips" if args.clips else "normal")
         clips = args.clips or []
     print(f"   Servicio: {g['servicio']}\n   Título: {g['titulo']}\n   Clips recibidos: {len(clips)}")
     guardar_json(os.path.join(carpeta, "guion.json"), g)
@@ -108,28 +120,43 @@ def main():
     print("2) Voz y escenas…")
     escenas, fotos_usadas = [], set()
     total = len(g["escenas"])
+    # Campaña: fotos/plano reales del proyecto + logo del proyecto y pie con la inmobiliaria
+    reales = campana.imagenes(camp) if (camp and g.get("campana")) else []
+    marca = dict(logo_extra=campana.ruta(camp.get("logo")), pie=camp.get("pie")) if reales else {}
+    k_clip = 0
     for i, e in enumerate(g["escenas"]):
         salida = os.path.join(carpeta, f"escena_{i}.mp4")
+        clip, clip_propio = None, False
+        if clips and e.get("fondo") != "real":
+            clip, clip_propio = clips[k_clip % len(clips)], k_clip < len(clips)
+            k_clip += 1
         # Si el clip de esta escena trae voz propia (el personaje habla), uso ese audio y no la voz automática.
         # plan["voz_clip"] permite forzarlo por escena: "si" (voz del clip), "no" (voz automática) o "auto".
         forzar = ((plan or {}).get("voz_clip") or [])
         modo_voz = forzar[i] if i < len(forzar) and g is (plan or {}).get("guion") else "auto"
-        voz_del_clip = bool(clips) and i < len(clips) and modo_voz != "no" and medios.tiene_audio(clips[i])
+        voz_del_clip = clip_propio and modo_voz != "no" and medios.tiene_audio(clip)
         audio, seg = None, 0.0
         if not voz_del_clip:
             audio = os.path.join(carpeta, f"voz_{i}.mp3")
             seg = medios.generar_voz(e["narracion"], negocio["voz"], negocio["velocidad_voz"], audio) + 0.35
-        if clips:
-            capa = render.capa_texto(e["texto"], negocio, i, total, os.path.join(carpeta, f"capa_{i}.png"), alto_texto=0.70)
-            escenas.append(render.clip_escena_video(clips[i % len(clips)], capa, audio, seg, negocio["colores"], salida))
+        capa_ruta = os.path.join(carpeta, f"capa_{i}.png")
+        if clip:
+            capa = render.capa_texto(e["texto"], negocio, i, total, capa_ruta, alto_texto=0.70, **marca)
+            escenas.append(render.clip_escena_video(clip, capa, audio, seg, negocio["colores"], salida))
             if voz_del_clip:
                 seg = medios.duracion(salida)
         else:
-            foto = medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)
+            if reales:
+                # la escena pensada para el plano usa el plano; si faltan clips, se alternan las imágenes reales
+                foto = reales[0] if (clips and e.get("fondo") == "real") else reales[(i + 1) % len(reales)]
+            else:
+                foto = medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)
             bg = render.fondo(foto, negocio["colores"], i, os.path.join(carpeta, f"fondo_{i}.jpg"))
-            capa = render.capa_texto(e["texto"], negocio, i, total, os.path.join(carpeta, f"capa_{i}.png"))
+            capa = render.capa_texto(e["texto"], negocio, i, total, capa_ruta,
+                                     alto_texto=0.72 if reales else 0.46, **marca)
             escenas.append(render.clip_escena(bg, capa, audio, seg, i, salida))
-        origen = " · clip con su voz" if voz_del_clip else (" · clip + voz automática" if clips else "")
+        origen = " · clip con su voz" if voz_del_clip else (" · clip + voz automática" if clip else
+                                                            (" · imagen real" if reales else ""))
         print(f"   escena {i + 1}/{total} ({seg:.1f}s){origen}")
 
     print("3) Uniendo video…")

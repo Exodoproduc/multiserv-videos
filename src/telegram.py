@@ -44,13 +44,18 @@ def esc(t):
 
 def mensaje_prompts(plan):
     g = plan["guion"]
+    con_clip = [e for e in g["escenas"] if e.get("prompt_video")]
+    n = len(con_clip)
+    orden = ", ".join(str(k) for k in range(1, n + 1))
     partes = [f"🎬 <b>Clips de hoy – {esc(plan['fecha'])}</b>",
-              f"Servicio: <b>{esc(g['servicio'])}</b>", "",
+              f"{'Proyecto' if g.get('campana') else 'Servicio'}: <b>{esc(g['servicio'])}</b>", "",
               "1. Copia cada prompt (tócalo para copiar).",
               "2. Genera el video en Gemini o Flow, en <b>vertical 9:16</b> si te deja elegir.",
-              "3. Mándame aquí los 3 videos <b>en orden</b> (1, 2, 3) antes de las 12:00.",
-              "Uso los <b>últimos 3</b> que mandes. Si te equivocas, escribe /borrar y vuelve a mandarlos.", ""]
-    for i, e in enumerate(g["escenas"], 1):
+              f"3. Mándame aquí los {n} videos <b>en orden</b> ({orden}) antes de las 12:00.",
+              f"Uso los <b>últimos {n}</b> que mandes. Si te equivocas, escribe /borrar y vuelve a mandarlos.", ""]
+    if g.get("campana"):
+        partes += ["(La otra escena la armo yo con el plano real de los lotes.)", ""]
+    for i, e in enumerate(con_clip, 1):
         partes += [f"<b>Clip {i}</b> – {esc(e.get('idea', ''))}", f"<code>{esc(e['prompt_video'])}</code>", ""]
     partes.append("Si hoy no mandas clips, a las 12:00 sale el video simple con fondo de marca.")
     return "\n".join(partes)

@@ -1,0 +1,46 @@
+{
+  "activa": true,
+  "desde": "2026-12-06",
+  "hasta": "2026-12-31",
+  "nombre": "Lotes La Joya – Colpa Alta",
+  "whatsapp": "945 780 475",
+  "pie": "Proyecto de Urba Center Inmobiliaria",
+  "logo": "assets/campana/la-joya/logo-la-joya.png",
+  "imagenes": [
+    "assets/campana/la-joya/plano.png",
+    "assets/campana/la-joya/tarjeta.jpg"
+  ],
+  "escena_plano": "Voz en off mientras se ve el plano real de los 12 lotes.",
+  "hashtags": ["#LaJoyaColpa", "#LotesEnHuanuco", "#Terrenos", "#Amarilis", "#Huanuco", "#UrbaCenter", "#MultiServ"],
+  "datos": [
+    "Proyecto de lotes «La Joya», en Colpa Alta, distrito de Amarilis, Huánuco (carretera Amarilis – Colpa Alta).",
+    "Solo 12 lotes, de 90 a 144 m².",
+    "Precios desde S/ 55,656 (lote de 92.76 m²). El metro cuadrado desde S/ 600.",
+    "Lotes grandes de 144 m² desde S/ 92,435.",
+    "El terreno está inscrito en SUNARP (Registros Públicos) a nombre de la empresa y está libre de cargas y gravámenes.",
+    "Posesión inmediata: el lote se entrega apenas el equipo de arquitectos coloca los hitos (replanteo).",
+    "Entrega del título en 6 a 8 meses.",
+    "La zona ya cuenta con agua, desagüe y luz. Cada lote se entrega con su caja de agua y su caja de desagüe.",
+    "La separación se hace con contrato de reserva por escrito.",
+    "Proyecto de Urba Center Inmobiliaria. Asesoría y venta: MultiServ."
+  ],
+  "prohibido": [
+    "No digas que los lotes ya están independizados ni que tienen habilitación urbana.",
+    "No digas que la conexión de agua, desagüe o luz está incluida, instalada o es gratis.",
+    "No menciones montos de separación, cuota inicial, cuotas mensuales, crédito ni financiamiento.",
+    "No inventes precios, áreas, descuentos, plazos, distancias ni beneficios que no estén en los datos.",
+    "No prometas ganancias ni que el terreno se va a revalorizar."
+  ],
+  "angulos": [
+    "precio: lotes desde S/ 55,656 en Colpa Alta",
+    "seguridad: terreno inscrito en SUNARP, libre de cargas, título en 6 a 8 meses",
+    "escasez real: solo son 12 lotes, elige el tuyo",
+    "dejar de alquilar: tener tu propio terreno para construir tu casa",
+    "servicios: zona con agua, desagüe y luz; cada lote con su caja de agua y desagüe",
+    "posesión inmediata: tu lote se entrega apenas se colocan los hitos",
+    "lotes grandes de 144 m² para tu casa o tu negocio",
+    "invitación a visitar el terreno: agenda tu visita por WhatsApp",
+    "Navidad: este fin de año dale a tu familia su propio terreno",
+    "comprar seguro: contrato por escrito y asesoría de MultiServ en todo el proceso"
+  ]
+}

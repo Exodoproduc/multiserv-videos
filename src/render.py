@@ -23,14 +23,24 @@ def fondo(foto, colores, indice, ruta):
     """Fondo de 2x tamaño (para el zoom suave). Foto recortada o degradado de marca."""
     bw, bh = W * 2, H * 2
     if foto:
-        img = Image.open(foto).convert("RGB")
-        escala = max(bw / img.width, bh / img.height)
-        img = img.resize((int(img.width * escala) + 1, int(img.height * escala) + 1), Image.LANCZOS)
+        original = Image.open(foto).convert("RGB")
+        escala = max(bw / original.width, bh / original.height)
+        img = original.resize((int(original.width * escala) + 1, int(original.height * escala) + 1), Image.LANCZOS)
         x, y = (img.width - bw) // 2, (img.height - bh) // 2
         img = img.crop((x, y, x + bw, y + bh))
         # oscurecer para que el texto se lea
         capa = Image.new("RGB", (bw, bh), _hex(colores["azul_oscuro"])[:3])
-        img = Image.blend(img, capa, 0.35)
+        if original.width > original.height:
+            # imagen horizontal (plano, foto apaisada): se ve COMPLETA arriba, sobre un fondo desenfocado
+            img = Image.blend(img.filter(ImageFilter.GaussianBlur(40)), capa, 0.75)
+            ancho = int(bw * 0.90)
+            frente = original.resize((ancho, int(original.height * ancho / original.width)), Image.LANCZOS)
+            borde = 16
+            marco = Image.new("RGB", (frente.width + 2 * borde, frente.height + 2 * borde), (255, 255, 255))
+            marco.paste(frente, (borde, borde))
+            img.paste(marco, ((bw - marco.width) // 2, int(bh * 0.40) - marco.height // 2))
+        else:
+            img = Image.blend(img, capa, 0.35)
     else:
         a, b = _hex(colores["azul_oscuro"]), _hex(colores["azul_medio"] if indice % 2 else colores["azul_claro"])
         img = Image.new("RGB", (bw, bh))
@@ -51,7 +61,12 @@ def _ajustar(texto, fuente_ruta, ancho_max, tam_max, tam_min=60, lineas_max=4):
     d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     for tam in range(tam_max, tam_min - 1, -4):
         f = ImageFont.truetype(fuente_ruta, tam)
-        palabras, lineas, actual = texto.split(), [], ""
+        palabras, lineas, actual = [], [], ""
+        for p in texto.split():  # no partir números como "945 780 475"
+            if palabras and p.isdigit() and palabras[-1].replace(" ", "").isdigit():
+                palabras[-1] += " " + p
+            else:
+                palabras.append(p)
         for p in palabras:
             prueba = (actual + " " + p).strip()
             if d.textlength(prueba, font=f) <= ancho_max:
@@ -66,10 +81,11 @@ def _ajustar(texto, fuente_ruta, ancho_max, tam_max, tam_min=60, lineas_max=4):
     return f, lineas
 
 
-def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46):
+def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46, logo_extra=None, pie=None):
     """PNG transparente con logo, texto principal y franja de WhatsApp.
 
     alto_texto: posición vertical del bloque de texto (0.46 = centro; más abajo deja ver el clip de fondo).
+    logo_extra: logo del proyecto (campaña), arriba a la derecha. pie: línea chica bajo el WhatsApp.
     """
     c = negocio["colores"]
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -85,6 +101,13 @@ def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46):
     d.text((x, 100), "Multi", font=fb, fill=_hex(c["azul_oscuro"]))
     d.text((x + d.textlength("Multi", font=fb), 100), "Serv", font=fb, fill=_hex(c["verde"]))
     d.text((x + 2, 178), "SOLUCIONES GENERALES", font=ImageFont.truetype(FUENTE_REG, 26), fill=_hex(c["azul_medio"]))
+
+    if logo_extra and os.path.exists(logo_extra):
+        # logo del proyecto sobre una placa oscura, a la derecha del encabezado
+        d.rounded_rectangle([660, 70, W - 40, 230], radius=36, fill=_hex(c["azul_oscuro"], 215))
+        le = Image.open(logo_extra).convert("RGBA")
+        le.thumbnail((W - 40 - 660 - 40, 120), Image.LANCZOS)
+        img.alpha_composite(le, (660 + (W - 40 - 660 - le.width) // 2, 150 - le.height // 2))
 
     # Texto principal centrado, sobre bloque semitransparente
     f, lineas = _ajustar(texto.upper(), FUENTE_BOLD, W - 200, 120 if alto_texto < 0.6 else 96, lineas_max=3)
@@ -108,6 +131,12 @@ def capa_texto(texto, negocio, indice, total, ruta, alto_texto=0.46):
     d.rounded_rectangle([px, 1610, px + ancho + 110, 1730], radius=60, fill=_hex(c["verde"]))
     d.ellipse([px + 25, 1640, px + 85, 1700], outline=(255, 255, 255, 255), width=7)
     d.text((px + 95, 1632), etiqueta, font=fw, fill=(255, 255, 255, 255))
+    if pie:
+        fp = ImageFont.truetype(FUENTE_REG, 32)
+        ancho = d.textlength(pie, font=fp)
+        d.rounded_rectangle([(W - ancho) / 2 - 22, 1744, (W + ancho) / 2 + 22, 1790], radius=22,
+                            fill=(0, 0, 0, 110))
+        d.text(((W - ancho) / 2, 1748), pie, font=fp, fill=(255, 255, 255, 235))
 
     # Barra de progreso de escenas
     seg = (W - 160) / total
