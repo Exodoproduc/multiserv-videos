@@ -86,9 +86,25 @@ def tiktok():
     sys.path.insert(0, os.path.join(RAIZ, "src"))
     import secreto
 
-    ck = pedir("Paso 1 de 2 – Pega el CLIENT KEY de tu app de TikTok\n"
-               "(developers.tiktok.com → tu app → Sandbox → Credentials):")
-    cs = pedir("Paso 2 de 2 – Pega el CLIENT SECRET (misma página, botón del ojo o copiar):", oculto=True)
+    for intento in range(3):
+        ck = pedir("Paso 1 de 2 – Pega el CLIENT KEY de tu app de TikTok\n"
+                   "(developers.tiktok.com → tu app → Sandbox → Credentials):")
+        cs = pedir("Paso 2 de 2 – Pega el CLIENT SECRET (misma página).\n\n"
+                   "Truco: pulsa el ojito y haz DOBLE CLIC sobre el secret para seleccionarlo completo "
+                   "(aunque se vea en dos líneas), luego Cmd+C.", oculto=True)
+        # Compruebo el par key/secret ANTES de abrir TikTok (token de cliente; no toca tu cuenta)
+        prueba = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
+            "client_key": ck, "client_secret": cs, "grant_type": "client_credentials"},
+            headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30).json()
+        if "access_token" in prueba or prueba.get("error") != "invalid_client":
+            break  # par correcto (o TikTok no permite esta prueba: sigo igual)
+        print(f"  intento {intento + 1}: key de {len(ck)} caracteres, secret de {len(cs)}: "
+              f"{prueba.get('error_description') or prueba.get('error')}")
+        avisar(f"TikTok dice que el Client key y el Client secret no coinciden.\n\n"
+               f"El secret que pegaste tiene {len(cs)} caracteres. Cópialo de nuevo con doble clic "
+               f"(completo) y asegúrate de que ambos sean del SANDBOX «pruebas».")
+    else:
+        sys.exit(1)
     verificador = "".join(secrets.choice(string.ascii_letters + string.digits + "-._~") for _ in range(64))
     estado = secrets.token_urlsafe(16)
     url = "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
@@ -168,7 +184,7 @@ def pedir(mensaje, oculto=False):
     if VENTANAS:
         extra = " with hidden answer" if oculto else ""
         return "".join(_osa(
-            f"with timeout of 1800 seconds\n"
+            f"activate\nwith timeout of 1800 seconds\n"
             f"text returned of (display dialog {_q(mensaje)} default answer \"\"{extra} "
             f"with title \"MultiServ Videos\" buttons {{\"Cancelar\", \"Siguiente\"}} default button \"Siguiente\")\n"
             f"end timeout").split())
@@ -178,7 +194,7 @@ def pedir(mensaje, oculto=False):
 def avisar(mensaje):
     print(mensaje)
     if VENTANAS:
-        subprocess.run(["osascript", "-e", f"display dialog {_q(mensaje)} with title \"MultiServ Videos\" "
+        subprocess.run(["osascript", "-e", "activate", "-e", f"display dialog {_q(mensaje)} with title \"MultiServ Videos\" "
                         "buttons {\"OK\"} default button \"OK\""], capture_output=True)
 
 

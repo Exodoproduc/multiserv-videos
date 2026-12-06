@@ -1,0 +1,50 @@
+name: Probar TikTok (solo borrador)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-diario   # misma fila que el video diario: el token de TikTok cambia en cada uso
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg y dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Crear video de prueba (sin publicar)
+        env:
+          FFMPEG: ffmpeg
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python src/main.py --no-subir
+
+      - name: Subir a TikTok como borrador
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_CLAVE: ${{ secrets.TIKTOK_CLAVE }}
+          TIKTOK_MODE: inbox
+        run: python scripts/probar_tiktok.py
+
+      - name: Guardar el token nuevo de TikTok
+        if: always()
+        run: |
+          git config user.name "multiserv-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/tiktok_token.enc
+          git diff --cached --quiet || (git commit -m "TikTok: token renovado" && git pull --rebase && git push)
