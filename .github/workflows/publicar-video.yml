@@ -1,0 +1,40 @@
+name: Publicar un video ya armado (reintento)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Número del run de 'Video diario' que armó el video"
+        required: true
+      redes:
+        description: "Redes donde publicarlo (separadas por coma)"
+        required: true
+        default: "instagram"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: video_previo
+      - name: Publicar
+        env:
+          REDES: ${{ github.event.inputs.redes }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python scripts/publicar_video.py video_previo
