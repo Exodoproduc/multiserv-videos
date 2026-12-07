@@ -100,7 +100,8 @@ EXTRA_CAMPANA_CLIPS = """- Escenas 1 y 3: la "narracion" la dice EN VOZ ALTA una
     Sin texto ni logos.
     NO escribas el diálogo aquí: lo agrego yo.
   · "idea": en español, una frase corta de lo que se verá.
-- Escena 2: voz en off sobre la tarjeta del proyecto La Joya (máximo 24 palabras). No menciones ningún plano.
+- Escena 2: voz en off mientras se ven fotos reales del terreno, con las cajas de agua y desagüe de los lotes
+  (máximo 24 palabras). No menciones ningún plano.
   Para la escena 2 deja "hablante", "prompt_video" e "idea" como "".
 """
 CAMPOS_CAMPANA_CLIPS = '"narracion": "...", "texto": "...", "hablante": "...", "prompt_video": "...", "idea": "..."'
@@ -126,7 +127,7 @@ def _plantilla_campana(c):
 
 
 def escribir_guion_campana(negocio, c, historial, modo="normal"):
-    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre la tarjeta del proyecto."""
+    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre fotos reales del terreno."""
     clave = os.environ.get("GEMINI_API_KEY")
     clips = modo == "clips"
     if not clave:

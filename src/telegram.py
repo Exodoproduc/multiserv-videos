@@ -71,7 +71,7 @@ def mensaje_prompts(plan):
               f"3. Mándame aquí los {n} videos <b>en orden</b> ({orden}) antes de las 12:00.",
               f"Uso los <b>últimos {n}</b> que mandes. Si te equivocas, escribe /borrar y vuelve a mandarlos.", ""]
     if g.get("campana"):
-        partes += ["(La otra escena la armo yo con la tarjeta de La Joya.)", ""]
+        partes += ["(La otra escena la armo yo con fotos reales del terreno.)", ""]
     for i, e in enumerate(con_clip, 1):
         partes += [f"<b>Clip {i}</b> – {esc(e.get('idea', ''))}", f"<code>{esc(e['prompt_video'])}</code>", ""]
     partes.append("Si hoy no mandas clips, a las 12:00 sale el video simple con fondo de marca.")

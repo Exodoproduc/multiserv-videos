@@ -221,6 +221,38 @@ def clip_escena(fondo_ruta, capa_ruta, audio_ruta, seg, indice, ruta):
     return ruta
 
 
+def clip_escena_fotos(fondos, capa_ruta, audio_ruta, seg, indice, ruta, fundido=0.5):
+    """Como clip_escena, pero pasando varias fotos seguidas (cada una con zoom suave y un fundido corto)."""
+    if len(fondos) == 1:
+        return clip_escena(fondos[0], capa_ruta, audio_ruta, seg, indice, ruta)
+    n = len(fondos)
+    largo = (seg + (n - 1) * fundido) / n  # cada foto dura esto; se solapan `fundido` segundos
+    frames = int(largo * FPS) + 1
+    entradas, partes = [], []
+    for k, f in enumerate(fondos):
+        entradas += ["-i", f]  # una sola imagen: zoompan genera los `frames` cuadros
+        z = f"1+0.10*on/{frames}" if (indice + k) % 2 == 0 else f"1.10-0.10*on/{frames}"
+        partes.append(f"[{k}:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
+                      f"trim=duration={largo:.3f},setpts=PTS-STARTPTS,fps={FPS},setsar=1,format=yuv420p[f{k}]")
+    previo = "f0"
+    for k in range(1, n):
+        partes.append(f"[{previo}][f{k}]xfade=transition=fade:duration={fundido}:offset={k * (largo - fundido):.3f}[x{k}]")
+        previo = f"x{k}"
+    partes.append(f"[{previo}][{n}:v]overlay=0:0,format=yuv420p[v]")
+    partes.append(f"[{n + 1}:a]apad=whole_dur={seg:.3f}[a]")
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error", *entradas,
+         "-loop", "1", "-framerate", str(FPS), "-t", f"{seg:.3f}", "-i", capa_ruta,
+         "-i", audio_ruta,
+         "-filter_complex", ";".join(partes), "-map", "[v]", "-map", "[a]",
+         "-t", f"{seg:.3f}", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", ruta],
+        check=True,
+    )
+    return ruta
+
+
 def unir(clips, musica, salida, carpeta):
     lista = os.path.join(carpeta, "lista.txt")
     with open(lista, "w") as f:

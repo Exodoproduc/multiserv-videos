@@ -22,5 +22,11 @@ def ruta(rel):
 
 
 def imagenes(c):
-    """Imágenes reales del proyecto (sin planos) que existen en disco."""
+    """Fotos reales del terreno (nunca planos) que existen en disco."""
     return [ruta(r) for r in (c or {}).get("imagenes", []) if os.path.exists(ruta(r))]
+
+
+def tarjeta(c):
+    """Tarjeta del proyecto (logo y ubicación), para la escena final si no hay clip."""
+    r = ruta((c or {}).get("tarjeta"))
+    return r if r and os.path.exists(r) else None

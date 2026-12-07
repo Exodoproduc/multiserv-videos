@@ -7,8 +7,12 @@
   "pie": "Proyecto de Urba Center Inmobiliaria",
   "logo": "assets/campana/la-joya/logo-la-joya.png",
   "imagenes": [
-    "assets/campana/la-joya/tarjeta.jpg"
+    "assets/campana/la-joya/terreno-1.jpg",
+    "assets/campana/la-joya/cajas-1.jpg",
+    "assets/campana/la-joya/terreno-2.jpg",
+    "assets/campana/la-joya/cajas-2.jpg"
   ],
+  "tarjeta": "assets/campana/la-joya/tarjeta.jpg",
   "hashtags": [
     "#LaJoyaColpa",
     "#LotesEnHuanuco",

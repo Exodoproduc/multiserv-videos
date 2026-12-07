@@ -122,7 +122,10 @@ def main():
     total = len(g["escenas"])
     # Campaña: imágenes reales del proyecto (nunca planos) + logo del proyecto y pie con la inmobiliaria
     reales = campana.imagenes(camp) if (camp and g.get("campana")) else []
+    tarjeta = campana.tarjeta(camp) if reales else None
     marca = dict(logo_extra=campana.ruta(camp.get("logo")), pie=camp.get("pie")) if reales else {}
+    # cada video empieza por otra foto del terreno, para que no salgan siempre en el mismo orden
+    k_foto = sum(1 for h in historial if h.get("servicio") == g["servicio"]) % len(reales) if reales else 0
     k_clip = 0
     for i, e in enumerate(g["escenas"]):
         salida = os.path.join(carpeta, f"escena_{i}.mp4")
@@ -150,17 +153,22 @@ def main():
             if voz_del_clip:
                 seg = medios.duracion(salida)
         else:
-            if reales:
-                # la escena de voz en off usa la primera imagen real; si faltan clips, se alternan las imágenes reales
-                foto = reales[0] if (clips and e.get("fondo") == "real") else reales[(i + 1) % len(reales)]
+            if reales and i == total - 1 and tarjeta:
+                fotos = [tarjeta]  # cierre con WhatsApp sin clip: tarjeta del proyecto
+            elif reales:
+                # fotos del terreno seguidas: ~1 cada 4.5 s (máx. 3), sin repetir dentro del video si alcanzan
+                n_fotos = max(1, min(3, int(seg // 4.5), len(reales)))
+                fotos = [reales[(k_foto + j) % len(reales)] for j in range(n_fotos)]
+                k_foto += n_fotos
             else:
-                foto = medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)
-            bg = render.fondo(foto, negocio["colores"], i, os.path.join(carpeta, f"fondo_{i}.jpg"))
+                fotos = [medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)]
+            fondos = [render.fondo(f, negocio["colores"], i + j, os.path.join(carpeta, f"fondo_{i}_{j}.jpg"))
+                      for j, f in enumerate(fotos)]
             capa = render.capa_texto(e["texto"], negocio, i, total, capa_ruta,
                                      alto_texto=0.72 if reales else 0.46, **marca)
-            escenas.append(render.clip_escena(bg, capa, audio, seg, i, salida))
-        origen = " · clip con su voz" if voz_del_clip else (" · clip + voz automática" if clip else
-                                                            (" · imagen real" if reales else ""))
+            escenas.append(render.clip_escena_fotos(fondos, capa, audio, seg, i, salida))
+        origen = " · clip con su voz" if voz_del_clip else (" · clip + voz automática" if clip else (
+            (" · tarjeta" if fotos == [tarjeta] else f" · {len(fotos)} foto(s) del terreno") if reales else ""))
         print(f"   escena {i + 1}/{total} ({seg:.1f}s){origen}")
 
     print("3) Uniendo video…")
