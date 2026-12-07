@@ -10,9 +10,14 @@ on:
         type: choice
         options: ["si", "no"]
         default: "si"
+      clips_run:
+        description: "Opcional: número de un run anterior para reusar sus clips (vacío = clips de Telegram)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: video-diario
@@ -35,6 +40,14 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
 
+      - name: Traer los clips de un run anterior
+        if: github.event.inputs.clips_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.inputs.clips_run }}
+          github-token: ${{ github.token }}
+          path: clips_previos
+
       - name: Crear y publicar video
         env:
           FFMPEG: ffmpeg
@@ -55,10 +68,17 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          ARGS=""
+          if [ -d clips_previos ]; then
+            CLIPS=$(find clips_previos -name 'clip_*.mp4' | sort)
+            if [ -z "$CLIPS" ]; then echo "Ese run no tiene clips guardados."; exit 1; fi
+            echo "Reuso los clips: $CLIPS"
+            ARGS="--clips $CLIPS"
+          fi
           if [ "${{ github.event.inputs.subir }}" = "no" ]; then
-            python src/main.py --no-subir
+            python src/main.py --no-subir $ARGS
           else
-            python src/main.py
+            python src/main.py $ARGS
           fi
 
       - name: Guardar el video para descargarlo
