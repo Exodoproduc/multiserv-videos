@@ -94,7 +94,7 @@
     "clips": 1,
     "publicado": {
       "facebook": "publicado, video_id=1569204391703111",
-      "instagram": "ERROR: 400 Client Error: Bad Request for url: https://rupload.facebook.com/ig-api-upload/v27.0/18104652944462697 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "instagram": "publicado, media_id=18116318180232077 (reintento)"
     }
   }
 ]
