@@ -180,10 +180,12 @@ def main():
     if not args.no_subir:
         print("4) Publicando…")
         resultados = subir.publicar_todo(video, g)
-        telegram.confirmar(ultimo_update)
-        if plan and plan.get("fecha") == hoy():
-            plan["usado"] = True
-            guardar_json(PLAN, plan)
+        # solo si salió en alguna red: si todo falló, el plan y los clips quedan para reintentar
+        if any(not str(r).startswith(("ERROR", "omitido")) for r in resultados.values()):
+            telegram.confirmar(ultimo_update)
+            if plan and plan.get("fecha") == hoy():
+                plan["usado"] = True
+                guardar_json(PLAN, plan)
         lineas = [f"✅ <b>Video del día publicado</b> ({len(clips)} clip(s) tuyos)",
                   f"<i>{telegram.esc(g['titulo'])}</i>", ""]
         lineas += [f"• {red}: {telegram.esc(r)}" for red, r in resultados.items() if not str(r).startswith("omitido")]
