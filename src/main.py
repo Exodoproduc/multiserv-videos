@@ -120,7 +120,7 @@ def main():
     print("2) Voz y escenas…")
     escenas, fotos_usadas = [], set()
     total = len(g["escenas"])
-    # Campaña: fotos/plano reales del proyecto + logo del proyecto y pie con la inmobiliaria
+    # Campaña: imágenes reales del proyecto (nunca planos) + logo del proyecto y pie con la inmobiliaria
     reales = campana.imagenes(camp) if (camp and g.get("campana")) else []
     marca = dict(logo_extra=campana.ruta(camp.get("logo")), pie=camp.get("pie")) if reales else {}
     k_clip = 0
@@ -151,7 +151,7 @@ def main():
                 seg = medios.duracion(salida)
         else:
             if reales:
-                # la escena pensada para el plano usa el plano; si faltan clips, se alternan las imágenes reales
+                # la escena de voz en off usa la primera imagen real; si faltan clips, se alternan las imágenes reales
                 foto = reales[0] if (clips and e.get("fondo") == "real") else reales[(i + 1) % len(reales)]
             else:
                 foto = medios.buscar_foto(e["busqueda_imagen"], os.path.join(carpeta, f"foto_{i}.jpg"), fotos_usadas)

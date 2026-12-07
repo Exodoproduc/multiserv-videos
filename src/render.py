@@ -31,7 +31,7 @@ def fondo(foto, colores, indice, ruta):
         # oscurecer para que el texto se lea
         capa = Image.new("RGB", (bw, bh), _hex(colores["azul_oscuro"])[:3])
         if original.width > original.height:
-            # imagen horizontal (plano, foto apaisada): se ve COMPLETA arriba, sobre un fondo desenfocado
+            # imagen horizontal (foto apaisada): se ve COMPLETA arriba, sobre un fondo desenfocado
             img = Image.blend(img.filter(ImageFilter.GaussianBlur(40)), capa, 0.75)
             ancho = int(bw * 0.90)
             frente = original.resize((ancho, int(original.height * ancho / original.width)), Image.LANCZOS)

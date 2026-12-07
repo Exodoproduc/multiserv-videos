@@ -96,10 +96,11 @@ EXTRA_CAMPANA_CLIPS = """- Escenas 1 y 3: la "narracion" la dice EN VOZ ALTA una
   · "hablante": EN INGLÉS, quién habla (ej. "a friendly Peruvian real estate advisor in his 30s, white shirt").
   · "prompt_video": EN INGLÉS, la toma de 8 segundos para Veo, vertical 9:16, realista, con el hablante en cuadro
     hablando. Lugar: la ciudad de Huánuco, una casa alquilada, una oficina o un mirador con cerros verdes andinos.
-    NO muestres casas nuevas, edificios, maquetas ni un terreno concreto como si fuera el proyecto. Sin texto ni logos.
+    NO muestres casas nuevas, edificios, maquetas, planos ni un terreno concreto como si fuera el proyecto.
+    Sin texto ni logos.
     NO escribas el diálogo aquí: lo agrego yo.
   · "idea": en español, una frase corta de lo que se verá.
-- Escena 2: voz en off mientras se ve el PLANO REAL de los 12 lotes (máximo 24 palabras).
+- Escena 2: voz en off sobre la tarjeta del proyecto La Joya (máximo 24 palabras). No menciones ningún plano.
   Para la escena 2 deja "hablante", "prompt_video" e "idea" como "".
 """
 CAMPOS_CAMPANA_CLIPS = '"narracion": "...", "texto": "...", "hablante": "...", "prompt_video": "...", "idea": "..."'
@@ -125,7 +126,7 @@ def _plantilla_campana(c):
 
 
 def escribir_guion_campana(negocio, c, historial, modo="normal"):
-    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre el plano real."""
+    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre la tarjeta del proyecto."""
     clave = os.environ.get("GEMINI_API_KEY")
     clips = modo == "clips"
     if not clave:

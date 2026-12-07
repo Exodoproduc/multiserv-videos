@@ -22,5 +22,5 @@ def ruta(rel):
 
 
 def imagenes(c):
-    """Fotos/planos reales del proyecto que existen en disco."""
+    """Imágenes reales del proyecto (sin planos) que existen en disco."""
     return [ruta(r) for r in (c or {}).get("imagenes", []) if os.path.exists(ruta(r))]
