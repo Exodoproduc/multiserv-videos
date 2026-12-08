@@ -1,45 +1,45 @@
 {
-  "fecha": "2026-12-07",
-  "enviado_en": 1796651335,
-  "usado": true,
+  "fecha": "2026-12-08",
+  "enviado_en": 1796710910,
+  "usado": false,
   "guion": {
-    "titulo": "Lotes en Colpa Alta desde S/ 55,656",
-    "descripcion": "¿Buscas terreno en Huánuco? Tenemos lotes desde S/ 55,656 en Colpa Alta, Amarilis. Terreno del proyecto inscrito en SUNARP y posesión inmediata. Escríbenos al 945 780 475.",
+    "titulo": "Lotes La Joya en Colpa Alta, Amarilis",
+    "descripcion": "¿Buscas terreno en Huánuco? Conoce Lotes La Joya en Colpa Alta, distrito de Amarilis. Posesión inmediata y terreno matriz inscrito en SUNARP. Escríbenos al WhatsApp 945 780 475.",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
       "#Amarilis",
       "#Huanuco",
       "#MultiServ",
-      "#TerrenosPeru",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
       "#Terrenos",
-      "#UrbaCenter"
+      "#UrbaCenter",
+      "#Peru"
     ],
     "escenas": [
       {
-        "narracion": "¿Buscas comprar un terreno seguro en Huánuco a un precio accesible?",
-        "texto": "Terrenos seguros desde S/ 55,656",
-        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt",
-        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, talking directly to the camera with a natural and welcoming expression. Background shows a modern rented office in Huanuco with warm lighting and blurred indoor plants. Realistic, high quality, no text, no logos. A friendly Peruvian real estate advisor in his 30s, white shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¿Buscas comprar un terreno seguro en Huánuco a un precio accesible?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Asesor hablando a la cámara en una oficina en Huánuco.",
+        "narracion": "¿Quieres comprar tu terreno y empezar a usarlo hoy mismo sin esperar tanto?",
+        "texto": "Terreno propio sin esperar",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt, talking directly to the camera",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, talking directly to the camera inside a bright modern office in Huanuco with green Andean mountains visible through the window, photorealistic, cinematic lighting. A friendly Peruvian real estate advisor in his 30s, white shirt, talking directly to the camera says in Spanish with a Peruvian accent, clearly and naturally: \"¿Quieres comprar tu terreno y empezar a usarlo hoy mismo sin esperar tanto?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesor hablando a la cámara en una oficina con vista a los cerros de Huánuco.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "Conoce La Joya en Colpa Alta, Amarilis. Lotes desde 90 metros cuadrados con precios desde 55,656 soles. El terreno está inscrito en SUNARP y la posesión es inmediata.",
-        "texto": "Desde S/ 55,656 en Colpa Alta",
+        "narracion": "En Lotes La Joya, en Colpa Alta, Amarilis, tienes posesión inmediata: te entregamos tu lote apenas nuestro equipo de arquitectos coloca los hitos. Desde S/ 55,656, con precios por metro cuadrado desde S/ 600 y lotes grandes de 144 metros cuadrados desde S/ 92,435. El terreno matriz está inscrito en Registros Públicos a nombre de la empresa y libre de cargas. La zona cuenta con agua, desagüe y luz, y cada lote incluye sus cajas de agua y desagüe.",
+        "texto": "Posesión inmediata y título en trámite",
         "busqueda_imagen": "",
         "fondo": "real"
       },
       {
-        "narracion": "¡Escríbenos ahora al 945 780 475 y agenda tu visita hoy mismo!",
+        "narracion": "Escríbenos ahora al WhatsApp 945 780 475 y separa tu lote con contrato de reserva.",
         "texto": "Escribe al 945 780 475",
-        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt",
-        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, smiling and pointing slightly forward as if inviting the viewer. Background shows a scenic viewpoint in Huanuco with green Andean hills under daylight. Realistic, high quality, no text, no logos. A friendly Peruvian real estate advisor in his 30s, white shirt says in Spanish with a Peruvian accent, clearly and naturally: \"¡Escríbenos ahora al 945 780 475 y agenda tu visita hoy mismo!\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Asesor invitando a escribir al WhatsApp desde un mirador.",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt, pointing to the screen",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 30s wearing a white shirt, smiling and pointing forward inside a bright office in Huanuco, photorealistic, cinematic lighting. A friendly Peruvian real estate advisor in his 30s, white shirt, pointing to the screen says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos ahora al WhatsApp 945 780 475 y separa tu lote con contrato de reserva.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesor invitando a escribir al WhatsApp desde la oficina.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
