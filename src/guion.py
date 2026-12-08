@@ -8,6 +8,7 @@ import json
 import os
 import random
 import re
+import time
 
 import requests
 
@@ -166,18 +167,26 @@ def angulo_campana(c, historial):
 
 
 def _gemini(clave, prompt):
-    modelo = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-        headers={"x-goog-api-key": clave},
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"},
-        },
-        timeout=120,
-    )
-    r.raise_for_status()
-    return _json_de_texto(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+    principal = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    # Gemini a veces responde 503 (saturado) o 429: reintento con espera y, al final, con un modelo más liviano
+    intentos = [principal] * 4 + ["gemini-2.5-flash-lite"] * 2
+    for n, modelo in enumerate(intentos, 1):
+        r = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+            headers={"x-goog-api-key": clave},
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"},
+            },
+            timeout=120,
+        )
+        if r.status_code in (429, 500, 502, 503, 504) and n < len(intentos):
+            espera = min(15 * n, 60)
+            print(f"   Gemini respondió {r.status_code} ({modelo}); reintento en {espera} s…")
+            time.sleep(espera)
+            continue
+        r.raise_for_status()
+        return _json_de_texto(r.json()["candidates"][0]["content"]["parts"][0]["text"])
 
 
 ANGULOS = [
