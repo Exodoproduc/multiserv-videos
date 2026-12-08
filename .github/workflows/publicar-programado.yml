@@ -1,7 +1,7 @@
 name: Publicar a una hora fija (video armado en la compu)
 
-# No depende del cron de GitHub (que se retrasa horas): el job espera dormido hasta la hora exacta.
-# Un job dura como máximo 6 h, así que si falta más de 5 h 30 min, duerme eso y se vuelve a lanzar.
+# No depende del cron de GitHub (que se retrasa horas): espera dormido hasta la hora exacta.
+# Cada job dura como máximo 6 h, así que la espera se reparte en dos jobs (hasta ~11 h en total).
 on:
   workflow_dispatch:
     inputs:
@@ -18,20 +18,35 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: publicar-programado
   cancel-in-progress: false
 
+env:
+  HORA: ${{ github.event.inputs.hora }}
+  REL: ${{ github.event.inputs.release }}
+  REDES: ${{ github.event.inputs.redes }}
+
 jobs:
-  publicar:
+  esperar:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 340
+    steps:
+      - name: Primera espera (máximo 5 h 30 min)
+        run: |
+          falta=$(( $(TZ=America/Lima date -d "$HORA" +%s) - $(date +%s) ))
+          echo "Faltan $falta segundos para las $HORA (hora de Perú)"
+          if [ "$falta" -gt $(( 11 * 3600 )) ]; then echo "Falta más de 11 h: prográmalo más tarde."; exit 1; fi
+          tope=$(( 5 * 3600 + 30 * 60 ))
+          if [ "$falta" -gt "$tope" ]; then falta=$tope; fi
+          if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
+
+  publicar:
+    needs: esperar
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
     env:
-      HORA: ${{ github.event.inputs.hora }}
-      REL: ${{ github.event.inputs.release }}
-      REDES: ${{ github.event.inputs.redes }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -43,27 +58,13 @@ jobs:
       - name: Traer el video del release
         run: gh release download "$REL" -p video.mp4 -p guion.json -D video_programado
 
-      - name: Esperar hasta la hora
-        id: espera
+      - name: Esperar lo que falta
         run: |
-          objetivo=$(TZ=America/Lima date -d "$HORA" +%s)
-          falta=$(( objetivo - $(date +%s) ))
+          falta=$(( $(TZ=America/Lima date -d "$HORA" +%s) - $(date +%s) ))
           echo "Faltan $falta segundos para las $HORA (hora de Perú)"
-          tope=$(( 5 * 3600 + 30 * 60 ))
-          if [ "$falta" -gt "$tope" ]; then
-            sleep "$tope"
-            echo "listo=no" >> "$GITHUB_OUTPUT"
-          else
-            if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
-            echo "listo=si" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Seguir esperando en una nueva ejecución
-        if: steps.espera.outputs.listo == 'no'
-        run: gh workflow run publicar-programado.yml -R "$GITHUB_REPOSITORY" -f release="$REL" -f hora="$HORA" -f redes="$REDES"
+          if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
 
       - name: Publicar
-        if: steps.espera.outputs.listo == 'si'
         env:
           REGISTRAR: "si"
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -74,7 +75,7 @@ jobs:
         run: python scripts/publicar_video.py video_programado
 
       - name: Guardar historial y plan
-        if: always() && steps.espera.outputs.listo == 'si'
+        if: always()
         run: |
           git config user.name "multiserv-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -82,5 +83,5 @@ jobs:
           git diff --cached --quiet || (git commit -m "Historial: video programado del $(TZ=America/Lima date +%F)" && git pull --rebase --autostash && git push)
 
       - name: Borrar el release (ya no hace falta)
-        if: success() && steps.espera.outputs.listo == 'si'
+        if: success()
         run: gh release delete "$REL" --cleanup-tag -y
