@@ -106,5 +106,15 @@
       "facebook": "publicado, video_id=1132752629751496",
       "instagram": "ERROR: 400 Client Error: Bad Request for url: https://rupload.facebook.com/ig-api-upload/v27.0/18104760749462697 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     }
+  },
+  {
+    "fecha": "2026-12-08_0801",
+    "servicio": "Lotes La Joya – Colpa Alta",
+    "titulo": "Lotes La Joya en Colpa Alta, Amarilis",
+    "clips": 2,
+    "publicado": {
+      "facebook": "publicado, video_id=1181109881141126",
+      "instagram": "publicado, media_id=17916684861565398"
+    }
   }
 ]
