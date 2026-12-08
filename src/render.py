@@ -153,10 +153,13 @@ def clip_escena_video(video_ruta, capa_ruta, audio_ruta, seg, colores, ruta):
     audio_ruta=None -> usa la voz del propio clip (el personaje habla) y la escena dura lo que dura el clip.
     Con audio_ruta -> quita el audio del clip y usa la narración automática.
     """
-    from medios import duracion
+    from medios import duracion, fin_de_voz
     dur = max(duracion(video_ruta), 0.5)
     azul = colores["azul_oscuro"].lstrip("#")
     if audio_ruta is None:
+        fin = fin_de_voz(video_ruta)
+        if fin and fin + 0.6 < dur:
+            dur = fin + 0.6  # corto el silencio del final (la persona ya terminó de hablar)
         seg = dur
         filtro = (
             f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"

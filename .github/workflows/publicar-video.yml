@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Número del run de 'Video diario' que armó el video"
-        required: true
+        description: "Número del run de 'Video diario' que armó el video (o deja vacío y usa release)"
+        required: false
+        default: ""
+      release:
+        description: "O bien: tag de un release con video.mp4 y guion.json (video armado en la compu)"
+        required: false
+        default: ""
       redes:
         description: "Redes donde publicarlo (separadas por coma)"
         required: true
@@ -26,11 +31,19 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - if: github.event.inputs.run_id != ''
+        uses: actions/download-artifact@v4
         with:
           run-id: ${{ github.event.inputs.run_id }}
           github-token: ${{ github.token }}
           path: video_previo
+      - name: Traer el video de un release
+        if: github.event.inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.release }}
+        run: gh release download "$TAG" -p video.mp4 -p guion.json -D video_previo/release
+
       - name: Publicar
         env:
           REDES: ${{ github.event.inputs.redes }}

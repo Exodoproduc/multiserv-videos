@@ -34,6 +34,25 @@ def tiene_audio(ruta, umbral_db=-45.0):
     return False
 
 
+def fin_de_voz(ruta, ventana=0.1):
+    """Segundo en que termina la voz del clip (último tramo fuerte), o None si no se puede medir.
+
+    Sirve para cortar el silencio del final: Veo/Flow a veces dan 8–12 s y la persona habla solo 6.
+    """
+    n = int(48000 * ventana)
+    salida = subprocess.run(
+        [FFMPEG, "-i", ruta, "-map", "0:a:0?", "-af",
+         f"aresample=48000,asetnsamples={n},astats=metadata=1:reset=1,"
+         "ametadata=print:key=lavfi.astats.Overall.RMS_level", "-f", "null", "-"],
+        capture_output=True, text=True).stderr
+    niveles = [float(x) for x in re.findall(r"RMS_level=(-inf|-?\d+(?:\.\d+)?)", salida)]
+    if not niveles or max(niveles) == float("-inf"):
+        return None
+    umbral = max(max(niveles) - 20, -40)  # voz = hasta 20 dB por debajo del pico; el ambiente queda abajo
+    fuertes = [i for i, v in enumerate(niveles) if v > umbral]
+    return (fuertes[-1] + 1) * ventana if fuertes else None
+
+
 async def _tts(texto, voz, velocidad, ruta):
     await edge_tts.Communicate(texto, voz, rate=velocidad).save(ruta)
 
