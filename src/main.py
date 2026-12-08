@@ -92,6 +92,12 @@ def main():
     os.makedirs(carpeta, exist_ok=True)
 
     plan = cargar_json(PLAN, None)
+    ahora = dt.datetime.now(PERU)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not args.no_subir and ahora.hour < 11:
+        # el cron de las 12:03 nunca corre antes de mediodía: si son las 0–10 h, es el de AYER que GitHub retrasó
+        print(f"GitHub retrasó el video de ayer hasta las {ahora:%H:%M}. No publico de madrugada.")
+        telegram.enviar(f"⏰ GitHub retrasó la publicación de ayer hasta las {ahora:%H:%M}; no publiqué nada de madrugada.")
+        return
     if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not args.no_subir
             and plan and plan.get("fecha") == hoy() and plan.get("usado")):
         print("Hoy ya se publicó el video del día (a mano). No publico otro.")

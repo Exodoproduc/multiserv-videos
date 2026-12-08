@@ -171,6 +171,18 @@ def instagram(video, g):
     if not cred:
         return "omitido (faltan claves)"
     ig, token = cred
+    # Meta a veces rechaza la subida del archivo ("ProcessingFailedError") y al reintentar sale bien
+    for intento in range(1, 4):
+        try:
+            return _instagram_una_vez(video, g, ig, token)
+        except requests.HTTPError as e:
+            if "rupload" not in str(e) or intento == 3:
+                raise
+            print(f"   instagram: Meta rechazó la subida (intento {intento}), reintento en 30 s…")
+            time.sleep(30)
+
+
+def _instagram_una_vez(video, g, ig, token):
     base = f"https://graph.facebook.com/{GRAPH}/{ig}"
     ini = requests.post(f"{base}/media", data={
         "media_type": "REELS", "upload_type": "resumable", "caption": _texto_post(g),

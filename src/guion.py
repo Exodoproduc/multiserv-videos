@@ -70,7 +70,7 @@ Escribe el guion de un video corto vertical (Reels / TikTok / Shorts) de {duraci
 DATOS VERDADEROS DEL PROYECTO (usa SOLO estos; no inventes nada más):
 {datos}
 
-PROHIBIDO:
+PROHIBIDO (también en el título, la descripción y el texto en pantalla):
 {prohibido}
 
 Ángulo de hoy: {angulo}
