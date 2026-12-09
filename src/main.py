@@ -51,14 +51,20 @@ def nuevo_guion(negocio, historial, camp, modo):
     return mod_guion.escribir_guion(negocio, historial, modo=modo)
 
 
-def hacer_plan(negocio, historial, camp):
-    """Mañana: guion de 3 escenas + prompts para Veo, enviados por Telegram."""
+def hacer_plan(negocio, historial, camp, fecha):
+    """Mañana: guion de 3 escenas + prompts para Veo, enviados por Telegram.
+
+    fecha: día del plan (por defecto hoy; de noche se puede preparar el de mañana).
+    """
     previo = cargar_json(PLAN, None)
-    if previo and previo.get("fecha") == hoy():
-        print(f"Ya hay plan para hoy ({previo['guion']['servicio']}); no lo reemplazo.")
+    if previo and previo.get("fecha") == fecha:
+        print(f"Ya hay plan para el {fecha} ({previo['guion']['servicio']}); no lo reemplazo.")
+        return
+    if previo and previo.get("fecha") == hoy() and not previo.get("usado"):
+        print(f"El plan de hoy ({hoy()}) aún no se publicó; no lo piso con el del {fecha}.")
         return
     g = nuevo_guion(negocio, historial, camp, "clips")
-    plan = {"fecha": hoy(), "enviado_en": int(time.time()), "usado": False, "guion": g}
+    plan = {"fecha": fecha, "enviado_en": int(time.time()), "usado": False, "guion": g}
     guardar_json(PLAN, plan)
     print(f"Plan del {plan['fecha']}: {g['servicio']}")
     for i, e in enumerate([e for e in g["escenas"] if e.get("prompt_video")], 1):
@@ -74,17 +80,22 @@ def main():
     ap.add_argument("accion", nargs="?", default="video", choices=["video", "plan"])
     ap.add_argument("--no-subir", action="store_true", help="solo crear el video")
     ap.add_argument("--clips", nargs="*", default=None, help="usar estos clips locales de fondo")
+    ap.add_argument("--fecha", default=None, type=lambda v: dt.date.fromisoformat(v).isoformat(),
+                    help="plan: día del plan (AAAA-MM-DD); por defecto hoy")
     args = ap.parse_args()
+    if args.fecha and args.accion != "plan":
+        ap.error("--fecha solo sirve con 'plan'")
+    dia = args.fecha or hoy()
 
     negocio = cargar_json(os.path.join(RAIZ, "config/negocio.json"), None)
     historial = cargar_json(HISTORIAL, [])
-    camp = campana.activa(hoy())
+    camp = campana.activa(dia)
     if camp:
         print(f"Campaña activa: {camp['nombre']} (hasta {camp['hasta']})")
         negocio = {**negocio, "whatsapp": camp.get("whatsapp", negocio["whatsapp"])}
 
     if args.accion == "plan":
-        hacer_plan(negocio, historial, camp)
+        hacer_plan(negocio, historial, camp, dia)
         return
 
     sello = dt.datetime.now(PERU).strftime("%Y-%m-%d_%H%M")
