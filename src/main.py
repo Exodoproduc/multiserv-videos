@@ -57,6 +57,9 @@ def hacer_plan(negocio, historial, camp, fecha):
     fecha: día del plan (por defecto hoy; de noche se puede preparar el de mañana).
     """
     previo = cargar_json(PLAN, None)
+    if previo and previo.get("fecha", "") > fecha:
+        print(f"Ya está preparado el plan del {previo['fecha']}; no lo piso con uno del {fecha}.")
+        return
     if previo and previo.get("fecha") == fecha:
         print(f"Ya hay plan para el {fecha} ({previo['guion']['servicio']}); no lo reemplazo.")
         return
@@ -109,8 +112,12 @@ def main():
         print(f"GitHub retrasó el video de ayer hasta las {ahora:%H:%M}. No publico de madrugada.")
         telegram.enviar(f"⏰ GitHub retrasó la publicación de ayer hasta las {ahora:%H:%M}; no publiqué nada de madrugada.")
         return
+    # ¿ya salió hoy un video? (por el plan, o por el historial si de noche ya se preparó el plan de mañana)
+    salio_hoy = any(h.get("fecha", "").startswith(hoy())
+                    and any(not str(r).startswith(("ERROR", "omitido")) for r in (h.get("publicado") or {}).values())
+                    for h in historial)
     if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not args.no_subir
-            and plan and plan.get("fecha") == hoy() and plan.get("usado")):
+            and (salio_hoy or (plan and plan.get("fecha") == hoy() and plan.get("usado")))):
         print("Hoy ya se publicó el video del día (a mano). No publico otro.")
         return
 
