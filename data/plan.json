@@ -1,17 +1,17 @@
 {
-  "fecha": "2026-12-10",
-  "enviado_en": 1796873699,
-  "usado": true,
+  "fecha": "2026-12-11",
+  "enviado_en": 1796953465,
+  "usado": false,
   "guion": {
-    "titulo": "Lotes La Joya en Colpa Alta, Huánuco | MultiServ",
-    "descripcion": "¿Buscas terreno en Huánuco? Conoce el proyecto La Joya en Colpa Alta, Amarilis. Solo 12 lotes desde S/ 55,656 con terreno matriz inscrito en SUNARP. Escríbenos al WhatsApp 945 780 475 para agendar tu visita.",
+    "titulo": "¡Dale a tu familia su propio terreno este fin de año!",
+    "descripcion": "¿Imreinas tu casa propia este fin de año? Conoce Lotes La Joya en Colpa Alta, Amarilis. Precios desde S/ 55,656 y lotes desde 90 m². Escríbenos al WhatsApp 945 780 475 para agendar tu visita con MultiServ.",
     "hashtags": [
       "#Huanuco",
       "#Amarilis",
       "#ColpaAlta",
-      "#TerrenosHuanuco",
+      "#TerrenoPropio",
+      "#LaJoya",
       "#MultiServ",
-      "#LotesLaJoya",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
       "#Terrenos",
@@ -19,27 +19,27 @@
     ],
     "escenas": [
       {
-        "narracion": "¿Estás buscando un terreno propio y seguro aquí en Huánuco?",
-        "texto": "¿Buscas terreno propio en Huánuco?",
-        "hablante": "a friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, white long-sleeve shirt without tie, talking directly to the camera",
-        "prompt_video": "Vertical 9:16 video, photorealistic. A friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, white long-sleeve shirt without tie, stands outdoors at a scenic viewpoint in Huanuco, with green Andean hills and a clear sky behind him, warm morning daylight, medium close-up, looking directly at the camera with a warm smile. He says in Spanish with a Peruvian accent, clearly and naturally: \"¿Estás buscando un terreno propio y seguro aquí en Huánuco?\" Audio: only this voice and a soft breeze, no music. No text, no subtitles, no logos.",
-        "idea": "Asesor inmobiliario dando la bienvenida desde Huánuco.",
+        "narracion": "¿Imagina dejar de pagar alquiler y tener por fin un patio para tus hijos este año?",
+        "texto": "¿Imagina tu propia casa este fin de año?",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
+        "prompt_video": "Vertical 9:16, realistic video of a young Peruvian mother in her early 30s wearing a warm beige sweater, speaking directly to the camera inside a simple rented house in Huanuco, with her children playing softly in the blurred background. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Imagina dejar de pagar alquiler y tener por fin un patio para tus hijos este año?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Una mamá joven invita a imaginar la casa propia y dejar de pagar alquiler.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya, Colpa Alta, son solo 12 lotes desde 55,656 soles. El terreno matriz está inscrito en SUNARP y libre de cargas.",
-        "texto": "Solo 12 lotes desde S/ 55,656",
+        "narracion": "Hazlo realidad en Lotes La Joya, en Colpa Alta, Amarilis. Lotes desde 90 hasta 144 metros cuadrados, con precios desde S/ 55,656. El terreno está inscrito en SUNARP. La zona ya cuenta con agua, desagüe y luz, y cada lote tiene su caja lista. Posesión inmediata y entrega de título en 6 a 8 meses. Proyecto de Urba Center.",
+        "texto": "Lotes La Joya en Colpa Alta",
         "busqueda_imagen": "",
         "fondo": "real"
       },
       {
-        "narracion": "Agenda tu visita por WhatsApp al 945 780 475 y separa tu lote hoy.",
-        "texto": "Escríbenos al 945 780 475",
-        "hablante": "a friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, white long-sleeve shirt without tie, welcoming hand gesture",
-        "prompt_video": "Vertical 9:16 video, photorealistic. The same friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, white long-sleeve shirt without tie, at the same scenic viewpoint in Huanuco with green Andean hills behind him, warm morning daylight, medium close-up. He smiles and makes a welcoming hand gesture as he says in Spanish with a Peruvian accent, clearly and naturally: \"Agenda tu visita por WhatsApp al 945 780 475 y separa tu lote hoy.\" Audio: only this voice and a soft breeze, no music. No text, no subtitles, no logos.",
-        "idea": "Asesor invitando a escribir al WhatsApp.",
+        "narracion": "Escríbenos al WhatsApp 945 780 475 y separa tu lote con MultiServ hoy mismo.",
+        "texto": "Escribe al 945 780 475",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
+        "prompt_video": "Vertical 9:16, realistic video of the same young Peruvian mother in her early 30s wearing the exact same warm beige sweater, speaking directly to the camera inside the same simple rented house in Huanuco, smiling warmly. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 y separa tu lote con MultiServ hoy mismo.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "La misma mamá invita a escribir al WhatsApp para separar el lote o agendar una visita.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
@@ -47,6 +47,7 @@
     ],
     "servicio": "Lotes La Joya – Colpa Alta",
     "modo": "clips",
-    "campana": true
+    "campana": true,
+    "formato": "Imagina tu casa"
   }
 }
