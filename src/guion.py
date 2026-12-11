@@ -75,11 +75,11 @@ PROHIBIDO (también en el título, la descripción y el texto en pantalla):
 {prohibido}
 
 Ángulo de hoy: {angulo}
-
+{formato}
 Reglas:
 - Ortografía perfecta: todas las tildes y signos ¿¡ en "narracion" y en "texto".
 - Español peruano, cercano y confiable. Los precios, tal cual aparecen en los datos.
-- {n} escenas. La primera es un gancho que detiene el scroll (una pregunta o un problema real).
+- {n} escenas. La primera es un gancho que detiene el scroll (una pregunta, un problema real o un dato que sorprenda).
 - La última invita a escribir al WhatsApp {whatsapp} para separar tu lote o agendar una visita.
 - "narracion": lo que se dice en esa escena (máximo {palabras} palabras).
 - "texto": lo que aparece en pantalla (máximo 7 palabras, impactante, sin emojis).
@@ -92,21 +92,24 @@ Responde SOLO con JSON válido con esta forma:
   "escenas": [{{{campos}}}]
 }}"""
 
-EXTRA_CAMPANA_CLIPS = """- Escenas 1 y 3: la "narracion" la dice EN VOZ ALTA una persona dentro de un clip de 8 segundos (máximo 16
-  palabras, natural para decirla en 6 o 7 segundos). En la escena 3 la persona dice el WhatsApp {whatsapp}.
-  · "hablante": EN INGLÉS, quién habla (ej. "a friendly Peruvian real estate advisor in his 30s, white shirt").
+EXTRA_CAMPANA_CLIPS = """- La primera y la última escena: la "narracion" la dice EN VOZ ALTA una persona dentro de un clip de 8 segundos
+  (máximo 16 palabras, natural para decirla en 6 o 7 segundos). En la última la persona dice el WhatsApp {whatsapp}.
+  Es LA MISMA persona, con la misma ropa y en el mismo lugar, en los dos clips.
+  · "hablante": EN INGLÉS, quién habla, igual en los dos clips (ej. "{hablante}").
   · "prompt_video": EN INGLÉS, la toma de 8 segundos para Veo, vertical 9:16, realista, con el hablante en cuadro
-    hablando. Lugar: la ciudad de Huánuco, una casa alquilada, una oficina o un mirador con cerros verdes andinos.
+    hablando. Lugar: {lugar}.
     NO muestres casas nuevas, edificios, maquetas, planos ni un terreno concreto como si fuera el proyecto.
     Sin texto ni logos.
     NO escribas el diálogo aquí: lo agrego yo.
   · "idea": en español, una frase corta de lo que se verá.
-- Escena 2: voz en off mientras se ven fotos reales del terreno, con las cajas de agua y desagüe de los lotes
-  (máximo 24 palabras). No menciones ningún plano.
-  Para la escena 2 deja "hablante", "prompt_video" e "idea" como "".
+- {medio}: voz en off mientras se ven fotos reales del terreno, con las cajas de agua y desagüe de los lotes
+  (máximo {palabras_medio} palabras{cada}). No menciones ningún plano.
+  En esas escenas deja "hablante", "prompt_video" e "idea" como "".
 """
 CAMPOS_CAMPANA_CLIPS = '"narracion": "...", "texto": "...", "hablante": "...", "prompt_video": "...", "idea": "..."'
 CAMPOS_CAMPANA = '"narracion": "...", "texto": "..."'
+HABLANTE_DEF = "a friendly Peruvian real estate advisor in his 30s, white shirt"
+LUGAR_DEF = "la ciudad de Huánuco, una casa alquilada, una oficina o un mirador con cerros verdes andinos"
 
 
 def _plantilla_campana(c):
@@ -127,29 +130,55 @@ def _plantilla_campana(c):
     }
 
 
-def escribir_guion_campana(negocio, c, historial, modo="normal"):
-    """Guion del proyecto de la campaña. modo clips: escenas 1 y 3 con clip (persona hablando), 2 sobre fotos reales del terreno."""
+def escribir_guion_campana(negocio, c, historial, modo="normal", formato=None):
+    """Guion del proyecto de la campaña.
+
+    modo clips: la primera y la última escena con clip (la misma persona hablando); las del medio, sobre fotos reales.
+    formato: el del día de la semana (config "formatos"); fija el modo, el número de escenas, quién habla y dónde.
+    """
+    formato = formato or {}
+    modo = formato.get("modo", modo)
+    n = formato.get("escenas", 3)
     clave = os.environ.get("GEMINI_API_KEY")
     clips = modo == "clips"
     if not clave:
         print("Sin GEMINI_API_KEY: uso el guion de plantilla de la campaña.")
         guion = _plantilla_campana(c)
     else:
+        extra = ""
+        if clips:
+            extra = EXTRA_CAMPANA_CLIPS.format(
+                whatsapp=c["whatsapp"], hablante=formato.get("hablante", HABLANTE_DEF),
+                lugar=formato.get("lugar", LUGAR_DEF),
+                medio="Escena 2" if n == 3 else f"Escenas 2 a {n - 1}",
+                palabras_medio=24 if n == 3 else 14, cada="" if n == 3 else " cada una")
+        texto_formato = (f"Formato de hoy: «{formato['nombre']}». {formato['instruccion']}\n"
+                         "(El formato manda sobre el ángulo si chocan.)\n") if formato else ""
         prompt = PROMPT_CAMPANA.format(
             negocio=negocio["nombre"], proyecto=c["nombre"], angulo=angulo_campana(c, historial),
+            formato=texto_formato,
             datos="\n".join(f"- {d}" for d in c["datos"]),
             prohibido="\n".join(f"- {p}" for p in c["prohibido"]),
-            duracion="25 a 30", n=3, palabras=24 if not clips else 16, whatsapp=c["whatsapp"],
-            extra=EXTRA_CAMPANA_CLIPS.replace("{whatsapp}", c["whatsapp"]) if clips else "",
+            duracion="25 a 30" if n <= 3 else "30 a 35", n=n, palabras=24 if not clips else 16,
+            whatsapp=c["whatsapp"], extra=extra,
             campos=CAMPOS_CAMPANA_CLIPS if clips else CAMPOS_CAMPANA,
         )
         guion = _gemini(clave, prompt)
+        if len(guion["escenas"]) != n:
+            print(f"   Aviso: pedí {n} escenas y Gemini escribió {len(guion['escenas'])}.")
     guion["servicio"] = c["nombre"]
     guion["modo"] = modo
     guion["campana"] = True
-    for i, e in enumerate(guion["escenas"]):
+    if formato:
+        guion["formato"] = formato["nombre"]
+    escenas = guion["escenas"]
+    ultima = len(escenas) - 1
+    # la misma persona en los dos clips (Gemini a veces cambia la descripción en el último)
+    if clips and ultima > 0 and escenas[0].get("hablante") and escenas[ultima].get("prompt_video"):
+        escenas[ultima]["hablante"] = escenas[0]["hablante"]
+    for i, e in enumerate(escenas):
         e.setdefault("busqueda_imagen", "")
-        if clips and i != 1 and e.get("prompt_video"):
+        if clips and i in (0, ultima) and e.get("prompt_video"):
             e["fondo"] = "clip"
             _con_dialogo(e)
         else:

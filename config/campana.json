@@ -54,5 +54,68 @@
     "invitación a visitar el terreno: agenda tu visita por WhatsApp",
     "Navidad: este fin de año dale a tu familia su propio terreno",
     "comprar seguro: contrato por escrito y asesoría de MultiServ en todo el proceso"
+  ],
+  "formatos": [
+    {
+      "dia": "lunes",
+      "nombre": "Pregunta gancho",
+      "modo": "clips",
+      "escenas": 3,
+      "instruccion": "El asesor abre con UNA pregunta directa al espectador sobre su situación (pagar alquiler, tener terreno propio, comprar seguro). Escena 2: los datos clave del ángulo de hoy. Escena 3: el mismo asesor invita a escribir al WhatsApp.",
+      "hablante": "a friendly Peruvian real estate advisor in his 30s, white shirt",
+      "lugar": "un mirador con cerros verdes andinos sobre la ciudad de Huánuco"
+    },
+    {
+      "dia": "martes",
+      "nombre": "3 razones",
+      "modo": "clips",
+      "escenas": 5,
+      "instruccion": "Escena 1: la asesora anuncia que te dará 3 razones para elegir La Joya (ese es el gancho). Escenas 2, 3 y 4: UNA razón cada una, tomada de los datos verdaderos, y su \"texto\" empieza con el número («1. Terreno matriz en SUNARP»). Escena 5: la misma asesora invita a escribir al WhatsApp.",
+      "hablante": "a friendly Peruvian real estate advisor in her 30s, navy blazer",
+      "lugar": "una oficina sencilla y luminosa en Huánuco, con una ventana que da a los cerros"
+    },
+    {
+      "dia": "miércoles",
+      "nombre": "Recorrido",
+      "modo": "clips",
+      "escenas": 3,
+      "instruccion": "Escena 1: el asesor camina hacia la cámara mientras habla y te invita a conocer La Joya («acompáñame», «te muestro»). Escena 2: voz en off como un recorrido guiado por las fotos reales: el terreno y las cajas de agua y desagüe de los lotes. Escena 3: el mismo asesor, en el mismo lugar, invita a agendar tu visita por WhatsApp.",
+      "hablante": "a friendly Peruvian real estate advisor in his 30s, light blue polo shirt and cap",
+      "lugar": "caminando por una calle de Huánuco con cerros verdes detrás; la cámara retrocede delante de él (walk and talk). Que no parezca un terreno lotizado"
+    },
+    {
+      "dia": "jueves",
+      "nombre": "Consejo útil",
+      "modo": "clips",
+      "escenas": 3,
+      "instruccion": "Escena 1: la asesora da un consejo verdadero y general para quien va a comprar un terreno (por ejemplo: revisar que el terreno esté inscrito en SUNARP y libre de cargas, o separar siempre con contrato por escrito). Escena 2: cómo La Joya cumple ese consejo, solo con los datos verdaderos. Escena 3: la misma asesora invita a escribir al WhatsApp. No des asesoría legal más allá de ese consejo.",
+      "hablante": "a Peruvian real estate advisor in her 30s, light blue blouse",
+      "lugar": "sentada en el escritorio de una oficina sencilla en Huánuco"
+    },
+    {
+      "dia": "viernes",
+      "nombre": "Imagina tu casa",
+      "modo": "clips",
+      "escenas": 3,
+      "instruccion": "Tono emocional y de sueño. Escena 1: una mamá joven habla a cámara e invita a imaginar la casa propia de la familia (dejar de pagar alquiler, un patio para los hijos). Habla como presentadora: NO dice que compró ni que vive en La Joya (nada de testimonios inventados). Escena 2: los datos del proyecto que hacen posible ese sueño. Escena 3: la misma mamá invita a escribir al WhatsApp para agendar una visita.",
+      "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
+      "lugar": "dentro de una casa alquilada sencilla en Huánuco, con sus hijos jugando al fondo"
+    },
+    {
+      "dia": "sábado",
+      "nombre": "Solo fotos reales",
+      "modo": "normal",
+      "escenas": 3,
+      "instruccion": "Las 3 escenas son voz en off sobre fotos reales del terreno (hoy no hay clips). Abre con un dato concreto que llame la atención, por ejemplo el precio por metro cuadrado o que son solo 12 lotes. La última invita a escribir al WhatsApp."
+    },
+    {
+      "dia": "domingo",
+      "nombre": "Pregunta frecuente",
+      "modo": "clips",
+      "escenas": 3,
+      "instruccion": "Escena 1: el asesor plantea UNA pregunta típica de quien compra un terreno, según el ángulo de hoy (¿tiene papeles?, ¿dónde queda?, ¿cuándo me entregan el lote?, ¿cuánto cuesta?). Escena 2: la respuesta, clara y solo con los datos verdaderos. Escena 3: el mismo asesor invita a escribir al WhatsApp con tus propias preguntas.",
+      "hablante": "a friendly Peruvian real estate advisor in his 40s, grey sweater",
+      "lugar": "de pie en una terraza de Huánuco con cerros verdes detrás, luz de la tarde"
+    }
   ]
 }

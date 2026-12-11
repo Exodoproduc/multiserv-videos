@@ -45,9 +45,9 @@ def hoy():
     return dt.datetime.now(PERU).strftime("%Y-%m-%d")
 
 
-def nuevo_guion(negocio, historial, camp, modo):
+def nuevo_guion(negocio, historial, camp, modo, formato=None):
     if camp:
-        return mod_guion.escribir_guion_campana(negocio, camp, historial, modo=modo)
+        return mod_guion.escribir_guion_campana(negocio, camp, historial, modo=modo, formato=formato)
     return mod_guion.escribir_guion(negocio, historial, modo=modo)
 
 
@@ -66,10 +66,12 @@ def hacer_plan(negocio, historial, camp, fecha):
     if previo and previo.get("fecha") == hoy() and not previo.get("usado"):
         print(f"El plan de hoy ({hoy()}) aún no se publicó; no lo piso con el del {fecha}.")
         return
-    g = nuevo_guion(negocio, historial, camp, "clips")
+    # cada día de la semana tiene su formato (config/campana.json "formatos"); la semana siguiente se repite
+    formato = campana.formato_del_dia(camp, fecha) if camp else None
+    g = nuevo_guion(negocio, historial, camp, "clips", formato)
     plan = {"fecha": fecha, "enviado_en": int(time.time()), "usado": False, "guion": g}
     guardar_json(PLAN, plan)
-    print(f"Plan del {plan['fecha']}: {g['servicio']}")
+    print(f"Plan del {plan['fecha']}: {g['servicio']}" + (f" · formato «{g['formato']}»" if g.get("formato") else ""))
     for i, e in enumerate([e for e in g["escenas"] if e.get("prompt_video")], 1):
         print(f"  Clip {i}: {e['prompt_video']}")
     if telegram.enviar(telegram.mensaje_prompts(plan)):
@@ -126,11 +128,11 @@ def main():
     if plan and plan.get("fecha") == hoy() and not plan.get("usado"):
         g = plan["guion"]
         print("   Uso el plan de la mañana.")
+        n_clips = sum(1 for e in g["escenas"] if e.get("prompt_video"))
         if args.clips is not None:
             clips = args.clips
-        else:
+        elif n_clips:  # el formato "solo fotos" no lleva clips: no busco videos en Telegram
             try:
-                n_clips = sum(1 for e in g["escenas"] if e.get("prompt_video"))
                 clips, ultimo_update = telegram.descargar_clips(plan["enviado_en"], carpeta, maximo=n_clips,
                                                                 seleccion=plan.get("seleccion"))
             except Exception as e:  # noqa: BLE001

@@ -1,4 +1,5 @@
 """Campaña del mes (config/campana.json): mientras esté vigente, todos los videos hablan de ese proyecto."""
+import datetime as dt
 import json
 import os
 
@@ -15,6 +16,14 @@ def activa(fecha):
     if c.get("activa") and c.get("desde", "") <= fecha <= c.get("hasta", "9999"):
         return c
     return None
+
+
+def formato_del_dia(c, fecha):
+    """Formato de video que toca en `fecha`: "formatos" trae uno por día, de lunes a domingo, y cada semana se repite."""
+    formatos = (c or {}).get("formatos") or []
+    if not formatos:
+        return None
+    return formatos[dt.date.fromisoformat(fecha).weekday() % len(formatos)]
 
 
 def ruta(rel):
