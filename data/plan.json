@@ -4,7 +4,7 @@
   "usado": false,
   "guion": {
     "titulo": "¡Dale a tu familia su propio terreno este fin de año!",
-    "descripcion": "¿Imreinas tu casa propia este fin de año? Conoce Lotes La Joya en Colpa Alta, Amarilis. Precios desde S/ 55,656 y lotes desde 90 m². Escríbenos al WhatsApp 945 780 475 para agendar tu visita con MultiServ.",
+    "descripcion": "¿Te imaginas tu casa propia este fin de año? Conoce Lotes La Joya en Colpa Alta, Amarilis: lotes de 90 a 144 m² desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 para agendar tu visita con MultiServ.",
     "hashtags": [
       "#Huanuco",
       "#Amarilis",
@@ -19,26 +19,26 @@
     ],
     "escenas": [
       {
-        "narracion": "¿Imagina dejar de pagar alquiler y tener por fin un patio para tus hijos este año?",
-        "texto": "¿Imagina tu propia casa este fin de año?",
+        "narracion": "¿Te imaginas dejar de pagar alquiler y tener por fin un patio para tus hijos?",
+        "texto": "¿Te imaginas tu casa propia?",
         "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "prompt_video": "Vertical 9:16, realistic video of a young Peruvian mother in her early 30s wearing a warm beige sweater, speaking directly to the camera inside a simple rented house in Huanuco, with her children playing softly in the blurred background. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Imagina dejar de pagar alquiler y tener por fin un patio para tus hijos este año?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "prompt_video": "Vertical 9:16, realistic video of a young Peruvian mother in her early 30s wearing a warm beige sweater, speaking directly to the camera inside a simple rented house in Huanuco, with her children playing softly in the blurred background. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Te imaginas dejar de pagar alquiler y tener por fin un patio para tus hijos?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
         "idea": "Una mamá joven invita a imaginar la casa propia y dejar de pagar alquiler.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "Hazlo realidad en Lotes La Joya, en Colpa Alta, Amarilis. Lotes desde 90 hasta 144 metros cuadrados, con precios desde S/ 55,656. El terreno está inscrito en SUNARP. La zona ya cuenta con agua, desagüe y luz, y cada lote tiene su caja lista. Posesión inmediata y entrega de título en 6 a 8 meses. Proyecto de Urba Center.",
-        "texto": "Lotes La Joya en Colpa Alta",
+        "narracion": "Hazlo realidad en La Joya, Colpa Alta: lotes de 90 a 144 metros cuadrados para construir tu casa, desde 55,656 soles.",
+        "texto": "Desde S/ 55,656 en Colpa Alta",
         "busqueda_imagen": "",
         "fondo": "real"
       },
       {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 y separa tu lote con MultiServ hoy mismo.",
+        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.",
         "texto": "Escribe al 945 780 475",
         "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "prompt_video": "Vertical 9:16, realistic video of the same young Peruvian mother in her early 30s wearing the exact same warm beige sweater, speaking directly to the camera inside the same simple rented house in Huanuco, smiling warmly. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 y separa tu lote con MultiServ hoy mismo.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "prompt_video": "Vertical 9:16, realistic video of the same young Peruvian mother in her early 30s wearing the exact same warm beige sweater, speaking directly to the camera inside the same simple rented house in Huanuco, smiling warmly. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
         "idea": "La misma mamá invita a escribir al WhatsApp para separar el lote o agendar una visita.",
         "busqueda_imagen": "",
         "fondo": "clip",
