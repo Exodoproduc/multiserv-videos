@@ -1,53 +1,57 @@
 {
-  "fecha": "2026-12-11",
-  "enviado_en": 1796953465,
-  "usado": true,
+  "fecha": "2026-12-12",
+  "enviado_en": 1797039586,
+  "usado": false,
   "guion": {
-    "titulo": "¡Dale a tu familia su propio terreno este fin de año!",
-    "descripcion": "¿Te imaginas tu casa propia este fin de año? Conoce Lotes La Joya en Colpa Alta, Amarilis: lotes de 90 a 144 m² desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 para agendar tu visita con MultiServ.",
+    "titulo": "¿Te da miedo invertir? Conoce La Joya en Colpa Alta",
+    "descripcion": "¿Te da miedo invertir en un terreno? En La Joya, Colpa Alta, el terreno matriz está inscrito en SUNARP y libre de cargas. Lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
     "hashtags": [
       "#Huanuco",
-      "#Amarilis",
       "#ColpaAlta",
       "#TerrenoPropio",
-      "#LaJoya",
-      "#MultiServ",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
       "#Terrenos",
-      "#UrbaCenter"
+      "#Amarilis",
+      "#UrbaCenter",
+      "#MultiServ"
     ],
     "escenas": [
       {
-        "narracion": "¿Te imaginas dejar de pagar alquiler y tener por fin un patio para tus hijos?",
-        "texto": "¿Te imaginas tu casa propia?",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "prompt_video": "Vertical 9:16, realistic video of a young Peruvian mother in her early 30s wearing a warm beige sweater, speaking directly to the camera inside a simple rented house in Huanuco, with her children playing softly in the blurred background. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Te imaginas dejar de pagar alquiler y tener por fin un patio para tus hijos?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Una mamá joven invita a imaginar la casa propia y dejar de pagar alquiler.",
-        "busqueda_imagen": "",
+        "narracion": "¿Te da miedo invertir porque todavía no ves las obras terminadas?",
+        "texto": "¿Te da miedo invertir?",
         "fondo": "clip",
-        "voz_en_clip": true
+        "busqueda_imagen": ""
       },
       {
-        "narracion": "Hazlo realidad en La Joya, Colpa Alta: lotes de 90 a 144 metros cuadrados para construir tu casa, desde 55,656 soles.",
-        "texto": "Desde S/ 55,656 en Colpa Alta",
-        "busqueda_imagen": "",
-        "fondo": "real"
+        "narracion": "En Urbacenter trabajamos con proyectos planificados y documentación legal.",
+        "texto": "Proyectos con documentación legal",
+        "fondo": "clip",
+        "busqueda_imagen": ""
       },
       {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.",
-        "texto": "Escribe al 945 780 475",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "prompt_video": "Vertical 9:16, realistic video of the same young Peruvian mother in her early 30s wearing the exact same warm beige sweater, speaking directly to the camera inside the same simple rented house in Huanuco, smiling warmly. Natural indoor lighting, no text, no logos. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "La misma mamá invita a escribir al WhatsApp para separar el lote o agendar una visita.",
-        "busqueda_imagen": "",
-        "fondo": "clip",
-        "voz_en_clip": true
+        "narracion": "La Joya, en Colpa Alta: terreno matriz inscrito en SUNARP, desde 55,656 soles.",
+        "texto": "Terreno matriz inscrito en SUNARP",
+        "fondo": "real",
+        "busqueda_imagen": ""
+      },
+      {
+        "narracion": "Agenda tu visita al 945 780 475.",
+        "texto": "WhatsApp 945 780 475",
+        "fondo": "real",
+        "busqueda_imagen": ""
       }
     ],
     "servicio": "Lotes La Joya – Colpa Alta",
-    "modo": "clips",
+    "modo": "normal",
     "campana": true,
-    "formato": "Imagina tu casa"
-  }
+    "formato": "Solo fotos reales",
+    "origen": "tomas reales de la asesora de Urba Center + fotos del terreno"
+  },
+  "voz_clip": [
+    "si",
+    "si",
+    "no",
+    "no"
+  ]
 }
