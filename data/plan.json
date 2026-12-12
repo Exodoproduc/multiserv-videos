@@ -3,8 +3,8 @@
   "enviado_en": 1797039586,
   "usado": false,
   "guion": {
-    "titulo": "¿Te da miedo invertir? Conoce La Joya en Colpa Alta",
-    "descripcion": "¿Te da miedo invertir en un terreno? En La Joya, Colpa Alta, el terreno matriz está inscrito en SUNARP y libre de cargas. Lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+    "titulo": "Invertir no es cuestión de suerte | La Joya, Colpa Alta",
+    "descripcion": "Invertir no es cuestión de suerte, es cuestión de elegir bien. En La Joya, Colpa Alta, la zona ya cuenta con agua, desagüe y luz, y cada lote tiene su caja de agua y desagüe. Escríbenos al WhatsApp 945 780 475.",
     "hashtags": [
       "#Huanuco",
       "#ColpaAlta",
@@ -18,25 +18,25 @@
     ],
     "escenas": [
       {
-        "narracion": "¿Te da miedo invertir porque todavía no ves las obras terminadas?",
-        "texto": "¿Te da miedo invertir?",
+        "narracion": "Porque invertir no es cuestión de suerte, es cuestión de elegir bien.",
+        "texto": "Invertir no es cuestión de suerte",
         "fondo": "clip",
         "busqueda_imagen": ""
       },
       {
         "narracion": "En Urbacenter trabajamos con proyectos planificados y documentación legal.",
-        "texto": "Proyectos con documentación legal",
+        "texto": "Proyectos planificados y legales",
         "fondo": "clip",
         "busqueda_imagen": ""
       },
       {
-        "narracion": "La Joya, en Colpa Alta: terreno matriz inscrito en SUNARP, desde 55,656 soles.",
-        "texto": "Terreno matriz inscrito en SUNARP",
+        "narracion": "En La Joya, la zona ya tiene agua, desagüe y luz, y cada lote su caja.",
+        "texto": "Caja de agua y desagüe por lote",
         "fondo": "real",
         "busqueda_imagen": ""
       },
       {
-        "narracion": "Agenda tu visita al 945 780 475.",
+        "narracion": "Escríbenos al 945 780 475 y conoce La Joya.",
         "texto": "WhatsApp 945 780 475",
         "fondo": "real",
         "busqueda_imagen": ""
