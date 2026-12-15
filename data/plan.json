@@ -1,57 +1,65 @@
 {
-  "fecha": "2026-12-13",
+  "fecha": "2026-12-15",
+  "enviado_en": 1797298815,
+  "usado": false,
   "guion": {
-    "titulo": "¿Te da miedo invertir sin ver las obras? | La Joya, Colpa Alta",
-    "descripcion": "¿Te da miedo invertir porque todavía no ves las obras terminadas? En La Joya, Colpa Alta, la zona ya cuenta con agua, desagüe y luz, y el terreno matriz está inscrito en SUNARP. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+    "titulo": "Lotes La Joya en Colpa Alta Amarilis Huánuco",
+    "descripcion": "¿Buscas comprar un terreno seguro en Huánuco? Conoce Lotes La Joya en Colpa Alta, distrito de Amarilis. Terreno matriz inscrito en SUNARP y entrega de título en 6 a 8 meses. Escríbenos al WhatsApp 945 780 475 para más información.",
     "hashtags": [
-      "#Huanuco",
+      "#LotesLaJoya",
       "#ColpaAlta",
-      "#TerrenoPropio",
+      "#Amarilis",
+      "#Huanuco",
+      "#MultiServ",
+      "#UrbaCenter",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
       "#Terrenos",
-      "#Amarilis",
-      "#UrbaCenter",
-      "#MultiServ"
+      "#Peru"
     ],
     "escenas": [
       {
-        "narracion": "¿Te da miedo invertir porque todavía no ves las obras terminadas?",
-        "texto": "¿Te da miedo invertir?",
+        "narracion": "¿Quieres comprar un terreno en Huánuco con total seguridad? Aquí tienes tres razones.",
+        "texto": "¡Tres razones para elegir La Joya!",
+        "hablante": "a friendly Peruvian real estate advisor in her 30s, navy blazer",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in her 30s wearing a navy blazer, talking directly to the camera in a simple and bright office in Huanuco with a window showing hills. Realistic, natural lighting, talking with confidence, no text, no logos. A friendly Peruvian real estate advisor in her 30s, navy blazer says in Spanish with a Peruvian accent, clearly and naturally: \"¿Quieres comprar un terreno en Huánuco con total seguridad? Aquí tienes tres razones.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesora anunciando las tres razones",
+        "busqueda_imagen": "",
         "fondo": "clip",
-        "busqueda_imagen": ""
+        "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya no compras a ciegas: la zona ya cuenta con agua, desagüe y luz, y el terreno matriz está inscrito en SUNARP.",
-        "texto": "La zona ya tiene agua, desagüe y luz",
-        "fondo": "real",
-        "busqueda_imagen": ""
+        "narracion": "1. Terreno matriz en SUNARP, libre de cargas y gravámenes, para tu tranquilidad.",
+        "texto": "1. Terreno matriz en SUNARP",
+        "busqueda_imagen": "",
+        "fondo": "real"
       },
       {
-        "narracion": "Si quieres conocer nuestros proyectos y descubrir las mejores oportunidades de inversión…",
-        "texto": "Conoce La Joya, Colpa Alta",
+        "narracion": "2. La zona cuenta con agua, desagüe y luz, y cajas listas.",
+        "texto": "2. Zona con servicios y cajas listas",
+        "busqueda_imagen": "",
+        "fondo": "real"
+      },
+      {
+        "narracion": "3. Posesión inmediata al colocar hitos y título en seis a ocho meses.",
+        "texto": "3. Posesión inmediata y título seguro",
+        "busqueda_imagen": "",
+        "fondo": "real"
+      },
+      {
+        "narracion": "Escríbenos al WhatsApp 945 780 475 para separar tu lote o agendar una visita.",
+        "texto": "Escríbenos al 945 780 475",
+        "hablante": "a friendly Peruvian real estate advisor in her 30s, navy blazer",
+        "prompt_video": "Vertical 9:16 video of the same friendly Peruvian real estate advisor in her 30s wearing the exact same navy blazer, talking directly to the camera in the same simple and bright office in Huanuco with a window showing hills. Realistic, natural lighting, inviting gesture, no text, no logos. A friendly Peruvian real estate advisor in her 30s, navy blazer says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 para separar tu lote o agendar una visita.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesora invitando a escribir al WhatsApp",
+        "busqueda_imagen": "",
         "fondo": "clip",
-        "busqueda_imagen": ""
-      },
-      {
-        "narracion": "Escríbenos al 945 780 475.",
-        "texto": "WhatsApp 945 780 475",
-        "fondo": "real",
-        "busqueda_imagen": ""
+        "voz_en_clip": true
       }
     ],
     "servicio": "Lotes La Joya – Colpa Alta",
-    "modo": "normal",
+    "modo": "clips",
     "campana": true,
-    "formato": "Pregunta frecuente",
-    "origen": "tomas reales de la asesora de Urba Center + fotos del terreno"
-  },
-  "enviado_en": 0,
-  "usado": true,
-  "voz_clip": [
-    "si",
-    "no",
-    "si",
-    "no"
-  ]
+    "formato": "3 razones"
+  }
 }
