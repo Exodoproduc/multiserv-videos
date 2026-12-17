@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-16",
-  "enviado_en": 1797400395,
-  "usado": true,
+  "fecha": "2026-12-17",
+  "enviado_en": 1797503955,
+  "usado": false,
   "guion": {
-    "titulo": "¿Buscas un lote para construir tu casa? | La Joya, Colpa Alta",
-    "descripcion": "¿Buscas un lote para construir tu casa en Huánuco? En La Joya, Colpa Alta (Amarilis), hay solo 12 lotes desde S/ 55,656, con el terreno matriz inscrito en SUNARP y la zona con agua, desagüe y luz. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+    "titulo": "Un consejo antes de comprar terreno | La Joya, Colpa Alta",
+    "descripcion": "Antes de comprar un terreno, verifica que esté inscrito en SUNARP y libre de cargas. En La Joya, Colpa Alta (Amarilis, Huánuco), el terreno matriz está inscrito en SUNARP y libre de cargas y gravámenes, y separas tu lote con contrato de reserva por escrito. Solo 12 lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475.",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
@@ -19,34 +19,34 @@
     ],
     "escenas": [
       {
-        "narracion": "¿Buscas un lote para construir tu casa en Huánuco? Acompáñame a conocer La Joya, en Colpa Alta.",
-        "texto": "¿Buscas un lote para tu casa?",
+        "narracion": "Un consejo antes de comprar un terreno: verifica que esté inscrito en SUNARP y libre de cargas.",
+        "texto": "Consejo: verifica que esté en SUNARP",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, light blue polo shirt",
-        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, light blue polo shirt, walks slowly toward the camera along a quiet residential street on a hillside in Colpa Alta, Huanuco, with green Andean hills and a clear blue sky behind him, bright morning daylight, medium shot with space above his head, the camera moving smoothly backwards with him. At the start, looking directly at the camera with a warm smile, he says in Spanish with a Peruvian accent, clearly and naturally: \"¿Buscas un lote para construir tu casa en Huánuco? Acompáñame a conocer La Joya, en Colpa Alta.\" Then he stops walking and stays silent for two full seconds, smiling and nodding, without speaking. Then he makes a welcoming hand gesture and says: \"Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco, y agenda tu visita.\" He says only these sentences and nothing else. Audio: only his voice and a soft breeze, no music. No text, no subtitles, no logos.",
-        "idea": "El asesor camina por una calle de Colpa Alta e invita a conocer La Joya.",
+        "hablante": "a Peruvian real estate advisor in her early 30s, long black hair tied back, light blue blouse",
+        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A Peruvian real estate advisor in her early 30s, long black hair tied back, light blue blouse, sits at the desk of a simple, bright office in Huanuco, with a window behind her showing green Andean hills, a few neat folders and a small plant on the desk, soft natural daylight, medium close-up with space above her head, static camera. At the start, leaning slightly forward and looking directly at the camera with a calm, professional expression, she says in Spanish with a Peruvian accent, clearly and naturally: \"Un consejo antes de comprar un terreno: verifica que esté inscrito en SUNARP y libre de cargas.\" Then she stays silent for two full seconds, smiling and nodding, without speaking. Then she smiles warmly and says: \"Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco, y agenda tu visita a La Joya.\" She says only these two sentences and nothing else. Audio: only her voice and soft office ambience, no music. No text, no subtitles, no logos.",
+        "idea": "La asesora, en su oficina, da un consejo para quien va a comprar un terreno.",
         "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya hay solo 12 lotes, desde 55,656 soles. El terreno matriz está inscrito en SUNARP, y la zona ya cuenta con agua, desagüe y luz.",
-        "texto": "Solo 12 lotes desde S/ 55,656",
+        "narracion": "En La Joya, el terreno matriz está inscrito en SUNARP y libre de cargas y gravámenes. Y separas tu lote con contrato de reserva por escrito.",
+        "texto": "Terreno matriz inscrito en SUNARP",
         "fondo": "real",
         "busqueda_imagen": ""
       },
       {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.",
         "texto": "WhatsApp 945 780 475",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a friendly Peruvian real estate advisor in his early 30s, short black hair, clean-shaven, light blue polo shirt",
-        "idea": "El mismo asesor invita a escribir al WhatsApp.",
+        "hablante": "a Peruvian real estate advisor in her early 30s, long black hair tied back, light blue blouse",
+        "idea": "La misma asesora invita a escribir al WhatsApp.",
         "voz_en_clip": true
       }
     ],
     "servicio": "Lotes La Joya – Colpa Alta",
     "modo": "clips",
     "campana": true,
-    "formato": "Recorrido"
+    "formato": "Consejo útil"
   }
 }
