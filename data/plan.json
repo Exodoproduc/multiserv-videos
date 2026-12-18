@@ -1,10 +1,10 @@
 {
   "fecha": "2026-12-18",
   "enviado_en": 0,
-  "usado": true,
+  "usado": false,
   "guion": {
-    "titulo": "Imagina la próxima Navidad en tu propia casa | La Joya, Colpa Alta",
-    "descripcion": "Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos. En La Joya, Colpa Alta (Amarilis, Huánuco), la zona ya cuenta con agua, desagüe y luz, y son solo 12 lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+    "titulo": "¿Y si la próxima Navidad la pasas en tu propia casa? | La Joya, Colpa Alta",
+    "descripcion": "¿Y si la próxima Navidad la pasas en tu propia casa? Solo 12 lotes en La Joya, Colpa Alta (Amarilis, Huánuco), desde S/ 55,656, en una zona que ya cuenta con agua, desagüe y luz. Escríbenos al WhatsApp 945 780 475 y agenda tu visita. ¡Felices fiestas!",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
@@ -23,29 +23,26 @@
     "formato": "Imagina tu casa",
     "escenas": [
       {
-        "narracion": "Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos.",
-        "texto": "Imagina la próxima Navidad en tu casa",
+        "narracion": "¿Y si la próxima Navidad la pasas en tu propia casa?",
+        "texto": "¿Y si la próxima Navidad la pasas en tu casa?",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige cardigan",
-        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A young Peruvian mother in her early 30s, shoulder-length dark wavy hair, warm beige cardigan over a white blouse, sits at a simple wooden dining table in a small rented home in Huanuco on Christmas Eve, decorated with warm string lights along the window, red and green garlands, and a small nativity scene on a shelf. On the table: a panettone, a pot of hot chocolate and cups. In the soft-focus background, her husband and two young children set the table, smiling. Warm golden evening light, medium close-up with space above her head, static camera. At the start, looking directly at the camera with a warm, dreamy smile, she says in Spanish with a Peruvian accent, clearly, calmly and naturally: \"Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos.\" Then she stays silent for one full second, smiling, without speaking. Then she says warmly and at a calm pace: \"Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco, y agenda tu visita a La Joya.\" She says only these two sentences and nothing else. Audio: only her voice and soft room ambience, no music. No text, no subtitles, no logos.",
-        "idea": "Una mamá joven, en la cena de Nochebuena de su casa alquilada, invita a imaginar la próxima Navidad en casa propia.",
+        "hablante": "a Peruvian father in his late 30s, navy blue knit sweater",
+        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A Peruvian father in his late 30s, short black hair, clean-shaven, navy blue knit sweater over a white collared shirt, stands in the small living room of a modest rented home in Huanuco, decorated for Christmas: a small Christmas tree with warm string lights and red ornaments, and a nativity scene on a wooden shelf. In the soft-focus background, his two young children hang ornaments on the tree. Soft natural morning light from a window, medium close-up with space above his head, static camera. At the start, looking directly at the camera with a warm, hopeful smile, he says in Spanish with a Peruvian accent, clearly, calmly and in a friendly, professional tone: \"¿Y si la próxima Navidad la pasas en tu propia casa?\" Then he stays completely silent until the end of the video, smiling and nodding gently, without speaking. He says only this one sentence and nothing else. Audio: only his voice and soft room ambience, no music. No text, no subtitles, no logos.",
+        "idea": "Un papá, en la sala decorada de su casa alquilada mientras sus hijos adornan el árbol, invita a imaginar la próxima Navidad en casa propia.",
         "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya, la zona ya cuenta con agua, desagüe y luz.",
-        "texto": "Zona con agua, desagüe y luz",
+        "narracion": "En La Joya, solo 12 lotes desde S/ 55,656.",
+        "texto": "Solo 12 lotes desde S/ 55,656",
         "fondo": "real",
         "busqueda_imagen": ""
       },
       {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.",
+        "narracion": "Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco.",
         "texto": "WhatsApp 945 780 475",
-        "fondo": "clip",
-        "busqueda_imagen": "",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige cardigan",
-        "idea": "La misma mamá invita a escribir al WhatsApp.",
-        "voz_en_clip": true
+        "fondo": "real",
+        "busqueda_imagen": ""
       }
     ]
   }
