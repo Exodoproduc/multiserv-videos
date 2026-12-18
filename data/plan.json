@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-18",
   "enviado_en": 0,
-  "usado": true,
+  "usado": false,
   "guion": {
-    "titulo": "Esta Navidad, regala un terreno propio | La Joya, Colpa Alta",
-    "descripcion": "Esta Navidad, dale a tu familia el mejor regalo: su propio terreno. En La Joya, Colpa Alta (Amarilis, Huánuco), hay solo 12 lotes desde S/ 55,656, con terreno matriz inscrito en SUNARP. ¡Feliz Navidad! Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+    "titulo": "Imagina la próxima Navidad en tu propia casa | La Joya, Colpa Alta",
+    "descripcion": "Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos. En La Joya, Colpa Alta (Amarilis, Huánuco), la zona ya cuenta con agua, desagüe y luz, y son solo 12 lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
@@ -23,28 +23,28 @@
     "formato": "Imagina tu casa",
     "escenas": [
       {
-        "narracion": "Esta Navidad, dale a tu familia el mejor regalo: su propio terreno.",
-        "texto": "Esta Navidad, regala un terreno propio",
+        "narracion": "Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos.",
+        "texto": "Imagina la próxima Navidad en tu casa",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A young Peruvian mother in her early 30s, long dark hair, warm beige sweater, stands in the cozy living room of a modest rented home in Huanuco decorated for Christmas: a small Christmas tree with warm fairy lights, a traditional Peruvian nativity scene on a side table, a panettone and cups of hot chocolate on the table. In the soft-focus background, two young children hang ornaments on the tree. Warm evening light, medium close-up with space above her head, static camera. At the start, looking directly at the camera with a warm, hopeful smile, she says in Spanish with a Peruvian accent, clearly and naturally: \"Esta Navidad, dale a tu familia el mejor regalo: su propio terreno.\" Then she stays silent for one full second, smiling, without speaking. Then she says warmly: \"Feliz Navidad. Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco, y agenda tu visita.\" She says only these two sentences and nothing else. Audio: only her voice and soft room ambience, no music. No text, no subtitles, no logos.",
-        "idea": "Una mamá joven, en su sala decorada por Navidad, invita a regalar a la familia un terreno propio.",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige cardigan",
+        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A young Peruvian mother in her early 30s, shoulder-length dark wavy hair, warm beige cardigan over a white blouse, sits at a simple wooden dining table in a small rented home in Huanuco on Christmas Eve, decorated with warm string lights along the window, red and green garlands, and a small nativity scene on a shelf. On the table: a panettone, a pot of hot chocolate and cups. In the soft-focus background, her husband and two young children set the table, smiling. Warm golden evening light, medium close-up with space above her head, static camera. At the start, looking directly at the camera with a warm, dreamy smile, she says in Spanish with a Peruvian accent, clearly, calmly and naturally: \"Imagina la próxima Navidad en tu propia casa, con un patio para tus hijos.\" Then she stays silent for one full second, smiling, without speaking. Then she says warmly and at a calm pace: \"Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco, y agenda tu visita a La Joya.\" She says only these two sentences and nothing else. Audio: only her voice and soft room ambience, no music. No text, no subtitles, no logos.",
+        "idea": "Una mamá joven, en la cena de Nochebuena de su casa alquilada, invita a imaginar la próxima Navidad en casa propia.",
         "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya, solo 12 lotes desde 55,656 soles.",
-        "texto": "Solo 12 lotes desde S/ 55,656",
+        "narracion": "En La Joya, la zona ya cuenta con agua, desagüe y luz.",
+        "texto": "Zona con agua, desagüe y luz",
         "fondo": "real",
         "busqueda_imagen": ""
       },
       {
-        "narracion": "Feliz Navidad. Escríbenos al WhatsApp 945 780 475 y agenda tu visita.",
+        "narracion": "Escríbenos al WhatsApp 945 780 475 y agenda tu visita a La Joya.",
         "texto": "WhatsApp 945 780 475",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
-        "idea": "La misma mamá desea feliz Navidad e invita a escribir al WhatsApp.",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige cardigan",
+        "idea": "La misma mamá invita a escribir al WhatsApp.",
         "voz_en_clip": true
       }
     ]
