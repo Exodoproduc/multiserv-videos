@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-19",
   "enviado_en": 0,
-  "usado": true,
+  "usado": false,
   "guion": {
-    "titulo": "¿Y si la próxima Navidad la pasas en tu propia casa? | La Joya, Colpa Alta",
-    "descripcion": "¿Y si la próxima Navidad la pasas en tu propia casa? Solo 12 lotes en La Joya, Colpa Alta (Amarilis, Huánuco), desde S/ 55,656, en una zona que ya cuenta con agua, desagüe y luz. Escríbenos al WhatsApp 945 780 475 y agenda tu visita. ¡Felices fiestas!",
+    "titulo": "Este año, regálale a tu familia un lugar propio | La Joya, Colpa Alta",
+    "descripcion": "Este año, regálale a tu familia un lugar propio. En La Joya, Colpa Alta (Amarilis, Huánuco), la zona ya cuenta con agua, desagüe y luz, y son solo 12 lotes desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita. ¡Felices fiestas!",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
@@ -23,18 +23,18 @@
     "formato": "Imagina tu casa",
     "escenas": [
       {
-        "narracion": "¿Y si la próxima Navidad la pasas en tu propia casa?",
-        "texto": "¿Y si la próxima Navidad la pasas en tu casa?",
+        "narracion": "Este año, regálale a tu familia un lugar propio.",
+        "texto": "Regálale a tu familia un lugar propio",
         "fondo": "clip",
         "busqueda_imagen": "",
-        "hablante": "a Peruvian father in his late 30s, navy blue knit sweater",
-        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A Peruvian father in his late 30s, short black hair, clean-shaven, navy blue knit sweater over a white collared shirt, stands in the small living room of a modest rented home in Huanuco, decorated for Christmas: a small Christmas tree with warm string lights and red ornaments, and a nativity scene on a wooden shelf. In the soft-focus background, his two young children hang ornaments on the tree. Soft natural morning light from a window, medium close-up with space above his head, static camera. At the start, looking directly at the camera with a warm, hopeful smile, he says in Spanish with a Peruvian accent, clearly, calmly and in a friendly, professional tone: \"¿Y si la próxima Navidad la pasas en tu propia casa?\" Then he stays completely silent until the end of the video, smiling and nodding gently, without speaking. He says only this one sentence and nothing else. Audio: only his voice and soft room ambience, no music. No text, no subtitles, no logos.",
-        "idea": "Un papá, en la sala decorada de su casa alquilada mientras sus hijos adornan el árbol, invita a imaginar la próxima Navidad en casa propia.",
+        "hablante": "a young Peruvian mother in her early 30s, cream-colored knit sweater",
+        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A young Peruvian mother in her early 30s, long dark hair in a low ponytail, cream-colored knit sweater, sits on the sofa of a small rented living room in Huanuco decorated for Christmas, with a small Christmas tree with warm lights in the soft-focus background. She holds a small wrapped gift box with a red ribbon on her lap while her young daughter, beside her in soft focus, looks at it smiling. Soft natural morning light from a window, medium close-up with space above her head, static camera. At the start, looking directly at the camera with a warm smile, she says in Spanish with a Peruvian accent, clearly, calmly and in a friendly, professional tone: \"Este año, regálale a tu familia un lugar propio.\" Then she stays completely silent until the end of the video, smiling, without speaking. She says only this one sentence and nothing else. Audio: only her voice and soft room ambience, no music. No text, no subtitles, no logos.",
+        "idea": "Una mamá, en la sala decorada de su casa alquilada y con un regalo en las manos junto a su hija, invita a regalar a la familia un lugar propio.",
         "voz_en_clip": true
       },
       {
-        "narracion": "En La Joya, solo 12 lotes desde S/ 55,656.",
-        "texto": "Solo 12 lotes desde S/ 55,656",
+        "narracion": "En La Joya, la zona ya cuenta con agua, desagüe y luz.",
+        "texto": "Zona con agua, desagüe y luz",
         "fondo": "real",
         "busqueda_imagen": ""
       },
