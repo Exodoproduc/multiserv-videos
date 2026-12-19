@@ -24,7 +24,7 @@
   ],
   "datos": [
     "Proyecto de lotes «La Joya», en Colpa Alta, distrito de Amarilis, Huánuco (carretera Amarilis – Colpa Alta).",
-    "Solo 12 lotes, de 90 a 144 m².",
+    "Lotes de 90 a 144 m².",
     "Precios desde S/ 55,656 (lote de 92.76 m²). El metro cuadrado desde S/ 600.",
     "Lotes grandes de 144 m² desde S/ 92,435.",
     "El terreno del proyecto (terreno matriz) está inscrito en SUNARP (Registros Públicos) a nombre de la empresa y está libre de cargas y gravámenes.",
@@ -41,12 +41,13 @@
     "No digas «servicios listos», «lotes con agua, desagüe y luz» ni nada que haga pensar que cada lote ya tiene los servicios conectados: di que la ZONA ya cuenta con agua, desagüe y luz y que cada lote tiene su caja de agua y desagüe.",
     "No menciones montos de separación, cuota inicial, cuotas mensuales, crédito ni financiamiento.",
     "No inventes precios, áreas, descuentos, plazos, distancias ni beneficios que no estén en los datos.",
-    "No prometas ganancias ni que el terreno se va a revalorizar."
+    "No prometas ganancias ni que el terreno se va a revalorizar.",
+    "No digas cuántos lotes hay ni cuántos quedan: nada de «solo 12 lotes», «últimos lotes», «quedan pocos» ni ninguna otra cantidad de lotes."
   ],
   "angulos": [
     "precio: lotes desde S/ 55,656 en Colpa Alta",
     "seguridad: terreno inscrito en SUNARP, libre de cargas, título en 6 a 8 meses",
-    "escasez real: solo son 12 lotes, elige el tuyo",
+    "ubicación: La Joya está en Colpa Alta, distrito de Amarilis, por la carretera Amarilis – Colpa Alta",
     "dejar de alquilar: tener tu propio terreno para construir tu casa",
     "servicios: zona con agua, desagüe y luz; cada lote con su caja de agua y desagüe",
     "posesión inmediata: tu lote se entrega apenas se colocan los hitos",
@@ -106,7 +107,7 @@
       "nombre": "Solo fotos reales",
       "modo": "normal",
       "escenas": 3,
-      "instruccion": "Las 3 escenas son voz en off sobre fotos reales del terreno (hoy no hay clips). Abre con un dato concreto que llame la atención, por ejemplo el precio por metro cuadrado o que son solo 12 lotes. La última invita a escribir al WhatsApp."
+      "instruccion": "Las 3 escenas son voz en off sobre fotos reales del terreno (hoy no hay clips). Abre con un dato concreto que llame la atención, por ejemplo el precio por metro cuadrado o que la zona ya cuenta con agua, desagüe y luz. La última invita a escribir al WhatsApp."
     },
     {
       "dia": "domingo",

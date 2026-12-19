@@ -116,14 +116,14 @@ def _plantilla_campana(c):
     w = c["whatsapp"]
     return {
         "titulo": f"{c['nombre']} | Lotes desde S/ 55,656"[:70],
-        "descripcion": f"{c['nombre']}: solo 12 lotes de 90 a 144 m². Terreno inscrito en SUNARP. "
+        "descripcion": f"{c['nombre']}: lotes de 90 a 144 m². Terreno del proyecto inscrito en SUNARP. "
                        f"Escríbenos al WhatsApp {w}.",
         "hashtags": [],
         "escenas": [
             {"narracion": "¿Sigues pagando alquiler? Es momento de tener tu propio terreno en Huánuco.",
              "texto": "¿Sigues pagando alquiler?"},
-            {"narracion": "En La Joya, en Colpa Alta, son solo 12 lotes de 90 a 144 metros cuadrados, desde 55 mil 656 soles.",
-             "texto": "Solo 12 lotes desde S/ 55,656"},
+            {"narracion": "En La Joya, en Colpa Alta, hay lotes de 90 a 144 metros cuadrados, desde 55 mil 656 soles.",
+             "texto": "Lotes desde S/ 55,656"},
             {"narracion": f"Terreno inscrito en Registros Públicos. Escríbenos al WhatsApp {w} y separa tu lote.",
              "texto": f"WhatsApp {w}"},
         ],
