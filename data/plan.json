@@ -1,49 +1,53 @@
 {
-  "fecha": "2026-12-19",
-  "enviado_en": 0,
-  "usado": true,
+  "fecha": "2026-12-20",
+  "enviado_en": 1797786829,
+  "usado": false,
   "guion": {
-    "titulo": "Este año, regálale a tu familia un lugar propio | La Joya, Colpa Alta",
-    "descripcion": "Este año, regálale a tu familia un lugar propio. En La Joya, Colpa Alta (Amarilis, Huánuco), la zona ya cuenta con agua, desagüe y luz, y hay lotes de 90 a 144 m² desde S/ 55,656. Escríbenos al WhatsApp 945 780 475 y agenda tu visita. ¡Felices fiestas!",
+    "titulo": "¿Dónde queda el proyecto Lotes La Joya?",
+    "descripcion": "Descubre los Lotes La Joya en Colpa Alta, Amarilis. Precios desde S/ 55,656 y terrenos inscritos en SUNARP. Escríbenos al WhatsApp 945 780 475 para agendar tu visita hoy mismo.",
     "hashtags": [
       "#LotesLaJoya",
       "#ColpaAlta",
       "#Amarilis",
       "#Huanuco",
       "#MultiServ",
-      "#UrbaCenter",
+      "#TerrenosPeru",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
-      "#Navidad",
-      "#Peru"
+      "#Terrenos",
+      "#UrbaCenter"
+    ],
+    "escenas": [
+      {
+        "narracion": "¿Dónde queda exactamente el proyecto Lotes La Joya en Colpa Alta?",
+        "texto": "¿Dónde queda Lotes La Joya?",
+        "hablante": "a friendly Peruvian real estate advisor in his 40s, grey sweater",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 40s wearing a grey sweater, standing on a terrace in Huanuco with green hills in the background during afternoon light, talking directly to the camera naturally, realistic, no text, no logos. A friendly Peruvian real estate advisor in his 40s, grey sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Dónde queda exactamente el proyecto Lotes La Joya en Colpa Alta?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "El asesor pregunta dónde queda el proyecto en Colpa Alta.",
+        "busqueda_imagen": "",
+        "fondo": "clip",
+        "voz_en_clip": true
+      },
+      {
+        "narracion": "Queda en Colpa Alta, distrito de Amarilis, por la carretera Amarilis a Colpa Alta. Lotes desde 90 hasta 144 metros cuadrados, con precios desde 55,656 soles. El terreno matriz está inscrito en SUNARP. La zona ya cuenta con agua, desagüe y luz, y cada lote se entrega con su caja de agua y desagüe.",
+        "texto": "Ubicación en Colpa Alta, Amarilis",
+        "busqueda_imagen": "",
+        "fondo": "real"
+      },
+      {
+        "narracion": "Escríbenos al WhatsApp 945 780 475 para separar tu lote o agendar una visita.",
+        "texto": "Escríbenos al 945 780 475",
+        "hablante": "a friendly Peruvian real estate advisor in his 40s, grey sweater",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in his 40s wearing a grey sweater, standing on a terrace in Huanuco with green hills in the background during afternoon light, talking directly to the camera naturally, realistic, no text, no logos. A friendly Peruvian real estate advisor in his 40s, grey sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 para separar tu lote o agendar una visita.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "El asesor invita a escribir al WhatsApp.",
+        "busqueda_imagen": "",
+        "fondo": "clip",
+        "voz_en_clip": true
+      }
     ],
     "servicio": "Lotes La Joya – Colpa Alta",
     "modo": "clips",
     "campana": true,
-    "formato": "Imagina tu casa",
-    "escenas": [
-      {
-        "narracion": "Este año, regálale a tu familia un lugar propio.",
-        "texto": "Regálale a tu familia un lugar propio",
-        "fondo": "clip",
-        "busqueda_imagen": "",
-        "hablante": "a young Peruvian mother in her early 30s, cream-colored knit sweater",
-        "prompt_video": "Vertical 9:16 video, photorealistic, one continuous shot. A young Peruvian mother in her early 30s, long dark hair in a low ponytail, cream-colored knit sweater, sits on the sofa of a small rented living room in Huanuco decorated for Christmas, with a small Christmas tree with warm lights in the soft-focus background. She holds a small wrapped gift box with a red ribbon on her lap while her young daughter, beside her in soft focus, looks at it smiling. Soft natural morning light from a window, medium close-up with space above her head, static camera. At the start, looking directly at the camera with a warm smile, she says in Spanish with a Peruvian accent, clearly, calmly and in a friendly, professional tone: \"Este año, regálale a tu familia un lugar propio.\" Then she stays completely silent until the end of the video, smiling, without speaking. She says only this one sentence and nothing else. Audio: only her voice and soft room ambience, no music. No text, no subtitles, no logos.",
-        "idea": "Una mamá, en la sala decorada de su casa alquilada y con un regalo en las manos junto a su hija, invita a regalar a la familia un lugar propio.",
-        "voz_en_clip": true
-      },
-      {
-        "narracion": "En La Joya, la zona ya cuenta con agua, desagüe y luz.",
-        "texto": "Zona con agua, desagüe y luz",
-        "fondo": "real",
-        "busqueda_imagen": ""
-      },
-      {
-        "narracion": "Escríbenos al WhatsApp nueve cuatro cinco, siete ocho cero, cuatro siete cinco.",
-        "texto": "WhatsApp 945 780 475",
-        "fondo": "real",
-        "busqueda_imagen": ""
-      }
-    ]
+    "formato": "Pregunta frecuente"
   }
 }
