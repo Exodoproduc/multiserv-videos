@@ -31,7 +31,9 @@
     "Posesión inmediata: el lote se entrega apenas el equipo de arquitectos coloca los hitos (replanteo).",
     "Entrega del título en 6 a 8 meses.",
     "La zona ya cuenta con agua, desagüe y luz. Cada lote se entrega con su caja de agua y su caja de desagüe.",
-    "La separación se hace con contrato de reserva por escrito.",
+    "Separas tu lote con S/ 1,000, con contrato de reserva por escrito.",
+    "El pago (la separación y el lote) es por transferencia o en efectivo.",
+    "Visitas al terreno los sábados y domingos; se agendan por WhatsApp.",
     "Proyecto de Urba Center Inmobiliaria. Asesoría y venta: MultiServ."
   ],
   "prohibido": [
@@ -39,21 +41,28 @@
     "No digas que los lotes o cada lote están inscritos en SUNARP ni que tienen partida propia: lo inscrito es el terreno del proyecto.",
     "No digas que la conexión de agua, desagüe o luz está incluida, instalada o es gratis.",
     "No digas «servicios listos», «lotes con agua, desagüe y luz» ni nada que haga pensar que cada lote ya tiene los servicios conectados: di que la ZONA ya cuenta con agua, desagüe y luz y que cada lote tiene su caja de agua y desagüe.",
-    "No menciones montos de separación, cuota inicial, cuotas mensuales, crédito ni financiamiento.",
+    "El único monto de pago que puedes mencionar es la separación con S/ 1,000. No menciones cuota inicial, cuotas mensuales, crédito ni financiamiento, ni otro monto de separación.",
     "No inventes precios, áreas, descuentos, plazos, distancias ni beneficios que no estén en los datos.",
     "No prometas ganancias ni que el terreno se va a revalorizar.",
-    "No digas cuántos lotes hay ni cuántos quedan: nada de «solo 12 lotes», «últimos lotes», «quedan pocos» ni ninguna otra cantidad de lotes."
+    "No digas cuántos lotes hay ni cuántos quedan: nada de «solo 12 lotes», «últimos lotes», «quedan pocos» ni ninguna otra cantidad de lotes.",
+    "No digas que las visitas son otros días ni des horarios: las visitas son sábados y domingos y se agendan por WhatsApp.",
+    "No menciones otros medios de pago: solo transferencia o efectivo.",
+    "No menciones ni ofrezcas planos de lotes (nada de «te mando el plano»).",
+    "No inventes testimonios: quien habla es asesor o presentador, nunca alguien que compró o vive en La Joya.",
+    "No uses jergas ni muletillas como «pe», «al toque» o «causa»: tono formal y profesional."
   ],
   "angulos": [
     "precio: lotes desde S/ 55,656 en Colpa Alta",
+    "separación: separa tu lote con S/ 1,000, por transferencia o en efectivo",
     "seguridad: terreno inscrito en SUNARP, libre de cargas, título en 6 a 8 meses",
     "ubicación: La Joya está en Colpa Alta, distrito de Amarilis, por la carretera Amarilis – Colpa Alta",
     "dejar de alquilar: tener tu propio terreno para construir tu casa",
     "servicios: zona con agua, desagüe y luz; cada lote con su caja de agua y desagüe",
     "posesión inmediata: tu lote se entrega apenas se colocan los hitos",
     "lotes grandes de 144 m² para tu casa o tu negocio",
-    "invitación a visitar el terreno: agenda tu visita por WhatsApp",
+    "visitas sábados y domingos: ven a conocer La Joya y agenda tu visita por WhatsApp",
     "Navidad: este fin de año dale a tu familia su propio terreno",
+    "gratificación: este fin de año dale un buen destino a tu gratificación separando tu lote con S/ 1,000",
     "comprar seguro: contrato por escrito y asesoría de MultiServ en todo el proceso"
   ],
   "formatos": [
@@ -114,9 +123,10 @@
       "nombre": "Pregunta frecuente",
       "modo": "clips",
       "escenas": 3,
-      "instruccion": "Escena 1: el asesor plantea UNA pregunta típica de quien compra un terreno, según el ángulo de hoy (¿tiene papeles?, ¿dónde queda?, ¿cuándo me entregan el lote?, ¿cuánto cuesta?). Escena 2: la respuesta, clara y solo con los datos verdaderos. Escena 3: el mismo asesor invita a escribir al WhatsApp con tus propias preguntas.",
+      "instruccion": "Escena 1: el asesor plantea UNA pregunta típica de quien compra un terreno, según el ángulo de hoy (¿tiene papeles?, ¿dónde queda?, ¿cuándo me entregan el lote?, ¿cuánto cuesta?, ¿con cuánto lo separo?, ¿cuándo puedo visitarlo?). Escena 2: la respuesta, clara y solo con los datos verdaderos. Escena 3: el mismo asesor invita a escribir al WhatsApp con tus propias preguntas.",
       "hablante": "a friendly Peruvian real estate advisor in his 40s, grey sweater",
       "lugar": "de pie en una terraza de Huánuco con cerros verdes detrás, luz de la tarde"
     }
-  ]
+  ],
+  "texto_inicial": "Lotes desde S/55,656"
 }

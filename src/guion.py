@@ -78,16 +78,18 @@ PROHIBIDO (también en el título, la descripción y el texto en pantalla):
 {formato}
 Reglas:
 - Ortografía perfecta: todas las tildes y signos ¿¡ en "narracion" y en "texto".
-- Español peruano, cercano y confiable. Los precios, tal cual aparecen en los datos.
+- Español peruano, formal y profesional, cercano y confiable, sin jergas. Los precios, tal cual aparecen en los datos.
 - {n} escenas. La primera es un gancho que detiene el scroll (una pregunta, un problema real o un dato que sorprenda).
-- La última invita a escribir al WhatsApp {whatsapp} para separar tu lote o agendar una visita.
+  El "texto" en pantalla de la primera escena siempre es «{texto_inicial}» (desde el primer segundo).
+- La última invita a escribir al WhatsApp {whatsapp} para separar tu lote con S/ 1,000 o agendar tu visita
+  (las visitas son sábados y domingos).
 - "narracion": lo que se dice en esa escena (máximo {palabras} palabras).
 - "texto": lo que aparece en pantalla (máximo 7 palabras, impactante, sin emojis).
 {extra}
 Responde SOLO con JSON válido con esta forma:
 {{
   "titulo": "título para YouTube, máximo 70 caracteres",
-  "descripcion": "2 o 3 frases para la descripción del post, con los datos clave y el WhatsApp",
+  "descripcion": "2 o 3 frases para la descripción del post, con los datos clave, la separación con S/ 1,000 por transferencia o en efectivo, las visitas sábados y domingos y el WhatsApp",
   "hashtags": ["#ejemplo", "..."],
   "escenas": [{{{campos}}}]
 }}"""
@@ -116,16 +118,18 @@ def _plantilla_campana(c):
     w = c["whatsapp"]
     return {
         "titulo": f"{c['nombre']} | Lotes desde S/ 55,656"[:70],
-        "descripcion": f"{c['nombre']}: lotes de 90 a 144 m². Terreno del proyecto inscrito en SUNARP. "
+        "descripcion": f"{c['nombre']}: lotes de 90 a 144 m² desde S/ 55,656. Terreno del proyecto inscrito en SUNARP. "
+                       "Separa tu lote con S/ 1,000, por transferencia o en efectivo. Visitas sábados y domingos. "
                        f"Escríbenos al WhatsApp {w}.",
         "hashtags": [],
         "escenas": [
             {"narracion": "¿Sigues pagando alquiler? Es momento de tener tu propio terreno en Huánuco.",
              "texto": "¿Sigues pagando alquiler?"},
-            {"narracion": "En La Joya, en Colpa Alta, hay lotes de 90 a 144 metros cuadrados, desde 55 mil 656 soles.",
-             "texto": "Lotes desde S/ 55,656"},
-            {"narracion": f"Terreno inscrito en Registros Públicos. Escríbenos al WhatsApp {w} y separa tu lote.",
-             "texto": f"WhatsApp {w}"},
+            {"narracion": "En La Joya, en Colpa Alta, hay lotes de 90 a 144 metros cuadrados. "
+                          "Sepáralo con mil soles, por transferencia o en efectivo.",
+             "texto": "Separa con S/1,000"},
+            {"narracion": f"Visitas sábados y domingos. Escríbenos al WhatsApp {w} y agenda la tuya.",
+             "texto": "Visitas sábados y domingos"},
         ],
     }
 
@@ -160,7 +164,7 @@ def escribir_guion_campana(negocio, c, historial, modo="normal", formato=None):
             datos="\n".join(f"- {d}" for d in c["datos"]),
             prohibido="\n".join(f"- {p}" for p in c["prohibido"]),
             duracion="25 a 30" if n <= 3 else "30 a 35", n=n, palabras=24 if not clips else 16,
-            whatsapp=c["whatsapp"], extra=extra,
+            whatsapp=c["whatsapp"], extra=extra, texto_inicial=c.get("texto_inicial", "Lotes desde S/ 55,656"),
             campos=CAMPOS_CAMPANA_CLIPS if clips else CAMPOS_CAMPANA,
         )
         guion = _gemini(clave, prompt)
@@ -172,6 +176,9 @@ def escribir_guion_campana(negocio, c, historial, modo="normal", formato=None):
     if formato:
         guion["formato"] = formato["nombre"]
     escenas = guion["escenas"]
+    # el precio en pantalla desde el primer segundo, aunque Gemini haya puesto otro texto
+    if escenas and c.get("texto_inicial"):
+        escenas[0]["texto"] = c["texto_inicial"]
     ultima = len(escenas) - 1
     # la misma persona en los dos clips (Gemini a veces cambia la descripción en el último)
     if clips and ultima > 0 and escenas[0].get("hablante") and escenas[ultima].get("prompt_video"):
