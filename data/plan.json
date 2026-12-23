@@ -1,57 +1,45 @@
 {
-  "fecha": "2026-12-22",
-  "enviado_en": 1797966899,
-  "usado": true,
+  "fecha": "2026-12-23",
+  "enviado_en": 1798052251,
+  "usado": false,
   "guion": {
-    "titulo": "Lotes La Joya en Colpa Alta, Huánuco | MultiServ",
-    "descripcion": "Adquiere tu lote desde S/ 55,656 en el proyecto La Joya, Colpa Alta, Amarilis. Separa con S/ 1,000 mediante transferencia o efectivo. Agéndanos por WhatsApp los sábados y domingos.",
+    "titulo": "Lotes La Joya en Colpa Alta, Amarilis – MultiServ",
+    "descripcion": "Descubre los lotes La Joya en Colpa Alta, Amarilis, Huánuco. Lotes desde 90 hasta 144 m², con precios desde S/ 55,656. Terreno matriz inscrito en SUNARP. La zona ya cuenta con agua, desagüe y luz. Separa tu lote con S/ 1,000 en efectivo o por transferencia. Agenda tu visita para sábados y domingos escribiéndonos al WhatsApp 945 780 475. Asesoría de MultiServ.",
     "hashtags": [
+      "#MultiServ",
       "#LaJoya",
       "#ColpaAlta",
       "#Amarilis",
       "#Huanuco",
-      "#MultiServ",
+      "#Lotes",
       "#Inmobiliaria",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
-      "#Terrenos",
-      "#UrbaCenter"
+      "#Terrenos"
     ],
     "escenas": [
       {
-        "narracion": "¿Buscas terreno en Huánuco? Te doy tres razones para elegir el proyecto La Joya en Colpa Alta.",
+        "narracion": "¿Buscas el lugar ideal para tu familia? Acompáñame a conocer el proyecto La Joya en Amarilis.",
         "texto": "Lotes desde S/55,656",
-        "hablante": "a friendly Peruvian real estate advisor in her 30s, navy blazer",
-        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor in her 30s wearing a navy blazer, talking directly to the camera in a simple and bright office in Huanuco with a window showing hills. Realistic, no text, no logos. A friendly Peruvian real estate advisor in her 30s, navy blazer says in Spanish with a Peruvian accent, clearly and naturally: \"¿Buscas terreno en Huánuco? Te doy tres razones para elegir el proyecto La Joya en Colpa Alta.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Asesora presentando el video.",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, light blue polo shirt and cap",
+        "prompt_video": "Vertical 9:16 video of a friendly Peruvian real estate advisor walking toward the camera while talking, outdoors in Huánuco with green hills in the background, camera smoothly moving backwards, realistic lighting. A friendly Peruvian real estate advisor in his 30s, light blue polo shirt and cap says in Spanish with a Peruvian accent, clearly and naturally: \"¿Buscas el lugar ideal para tu familia? Acompáñame a conocer el proyecto La Joya en Amarilis.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Asesor camina hacia la cámara invitando a conocer el proyecto.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "1. Terreno matriz inscrito en SUNARP a nombre de la empresa y libre de cargas.",
-        "texto": "1. Terreno matriz en SUNARP",
+        "narracion": "Ubicado en Colpa Alta. Con áreas desde 90 hasta 144 metros cuadrados. El terreno matriz está inscrito en Registros Públicos y libre de gravámenes. La zona ya cuenta con agua, desagüe y luz, y cada lote incluye su caja de agua y desagüe. Posesión inmediata tras la colocación de hitos.",
+        "texto": "Zona con agua, desagüe y luz",
         "busqueda_imagen": "",
         "fondo": "real"
       },
       {
-        "narracion": "2. La zona cuenta con agua, desagüe y luz, y caja en cada lote.",
-        "texto": "2. Zona con servicios y cajas",
-        "busqueda_imagen": "",
-        "fondo": "real"
-      },
-      {
-        "narracion": "3. Precios desde S/ 55,656 por lotes de noventa a ciento cuarenta y cuatro metros cuadrados.",
-        "texto": "3. Precios desde S/ 55,656",
-        "busqueda_imagen": "",
-        "fondo": "real"
-      },
-      {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 para separar con mil soles y agendar tu visita.",
-        "texto": "WhatsApp 945 780 475",
-        "hablante": "a friendly Peruvian real estate advisor in her 30s, navy blazer",
-        "prompt_video": "Vertical 9:16 video of the same friendly Peruvian real estate advisor in her 30s wearing a navy blazer, talking directly to the camera in the same simple and bright office in Huanuco. Realistic, no text, no logos. A friendly Peruvian real estate advisor in her 30s, navy blazer says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 para separar con mil soles y agendar tu visita.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Asesora haciendo el llamado a la acción.",
+        "narracion": "Separa tu lote con mil soles por transferencia o en efectivo. Escríbenos al 945 780 475.",
+        "texto": "Separa tu lote con S/ 1,000",
+        "hablante": "a friendly Peruvian real estate advisor in his 30s, light blue polo shirt and cap",
+        "prompt_video": "Vertical 9:16 video of the same Peruvian real estate advisor standing outdoors in Huánuco with green hills in the background, talking directly to the camera, realistic lighting. A friendly Peruvian real estate advisor in his 30s, light blue polo shirt and cap says in Spanish with a Peruvian accent, clearly and naturally: \"Separa tu lote con mil soles por transferencia o en efectivo. Escríbenos al 945 780 475.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "El asesor invita a escribir al WhatsApp para separar el lote o agendar visita.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
@@ -60,6 +48,6 @@
     "servicio": "Lotes La Joya – Colpa Alta",
     "modo": "clips",
     "campana": true,
-    "formato": "3 razones"
+    "formato": "Recorrido"
   }
 }
