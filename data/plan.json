@@ -1,45 +1,45 @@
 {
-  "fecha": "2026-12-24",
-  "enviado_en": 1798137661,
-  "usado": true,
+  "fecha": "2026-12-25",
+  "enviado_en": 1798224032,
+  "usado": false,
   "guion": {
-    "titulo": "Invierte seguro en Lotes La Joya en Colpa Alta, Huánuco",
-    "descripcion": "Adquiere tu lote en el proyecto La Joya, Colpa Alta, Amarilis. Terreno matriz inscrito en SUNARP y libre de cargas. Separa tu lote con S/ 1,000 por transferencia o efectivo y agenda tu visita para sábados y domingos al WhatsApp 945 780 475.",
+    "titulo": "Lotes La Joya en Colpa Alta Amarilis Huánuco",
+    "descripcion": "Haz realidad el sueño de la casa propia con los lotes de La Joya en Colpa Alta, Amarilis. Lotes de 90 a 144 m² desde S/ 55,656 con zona de agua, desagüe y luz. Separa tu lote con S/ 1,000 mediante transferencia o efectivo y agenda tu visita para los días sábado y domingo escribiendo al WhatsApp 945 780 475.",
     "hashtags": [
-      "#LotesLaJoya",
-      "#ColpaAlta",
-      "#Amarilis",
-      "#Huanuco",
-      "#MultiServ",
-      "#TerrenosSeguros",
+      "#LaJoyaColpaAlta",
+      "#AmarilisHuanuco",
+      "#MultiServSoluciones",
+      "#LotesHuanuco",
       "#LaJoyaColpa",
       "#LotesEnHuanuco",
       "#Terrenos",
+      "#Amarilis",
+      "#Huanuco",
       "#UrbaCenter"
     ],
     "escenas": [
       {
-        "narracion": "¿Sabías que al comprar un terreno debes verificar que esté inscrito en SUNARP y libre de cargas?",
+        "narracion": "¿Imaginas dejar de pagar alquiler y tener un patio propio para tus hijos?",
         "texto": "Lotes desde S/55,656",
-        "hablante": "a Peruvian real estate advisor in her 30s, light blue blouse",
-        "prompt_video": "Vertical 9:16 video of a professional Peruvian real estate advisor in her 30s wearing a light blue blouse, sitting at a simple office desk in Huanuco, talking directly to the camera with a confident expression, realistic, natural lighting, indoor office background without text or logos. A Peruvian real estate advisor in her 30s, light blue blouse says in Spanish with a Peruvian accent, clearly and naturally: \"¿Sabías que al comprar un terreno debes verificar que esté inscrito en SUNARP y libre de cargas?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "Asesora dando un consejo útil sobre seguridad legal en terrenos.",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
+        "prompt_video": "Vertical 9:16 video of a young Peruvian mother in her early 30s wearing a warm beige sweater, speaking directly to the camera inside a modest rented house in Huanuco, with children playing softly in the blurred background, realistic lighting, highly detailed. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"¿Imaginas dejar de pagar alquiler y tener un patio propio para tus hijos?\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "Mamá joven habla a cámara en su casa alquilada.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
       },
       {
-        "narracion": "En el proyecto La Joya, ubicado en Colpa Alta, Amarilis, el terreno matriz está inscrito en SUNARP y libre de cargas. Además, la zona ya cuenta con agua, desagüe y luz, y cada lote se entrega con su caja de agua y de desagüe. La posesión es inmediata y el título se entrega entre seis y ocho meses.",
-        "texto": "Terreno matriz inscrito en SUNARP",
+        "narracion": "Conoce los lotes La Joya en Colpa Alta, Amarilis. Desde noventa metros cuadrados, con precios desde cincuenta y cinco mil seiscientos cincuenta y seis soles. La zona cuenta con agua, desagüe y luz, y el terreno matriz está inscrito en Registros Públicos.",
+        "texto": "",
         "busqueda_imagen": "",
         "fondo": "real"
       },
       {
-        "narracion": "Escríbenos al WhatsApp 945 780 475 para separar tu lote con S/ 1,000 o agendar tu visita los sábados y domingos.",
-        "texto": "WhatsApp 945 780 475",
-        "hablante": "a Peruvian real estate advisor in her 30s, light blue blouse",
-        "prompt_video": "Vertical 9:16 video of the same professional Peruvian real estate advisor in her 30s wearing the light blue blouse, sitting at the same simple office desk in Huanuco, speaking directly to the camera with a welcoming expression, realistic, natural lighting, indoor office background without text or logos. A Peruvian real estate advisor in her 30s, light blue blouse says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 para separar tu lote con S/ 1,000 o agendar tu visita los sábados y domingos.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
-        "idea": "La misma asesora invitando a contactar por WhatsApp.",
+        "narracion": "Escríbenos al WhatsApp 945 780 475 para agendar tu visita sábados y domingos y separa con mil soles.",
+        "texto": "Separa con S/ 1,000 al WhatsApp 945 780 475",
+        "hablante": "a young Peruvian mother in her early 30s, warm beige sweater",
+        "prompt_video": "Vertical 9:16 video of the same young Peruvian mother in her early 30s wearing the warm beige sweater, speaking directly to the camera inside the same modest rented house in Huanuco, smiling warmly, realistic lighting, highly detailed. A young Peruvian mother in her early 30s, warm beige sweater says in Spanish with a Peruvian accent, clearly and naturally: \"Escríbenos al WhatsApp 945 780 475 para agendar tu visita sábados y domingos y separa con mil soles.\" Audio: only this voice and soft ambient sound, no music. Vertical 9:16, photorealistic, no text, no subtitles.",
+        "idea": "La misma mamá invita a escribir al WhatsApp.",
         "busqueda_imagen": "",
         "fondo": "clip",
         "voz_en_clip": true
@@ -48,6 +48,6 @@
     "servicio": "Lotes La Joya – Colpa Alta",
     "modo": "clips",
     "campana": true,
-    "formato": "Consejo útil"
+    "formato": "Imagina tu casa"
   }
 }
